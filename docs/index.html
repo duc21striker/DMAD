@@ -3719,7 +3719,7 @@ const payload = Object.fromEntries(formData.entries());
 try {
 // 1. Primary Route: Try Flask API first
 
-method: 'POST',const response = await fetch('https://dmad-backemd.onrender.com/api/contact', {
+method: 'POST',const response = await fetch('https://dmad-backend.onrender.com/api/contact', {
 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
 body: JSON.stringify(payload)
 });
