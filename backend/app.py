@@ -21,8 +21,7 @@ app = Flask(__name__, static_folder=None, template_folder=str(TEMPLATES))
 CORS(app, resources={r"/api/*": {"origins": "https://duc21striker.github.io"}})
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "3d96aceff959e249a71c52522e9da0c1")
-CORS(app, resources={r"/api/contact": {"origins": ["https://duc21striker.github.io", "http://127.0.0.1:5000"]}})
-
+CORS(app, resources={r"/api/*": {"origins": "https://duc21striker.github.io"}})
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
 INTERESTS = {"Branding", "Website", "Media", "Not sure yet"}
 SALT = os.environ.get("DMAD_SALT", "dmad-local-salt")
