@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#060B16">
 <meta name="description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
 <title>DMAD | Branding, web and media for Nigerian businesses</title>
-<link rel="canonical" href="https://YOUR-DOMAIN-HERE/">
+<link rel="canonical" href="https://duc21striker.github.io/DMAD/">
 <!-- Replace the canonical placeholder with your production domain before publishing. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DMAD">
 <meta property="og:title" content="DMAD | Branding, web and media for Nigerian businesses">
 <meta property="og:description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
-<meta property="og:url" content="https://YOUR-DOMAIN-HERE/">
+<meta property="og:url" content="https://duc21striker.github.io/DMAD/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="DMAD | Branding, web and media for Nigerian businesses">
 <meta name="twitter:description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
@@ -3718,8 +3718,8 @@ formData.delete('Interested in');
 const payload = Object.fromEntries(formData.entries());
 try {
 // 1. Primary Route: Try Flask API first
-const response = await fetch('https://YOUR-RENDER-URL.onrender.com/api/contact', {
-method: 'POST',
+
+method: 'POST',const response = await fetch('https://dmad-backemd.onrender.com/api/contact', {
 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
 body: JSON.stringify(payload)
 });

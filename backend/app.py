@@ -13,7 +13,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import db
 
 ROOT = Path(__file__).resolve().parent.parent
-FRONTEND = ROOT / "frontend"
+FRONTEND = ROOT / "docs"
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 
 app = Flask(__name__, static_folder=None, template_folder=str(TEMPLATES))
