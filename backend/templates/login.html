@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMAD Admin | Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&display=swap" rel="stylesheet">
+<style>
+    :root { --page: #060B16; --surface: #0E1728; --text: #EAF0FA; --muted: #B3BFD3; --line: #66758D; --brand: #1F4C8F; --coral: #FF6B4A; --navy: #0B1B33; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font-family: system-ui, sans-serif; }
+    .card { width: min(100%, 400px); padding: 2.5rem; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
+    h1 { margin: 0 0 .5rem; font-family: 'Bricolage Grotesque', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; }
+    p { margin: 0 0 2rem; color: var(--muted); font-size: 0.9rem; }
+    label { display: block; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 600; }
+    input { width: 100%; padding: 0.8rem 1rem; margin-bottom: 1.2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--page); color: var(--text); font-size: 1rem; box-sizing: border-box; }
+    input:focus { outline: 3px solid var(--coral); outline-offset: 2px; border-color: var(--brand); }
+    button { width: 100%; padding: 0.9rem; border: 0; border-radius: 999px; background: var(--coral); color: var(--navy); font-size: 1rem; font-weight: 700; cursor: pointer; }
+    button:hover { background: #ff8064; }
+    .error { color: var(--coral); font-size: 0.85rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<main class="card">
+    <h1>DMAD Admin</h1>
+    <p>Proof before promises. Enter your credentials to view enquiries.</p>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="POST" action="/admin/login">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autocomplete="username">
+        
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+        
+        <button type="submit">Log in</button>
+    </form>
+</main>
+</body>
+</html>

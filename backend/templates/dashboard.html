@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMAD Admin | Enquiries</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&display=swap" rel="stylesheet">
+<style>
+    :root { --page: #060B16; --surface: #0E1728; --text: #EAF0FA; --muted: #B3BFD3; --quiet: #8393AD; --line: #66758D; --brand: #1F4C8F; --coral: #FF6B4A; --navy: #0B1B33; }
+    body { margin: 0; background: var(--page); color: var(--text); font-family: system-ui, sans-serif; padding: 2rem; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; max-width: 1200px; margin-inline: auto; }
+    h1 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; }
+    .logout { padding: 0.6rem 1.2rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+    .logout:hover { border-color: var(--coral); color: var(--coral); }
+    .table-wrap { max-width: 1200px; margin-inline: auto; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); font-size: 0.9rem; vertical-align: top; }
+    th { background: rgba(31,76,143,0.15); color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:last-child td { border-bottom: 0; }
+    .name { font-weight: 700; color: var(--text); }
+    .business { color: var(--muted); font-size: 0.85rem; }
+    .message { max-width: 300px; color: var(--muted); line-height: 1.4; }
+    .status-btn { padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .status-btn:hover { border-color: var(--coral); color: var(--coral); }
+    .status-btn.is-contacted { border-color: #4ADE9A; color: #4ADE9A; background: rgba(74,222,154,0.08); cursor: default; }
+    .empty { padding: 3rem; text-align: center; color: var(--quiet); }
+</style>
+</head>
+<body>
+<header>
+    <h1>Client Enquiries</h1>
+    <a href="/admin/logout" class="logout">Log out</a>
+</header>
+
+<div class="table-wrap">
+    {% if enquiries %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Contact</th>
+                <th>Interest</th>
+                <th>Message</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in enquiries %}
+            <tr id="row-{{ e.id }}">
+                <td>{{ e.created_at[:10] }}<br><span class="business">{{ e.created_at[11:19] }}</span></td>
+                <td>
+                    <div class="name">{{ e.name }}</div>
+                    <div class="business">{{ e.email }}</div>
+                    <div class="business">{{ e.phone or '-' }}</div>
+                    <div class="business">{{ e.business or '-' }}</div>
+                </td>
+                <td>{{ e.interest or '-' }}</td>
+                <td class="message">{{ e.message }}</td>
+                <td>
+                    <button class="status-btn {% if e.status == 'contacted' %}is-contacted{% endif %}" 
+                            onclick="updateStatus({{ e.id }}, this)" 
+                            {% if e.status == 'contacted' %}disabled{% endif %}>
+                        {{ e.status | capitalize }}
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No enquiries yet. They will appear here when the contact form is used.</div>
+    {% endif %}
+</div>
+
+<script>
+async function updateStatus(id, btn) {
+    btn.textContent = 'Updating...';
+    try {
+        const res = await fetch(`/api/admin/status/${id}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: 'contacted' })
+        });
+        if (res.ok) {
+            btn.textContent = 'Contacted';
+            btn.classList.add('is-contacted');
+            btn.disabled = true;
+        } else {
+            btn.textContent = 'Error';
+        }
+    } catch (err) {
+        btn.textContent = 'Error';
+    }
+}
+</script>
+</body>
+</html>

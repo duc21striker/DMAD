@@ -1,0 +1,1488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060B16">
+  <title>DMAD — Ad Prototype 01 (9:16)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #060B16;
+      --deep-blue: #0A1D3B;
+      --brand-blue: #1F4C8F;
+      --surface: #0E1728;
+      --text: #EAF0FA;
+      --muted: #B3BFD3;
+      --quiet: #8393AD;
+      --line: rgba(234, 240, 250, 0.16);
+      --coral: #FF6B4A;
+      --coral-soft: #FF8E75;
+      --navy-on-coral: #0B1B33;
+      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur: 15s;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #03060d;
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 20px 16px 28px;
+      gap: 16px;
+    }
+
+    .studio {
+      width: min(100%, 440px);
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+    }
+
+    .studio-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .studio-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .studio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: min(100%, 380px);
+      aspect-ratio: 9 / 16;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--page);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(234, 240, 250, 0.14);
+    }
+
+    body.is-clean .studio-top,
+    body.is-clean .controls {
+      display: none;
+    }
+
+    body.is-clean {
+      padding: 0;
+      background: var(--page);
+    }
+
+    body.is-clean .stage-wrap {
+      width: min(100vw, 56.25vh);
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* 9:16 Video Canvas */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(31, 76, 143, 0.42), transparent 46%),
+        radial-gradient(circle at 20% 82%, rgba(10, 29, 59, 0.9), transparent 55%),
+        var(--page);
+      user-select: none;
+    }
+
+    /* Subtle architectural grid + tactile grain */
+    .stage-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(rgba(157, 185, 230, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157, 185, 230, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at 50% 45%, #000 35%, transparent 92%);
+      pointer-events: none;
+    }
+
+    .stage-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    .stage-top-bar {
+      position: absolute;
+      z-index: 20;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .mini-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      font-weight: 800;
+      letter-spacing: -0.08em;
+      color: var(--text);
+      transform: skewX(-7deg);
+      opacity: 0.92;
+    }
+
+    .top-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(234, 240, 250, 0.2);
+      background: rgba(10, 29, 59, 0.65);
+      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* =====================================================
+       SCENES — Driven by a single synchronized 15s timeline
+       Scene 1 (0.0s - 3.6s): Hook — Selling in DMs
+       Scene 2 (3.3s - 7.0s): Mascot enters & grabs rough draft
+       Scene 3 (6.6s - 11.4s): Tactile transform + CONCEPT stamp
+       Scene 4 (11.1s - 15.0s): Offer & WhatsApp CTA
+       ===================================================== */
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      padding: 62px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .stage.is-paused * {
+      animation-play-state: paused !important;
+    }
+
+    /* ---- SCENE 1: HOOK ---- */
+    .scene-1 {
+      z-index: 4;
+      justify-content: space-between;
+      animation: scene1-life var(--dur) linear infinite;
+    }
+
+    .hook-kicker {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(106, 155, 224, 0.5);
+      background: rgba(14, 23, 40, 0.8);
+      color: #9DB9E6;
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+      animation: s1-kicker var(--dur) var(--ease-out) infinite;
+    }
+
+    .kinetic-h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 2.55rem;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      color: var(--text);
+    }
+
+    .k-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+
+    .k-word {
+      display: inline-block;
+      transform: translate3d(0, 110%, 0);
+      opacity: 0;
+    }
+
+    .s1-w1 { animation: s1-word-1 var(--dur) var(--ease-out) infinite; }
+    .s1-w2 { animation: s1-word-2 var(--dur) var(--ease-out) infinite; }
+    .s1-w3 {
+      color: var(--coral);
+      animation: s1-word-3 var(--dur) var(--ease-out) infinite;
+    }
+
+    .s1-stage-art {
+      position: relative;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      margin-top: 8px;
+    }
+
+    .s1-stage-art svg {
+      width: 100%;
+      height: auto;
+      max-height: 390px;
+      overflow: visible;
+    }
+
+    .owner-rig {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      animation: owner-enter var(--dur) var(--ease-out) infinite;
+    }
+
+    .owner-eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: eye-blink 3.8s ease-in-out infinite;
+    }
+
+    .dm-bubble {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .dm-1 { animation: dm-pop-1 var(--dur) var(--ease-spring) infinite; }
+    .dm-2 { animation: dm-pop-2 var(--dur) var(--ease-spring) infinite; }
+    .dm-3 { animation: dm-pop-3 var(--dur) var(--ease-spring) infinite; }
+
+    /* ---- SCENE 2: MASCOT ENTERS ---- */
+    .scene-2 {
+      z-index: 6;
+      justify-content: center;
+      align-items: center;
+      animation: scene2-life var(--dur) linear infinite;
+    }
+
+    .s2-copy {
+      width: 100%;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .s2-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: var(--text);
+      animation: s2-text-in var(--dur) var(--ease-out) infinite;
+    }
+
+    .s2-sub {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      animation: s2-sub-in var(--dur) var(--ease-out) infinite;
+    }
+
+    .s2-canvas {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .s2-canvas svg {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      overflow: visible;
+    }
+
+    .rough-sketch-card {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rough-card-pull var(--dur) var(--ease-out) infinite;
+    }
+
+    .mascot-rig {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mascot-swoop var(--dur) var(--ease-spring) infinite;
+    }
+
+    .mascot-eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: eye-blink 3.2s ease-in-out 0.6s infinite;
+    }
+
+    .mascot-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spark-pulse 1.4s ease-in-out infinite;
+    }
+
+    /* ---- SCENE 3: CONCEPT TRANSFORMATION + STAMP ---- */
+    .scene-3 {
+      z-index: 8;
+      justify-content: space-between;
+      animation: scene3-life var(--dur) linear infinite;
+    }
+
+    .s3-header {
+      animation: s3-head-in var(--dur) var(--ease-out) infinite;
+    }
+
+    .s3-label {
+      display: inline-flex;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(31, 76, 143, 0.35);
+      border: 1px solid #6A9BE0;
+      color: #EAF0FA;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .s3-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 2.05rem;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .concept-mockup-wrap {
+      position: relative;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      margin: 12px 0;
+    }
+
+    .concept-card {
+      position: relative;
+      width: 100%;
+      padding: 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(106, 155, 224, 0.45);
+      background: linear-gradient(160deg, #0E1728 0%, #0A1D3B 100%);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      animation: concept-card-in var(--dur) var(--ease-out) infinite;
+    }
+
+    .mock-browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(234, 240, 250, 0.12);
+    }
+
+    .mock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .mock-dot--1 { background: var(--coral); }
+    .mock-dot--2 { background: var(--brand-blue); }
+    .mock-dot--3 { background: var(--text); opacity: 0.6; }
+
+    .mock-url {
+      margin-left: auto;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(6, 11, 22, 0.75);
+      color: var(--quiet);
+      font-size: 0.64rem;
+      font-weight: 600;
+    }
+
+    .mock-hero-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: #060B16;
+      border: 1px solid rgba(31, 76, 143, 0.55);
+      margin-bottom: 12px;
+    }
+
+    .mock-tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9DB9E6;
+      margin-bottom: 4px;
+    }
+
+    .mock-brand {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .mock-sub {
+      margin: 0 0 12px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .mock-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: var(--navy-on-coral);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mock-tile {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(6, 11, 22, 0.65);
+      border: 1px solid rgba(234, 240, 250, 0.1);
+    }
+
+    .mock-swatch {
+      height: 46px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #1F4C8F, #0A1D3B);
+    }
+
+    .mock-swatch--2 {
+      background: linear-gradient(135deg, #FF6B4A, #1F4C8F);
+    }
+
+    .mock-line {
+      height: 6px;
+      width: 72%;
+      border-radius: 99px;
+      background: rgba(234, 240, 250, 0.75);
+      margin-bottom: 5px;
+    }
+
+    .mock-line--sm {
+      width: 45%;
+      background: rgba(179, 191, 211, 0.4);
+      margin-bottom: 0;
+    }
+
+    /* Signature Rotated Coral CONCEPT Stamp */
+    .rubber-stamp {
+      position: absolute;
+      right: -8px;
+      top: -14px;
+      z-index: 12;
+      padding: 7px 12px;
+      border: 3.5px solid var(--coral);
+      border-radius: 9px;
+      background: rgba(6, 11, 22, 0.92);
+      color: var(--coral-soft);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transform: rotate(-10deg) scale(2.1);
+      opacity: 0;
+      animation: stamp-slam var(--dur) var(--ease-spring) infinite;
+    }
+
+    /* Mascot peeking proudly beside the finished concept */
+    .s3-mascot-peek {
+      position: absolute;
+      left: -6px;
+      bottom: -16px;
+      width: 82px;
+      height: 82px;
+      z-index: 11;
+      animation: mascot-peek var(--dur) var(--ease-spring) infinite;
+    }
+
+    .s3-caption {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+      animation: s3-cap-in var(--dur) var(--ease-out) infinite;
+    }
+
+    /* ---- SCENE 4: END CARD & CTA ---- */
+    .scene-4 {
+      z-index: 10;
+      justify-content: center;
+      align-items: flex-start;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(31, 76, 143, 0.55), transparent 50%),
+        linear-gradient(165deg, #0A1D3B 0%, #060B16 100%);
+      animation: scene4-life var(--dur) linear infinite;
+    }
+
+    .s4-wordmark {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 800;
+      letter-spacing: -0.09em;
+      color: var(--text);
+      transform: skewX(-7deg);
+      margin-bottom: 18px;
+      animation: s4-el-1 var(--dur) var(--ease-out) infinite;
+    }
+
+    .s4-headline {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+      color: var(--text);
+      animation: s4-el-2 var(--dur) var(--ease-out) infinite;
+    }
+
+    .s4-underline {
+      position: relative;
+      display: inline-block;
+    }
+
+    .s4-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--coral);
+    }
+
+    .s4-sub {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      max-width: 26ch;
+      animation: s4-el-3 var(--dur) var(--ease-out) infinite;
+    }
+
+    .s4-cta-pill {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 13px 20px;
+      border-radius: 18px;
+      background: var(--coral);
+      color: var(--navy-on-coral);
+      box-shadow: 0 14px 32px rgba(255, 107, 74, 0.25);
+      animation: s4-el-4 var(--dur) var(--ease-spring) infinite;
+    }
+
+    .s4-cta-top {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+
+    .s4-cta-num {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .s4-foot {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(234, 240, 250, 0.14);
+      font-size: 0.74rem;
+      color: var(--quiet);
+      animation: s4-el-4 var(--dur) var(--ease-out) infinite;
+    }
+
+    /* Progress bar inside stage bottom */
+    .stage-progress {
+      position: absolute;
+      z-index: 30;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(234, 240, 250, 0.12);
+    }
+
+    .stage-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--coral);
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: progress-fill var(--dur) linear infinite;
+    }
+
+    /* =====================================================
+       KEYFRAMES (15s = 100%)
+       1s = 6.666%
+       0.0s = 0% | 3.3s = 22% | 6.8s = 45.3% | 11.2s = 74.6% | 15s = 100%
+       ===================================================== */
+
+    @keyframes progress-fill {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+
+    @keyframes eye-blink {
+      0%, 44%, 50%, 94%, 100% { transform: scaleY(1); }
+      47%, 97% { transform: scaleY(0.1); }
+    }
+
+    @keyframes spark-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* Scene 1 lifecycle */
+    @keyframes scene1-life {
+      0%, 20% { opacity: 1; transform: translate3d(0, 0, 0); }
+      24%, 100% { opacity: 0; transform: translate3d(-18px, 0, 0); }
+    }
+
+    @keyframes s1-kicker {
+      0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+      3%, 22% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes s1-word-1 {
+      0%, 1% { opacity: 0; transform: translate3d(0, 110%, 0); }
+      5%, 24% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes s1-word-2 {
+      0%, 2.5% { opacity: 0; transform: translate3d(0, 110%, 0); }
+      6.5%, 24% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes s1-word-3 {
+      0%, 4% { opacity: 0; transform: translate3d(0, 110%, 0); }
+      8%, 24% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes owner-enter {
+      0% { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.96); }
+      6%, 22% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes dm-pop-1 {
+      0%, 6% { opacity: 0; transform: scale(0.5) translate3d(0, 14px, 0); }
+      9%, 22% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes dm-pop-2 {
+      0%, 9% { opacity: 0; transform: scale(0.5) translate3d(0, 14px, 0); }
+      12%, 22% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes dm-pop-3 {
+      0%, 12% { opacity: 0; transform: scale(0.5) translate3d(0, 14px, 0); }
+      15%, 22% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+      100% { opacity: 1; }
+    }
+
+    /* Scene 2 lifecycle (21% -> 46%) */
+    @keyframes scene2-life {
+      0%, 20% { opacity: 0; }
+      24%, 43% { opacity: 1; }
+      47%, 100% { opacity: 0; }
+    }
+
+    @keyframes s2-text-in {
+      0%, 22% { opacity: 0; transform: translate3d(0, 18px, 0); }
+      27%, 45% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes s2-sub-in {
+      0%, 24% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      29%, 45% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes rough-card-pull {
+      0%, 22% { opacity: 0; transform: translate3d(-24px, 10px, 0) rotate(-6deg); }
+      27%, 35% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-5deg); }
+      44%, 100% { opacity: 0; transform: translate3d(120px, -18px, 0) rotate(8deg) scale(0.85); }
+    }
+
+    @keyframes mascot-swoop {
+      0%, 24% { opacity: 0; transform: translate3d(110px, 30px, 0) scale(0.7); }
+      31% { opacity: 1; transform: translate3d(0, -6px, 0) scale(1.04); }
+      36% { opacity: 1; transform: translate3d(-12px, 0, 0) scale(0.98); }
+      44%, 100% { opacity: 1; transform: translate3d(95px, -16px, 0) scale(1.05); }
+    }
+
+    /* Scene 3 lifecycle (45% -> 75%) */
+    @keyframes scene3-life {
+      0%, 44% { opacity: 0; }
+      48%, 73% { opacity: 1; }
+      77%, 100% { opacity: 0; }
+    }
+
+    @keyframes s3-head-in {
+      0%, 46% { opacity: 0; transform: translate3d(0, 16px, 0); }
+      51%, 74% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes concept-card-in {
+      0%, 46% { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.94); }
+      52%, 74% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes stamp-slam {
+      0%, 55% { opacity: 0; transform: rotate(-16deg) scale(2.2); }
+      59% { opacity: 1; transform: rotate(-8deg) scale(0.95); }
+      61%, 74% { opacity: 1; transform: rotate(-10deg) scale(1); }
+      100% { opacity: 1; transform: rotate(-10deg) scale(1); }
+    }
+
+    @keyframes mascot-peek {
+      0%, 52% { opacity: 0; transform: translate3d(-24px, 24px, 0) rotate(-14deg) scale(0.7); }
+      58%, 74% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes s3-cap-in {
+      0%, 58% { opacity: 0; transform: translate3d(0, 12px, 0); }
+      62%, 74% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; }
+    }
+
+    /* Scene 4 lifecycle (74% -> 100%) */
+    @keyframes scene4-life {
+      0%, 73% { opacity: 0; }
+      77%, 98% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes s4-el-1 {
+      0%, 75% { opacity: 0; transform: translate3d(0, 14px, 0) skewX(-7deg); }
+      79%, 98% { opacity: 1; transform: translate3d(0, 0, 0) skewX(-7deg); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes s4-el-2 {
+      0%, 77% { opacity: 0; transform: translate3d(0, 20px, 0); }
+      81%, 98% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes s4-el-3 {
+      0%, 79% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      83%, 98% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes s4-el-4 {
+      0%, 81% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.95); }
+      85%, 98% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 1; }
+    }
+
+    /* Controls bar */
+    .controls {
+      width: min(100%, 380px);
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--page);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 100ms var(--ease-out);
+    }
+
+    .ctrl-btn:hover {
+      border-color: #6A9BE0;
+      background: #10203a;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-btn--primary {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: var(--navy-on-coral);
+      font-weight: 750;
+    }
+
+    .ctrl-btn--primary:hover {
+      background: #ff8064;
+      border-color: #ff8064;
+    }
+
+    .timer {
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .scene-jumps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .scene-jump {
+      min-height: 32px;
+      padding: 0 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(234, 240, 250, 0.12);
+      background: rgba(6, 11, 22, 0.65);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .scene-jump:hover {
+      color: var(--text);
+      border-color: #6A9BE0;
+    }
+
+    /* Audio sync panel */
+    .audio-panel {
+      display: grid;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(234, 240, 250, 0.1);
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .track-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .audio-sync-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .audio-sync-row[hidden] {
+      display: none;
+    }
+
+    .offset-input {
+      width: 64px;
+      min-height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--page);
+      color: var(--text);
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .nudge-btn {
+      min-height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--page);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .nudge-btn:hover {
+      border-color: #6A9BE0;
+    }
+
+    .vol-slider {
+      width: 68px;
+      accent-color: var(--coral);
+      margin-left: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stage * {
+        animation: none !important;
+      }
+      .scene-1, .scene-2, .scene-4 {
+        opacity: 0;
+      }
+      .scene-3 {
+        opacity: 1;
+      }
+      .rubber-stamp {
+        opacity: 1;
+        transform: rotate(-10deg) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio">
+    <div class="studio-top">
+      <span class="studio-title"><span class="studio-dot"></span>DMAD Ad 01 · 9:16 (15s)</span>
+      <span>Space: pause · C: clean stage</span>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage" role="region" aria-label="DMAD 15-second vertical ad preview">
+        <div class="stage-grid" aria-hidden="true"></div>
+
+        <!-- Subtle procedural grain overlay -->
+        <svg class="stage-grain" width="100%" height="100%" aria-hidden="true">
+          <filter id="grain-filter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#grain-filter)"/>
+        </svg>
+
+        <div class="stage-top-bar">
+          <span class="mini-wordmark">DMAD</span>
+          <span class="top-pill">Concept Ad</span>
+        </div>
+
+        <!-- SCENE 1: HOOK (0.0s - 3.6s) -->
+        <section class="scene scene-1" aria-label="Scene 1: The Hook">
+          <div>
+            <span class="hook-kicker">For Nigerian small businesses</span>
+            <h1 class="kinetic-h1">
+              <span class="k-line"><span class="k-word s1-w1">Still</span> <span class="k-word s1-w2">selling</span></span>
+              <span class="k-line"><span class="k-word s1-w3">in DMs?</span></span>
+            </h1>
+          </div>
+
+          <div class="s1-stage-art">
+            <svg viewBox="0 0 340 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="skin-grad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#8C5638"/>
+                  <stop offset="65%" stop-color="#623721"/>
+                  <stop offset="100%" stop-color="#3E2012"/>
+                </radialGradient>
+                <linearGradient id="shirt-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#275FB3"/>
+                  <stop offset="100%" stop-color="#0A1D3B"/>
+                </linearGradient>
+                <linearGradient id="phone-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#152645"/>
+                  <stop offset="100%" stop-color="#060B16"/>
+                </linearGradient>
+                <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+                </filter>
+              </defs>
+
+              <!-- Ambient floor shadow -->
+              <ellipse cx="170" cy="336" rx="112" ry="14" fill="#02050B" opacity="0.75"/>
+
+              <!-- Nigerian small-business owner (2.5D shaded) -->
+              <g class="owner-rig" filter="url(#soft-shadow)">
+                <!-- Shoulders / modern navy overshirt with rim light -->
+                <path d="M72 330C72 258 106 226 170 226C234 226 268 258 268 330H72Z" fill="url(#shirt-grad)" stroke="#6A9BE0" stroke-opacity="0.45" stroke-width="2"/>
+                <path d="M142 228L170 256L198 228" stroke="#EAF0FA" stroke-opacity="0.7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Neck -->
+                <rect x="150" y="198" width="40" height="36" rx="16" fill="#4E2A18"/>
+
+                <!-- Head with subtle cool blue rim light -->
+                <circle cx="170" cy="154" r="52" fill="url(#skin-grad)" stroke="#6A9BE0" stroke-opacity="0.32" stroke-width="2"/>
+                <!-- Natural short fade hair -->
+                <path d="M120 144C120 112 142 96 170 96C198 96 220 112 220 144C211 124 194 118 170 118C146 118 129 124 120 144Z" fill="#0B1322"/>
+                <!-- Glasses / modern frames -->
+                <rect x="137" y="144" width="26" height="19" rx="7" fill="#060B16" fill-opacity="0.25" stroke="#EAF0FA" stroke-width="2.4"/>
+                <rect x="177" y="144" width="26" height="19" rx="7" fill="#060B16" fill-opacity="0.25" stroke="#EAF0FA" stroke-width="2.4"/>
+                <path d="M163 153H177" stroke="#EAF0FA" stroke-width="2.4"/>
+                <!-- Blinking eyes -->
+                <g class="owner-eyes">
+                  <circle cx="150" cy="154" r="3.4" fill="#EAF0FA"/>
+                  <circle cx="190" cy="154" r="3.4" fill="#EAF0FA"/>
+                </g>
+                <!-- Slight overwhelmed expression -->
+                <path d="M160 178C166 175 174 175 180 178" stroke="#241108" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Hand holding glowing phone -->
+                <rect x="128" y="256" width="84" height="66" rx="14" fill="url(#phone-grad)" stroke="#6A9BE0" stroke-width="2"/>
+                <rect x="138" y="268" width="64" height="8" rx="4" fill="#1F4C8F"/>
+                <rect x="138" y="282" width="44" height="8" rx="4" fill="#FF6B4A"/>
+                <rect x="138" y="296" width="52" height="8" rx="4" fill="#2A4473"/>
+              </g>
+
+              <!-- Overflowing DM notification bubbles -->
+              <g class="dm-bubble dm-1" filter="url(#soft-shadow)">
+                <rect x="16" y="42" width="146" height="44" rx="16" fill="#EAF0FA"/>
+                <circle cx="36" cy="64" r="9" fill="#FF6B4A"/>
+                <text x="53" y="69" fill="#0B1B33" font-family="system-ui, sans-serif" font-size="13" font-weight="700">How much pls?</text>
+              </g>
+
+              <g class="dm-bubble dm-2" filter="url(#soft-shadow)">
+                <rect x="184" y="18" width="144" height="44" rx="16" fill="#0E1728" stroke="#6A9BE0" stroke-width="1.6"/>
+                <text x="200" y="45" fill="#EAF0FA" font-family="system-ui, sans-serif" font-size="13" font-weight="650">Send more pics</text>
+              </g>
+
+              <g class="dm-bubble dm-3" filter="url(#soft-shadow)">
+                <rect x="196" y="198" width="132" height="44" rx="16" fill="#FF6B4A"/>
+                <text x="212" y="225" fill="#0B1B33" font-family="system-ui, sans-serif" font-size="13" font-weight="800">Still available?</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- SCENE 2: MASCOT ENTERS (3.3s - 7.0s) -->
+        <section class="scene scene-2" aria-label="Scene 2: Idea Mascot Enters">
+          <div class="s2-copy">
+            <h2 class="s2-title">We start with<br>real work.</h2>
+            <p class="s2-sub">One rough idea in. One proof-of-concept draft out.</p>
+          </div>
+
+          <div class="s2-canvas">
+            <svg viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="coral-3d" cx="32%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#FF9B84"/>
+                  <stop offset="48%" stop-color="#FF6B4A"/>
+                  <stop offset="100%" stop-color="#C93E22"/>
+                </radialGradient>
+                <linearGradient id="visor-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2D66BC"/>
+                  <stop offset="100%" stop-color="#0A1D3B"/>
+                </linearGradient>
+                <filter id="mascot-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#000000" flood-opacity="0.48"/>
+                </filter>
+              </defs>
+
+              <!-- Tactile paper cutout "Before" sketch -->
+              <g class="rough-sketch-card" filter="url(#mascot-shadow)">
+                <rect x="74" y="56" width="52" height="16" rx="3" transform="rotate(-7 74 56)" fill="#6A9BE0" fill-opacity="0.55"/>
+                <rect x="30" y="66" width="150" height="184" rx="14" fill="#EAF0FA"/>
+                <text x="48" y="96" fill="#0B1B33" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="14" font-weight="800">ROUGH IDEA</text>
+                <path d="M48 114H158" stroke="#9DB9E6" stroke-width="2" stroke-dasharray="5 5"/>
+                <rect x="48" y="128" width="112" height="58" rx="8" stroke="#1F4C8F" stroke-width="2" stroke-dasharray="6 4"/>
+                <path d="M64 168L92 142L116 164L134 148L148 168" stroke="#1F4C8F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="48" y="202" width="96" height="8" rx="4" fill="#B3BFD3"/>
+                <rect x="48" y="218" width="64" height="8" rx="4" fill="#B3BFD3"/>
+              </g>
+
+              <!-- DMAD Coral-and-Blue 2.5D "Idea" Mascot -->
+              <g class="mascot-rig" filter="url(#mascot-shadow)">
+                <path d="M236 86V64" stroke="#6A9BE0" stroke-width="4" stroke-linecap="round"/>
+                <g class="mascot-spark">
+                  <circle cx="236" cy="56" r="10" fill="#FF6B4A"/>
+                  <circle cx="233" cy="53" r="3" fill="#EAF0FA" opacity="0.8"/>
+                </g>
+
+                <ellipse cx="236" cy="166" rx="68" ry="22" transform="rotate(-14 236 166)" stroke="#1F4C8F" stroke-width="9"/>
+                <rect x="180" y="88" width="112" height="118" rx="48" fill="url(#coral-3d)"/>
+                <ellipse cx="212" cy="112" rx="18" ry="9" transform="rotate(-24 212 112)" fill="#FFFFFF" opacity="0.28"/>
+                <rect x="192" y="126" width="88" height="40" rx="20" fill="url(#visor-blue)" stroke="#6A9BE0" stroke-width="2"/>
+
+                <g class="mascot-eyes">
+                  <circle cx="220" cy="146" r="6.5" fill="#EAF0FA"/>
+                  <circle cx="252" cy="146" r="6.5" fill="#EAF0FA"/>
+                  <circle cx="222" cy="144" r="2.2" fill="#0B1B33"/>
+                  <circle cx="254" cy="144" r="2.2" fill="#0B1B33"/>
+                </g>
+
+                <path d="M188 166C166 168 156 156 146 148" stroke="#1F4C8F" stroke-width="14" stroke-linecap="round"/>
+                <circle cx="144" cy="146" r="9" fill="#EAF0FA"/>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- SCENE 3: CONCEPT TRANSFORMATION + STAMP (6.6s - 11.4s) -->
+        <section class="scene scene-3" aria-label="Scene 3: Proof-of-concept Draft">
+          <div class="s3-header">
+            <span class="s3-label">Proof-of-concept draft</span>
+            <h2 class="s3-title">Built for your brand.<br>Zero guesswork.</h2>
+          </div>
+
+          <div class="concept-mockup-wrap">
+            <div class="concept-card">
+              <span class="rubber-stamp">CONCEPT</span>
+
+              <div class="mock-browser-bar">
+                <span class="mock-dot mock-dot--1"></span>
+                <span class="mock-dot mock-dot--2"></span>
+                <span class="mock-dot mock-dot--3"></span>
+                <span class="mock-url">yourbrand.ng</span>
+              </div>
+
+              <div class="mock-hero-box">
+                <div class="mock-tag">Catalogue · Ready to order</div>
+                <h3 class="mock-brand">Your Brand, Clear.</h3>
+                <p class="mock-sub">Clean identity, structured products, and one-tap WhatsApp checkout.</p>
+                <span class="mock-cta">Order now →</span>
+              </div>
+
+              <div class="mock-grid">
+                <div class="mock-tile">
+                  <div class="mock-swatch"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line mock-line--sm"></div>
+                </div>
+                <div class="mock-tile">
+                  <div class="mock-swatch mock-swatch--2"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line mock-line--sm"></div>
+                </div>
+              </div>
+
+              <svg class="s3-mascot-peek" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="20" y="20" width="80" height="82" rx="34" fill="url(#coral-3d)" stroke="#060B16" stroke-width="4"/>
+                <rect x="30" y="46" width="60" height="28" rx="14" fill="#0A1D3B" stroke="#6A9BE0" stroke-width="2"/>
+                <circle cx="48" cy="60" r="4.5" fill="#EAF0FA"/>
+                <circle cx="72" cy="60" r="4.5" fill="#EAF0FA"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="s3-caption">Judge real design made for your business before paying for a full package.</p>
+        </section>
+
+        <!-- SCENE 4: END CARD & CTA (11.1s - 15.0s) -->
+        <section class="scene scene-4" aria-label="Scene 4: Call to Action">
+          <div class="s4-wordmark">DMAD</div>
+          <h2 class="s4-headline">See the <span class="s4-underline">draft</span><br>before you commit.</h2>
+          <p class="s4-sub">Branding, web design and media for Nigerian businesses. Proof before payment.</p>
+
+          <div class="s4-cta-pill">
+            <span class="s4-cta-top">Message us on WhatsApp</span>
+            <span class="s4-cta-num">+234 912 376 7786</span>
+          </div>
+
+          <div class="s4-foot">
+            <span>Branding · Web · Media</span>
+            <span>Lagos, Nigeria</span>
+          </div>
+        </section>
+
+        <div class="stage-progress" aria-hidden="true">
+          <div class="stage-progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" aria-label="Playback and audio controls">
+      <div class="controls-row">
+        <button class="ctrl-btn ctrl-btn--primary" type="button" id="btn-toggle">Pause</button>
+        <button class="ctrl-btn" type="button" id="btn-replay">Replay</button>
+        <button class="ctrl-btn" type="button" id="btn-clean">Clean stage</button>
+        <span class="timer" id="timer">00.0s / 15.0s</span>
+      </div>
+
+      <div class="scene-jumps" aria-label="Jump to scene">
+        <button class="scene-jump" type="button" data-jump="0">1 · Hook</button>
+        <button class="scene-jump" type="button" data-jump="3.5">2 · Mascot</button>
+        <button class="scene-jump" type="button" data-jump="7.2">3 · Concept</button>
+        <button class="scene-jump" type="button" data-jump="11.6">4 · CTA</button>
+      </div>
+
+      <div class="audio-panel">
+        <div class="audio-row">
+          <label class="ctrl-btn" for="audio-file">Add song</label>
+          <input class="file-input" id="audio-file" type="file" accept="audio/*">
+          <span class="track-name" id="track-name">No song loaded (MP3 / WAV / M4A)</span>
+          <button class="ctrl-btn" type="button" id="btn-mute" hidden>Mute</button>
+        </div>
+
+        <div class="audio-sync-row" id="audio-sync-row" hidden>
+          <label for="audio-offset">Start at (s)</label>
+          <button class="nudge-btn" type="button" id="offset-minus">-0.5</button>
+          <input class="offset-input" id="audio-offset" type="number" step="0.1" min="0" value="0.0">
+          <button class="nudge-btn" type="button" id="offset-plus">+0.5</button>
+          <input class="vol-slider" id="audio-vol" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Audio volume">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bg-audio" preload="auto"></audio>
+
+  <script>
+    (() => {
+      const DURATION = 15;
+      const stage = document.getElementById('stage');
+      const btnToggle = document.getElementById('btn-toggle');
+      const btnReplay = document.getElementById('btn-replay');
+      const btnClean = document.getElementById('btn-clean');
+      const timerEl = document.getElementById('timer');
+      const animatedNodes = stage.querySelectorAll('*');
+
+      const audioEl = document.getElementById('bg-audio');
+      const audioFileInput = document.getElementById('audio-file');
+      const trackNameEl = document.getElementById('track-name');
+      const btnMute = document.getElementById('btn-mute');
+      const audioSyncRow = document.getElementById('audio-sync-row');
+      const offsetInput = document.getElementById('audio-offset');
+      const offsetMinus = document.getElementById('offset-minus');
+      const offsetPlus = document.getElementById('offset-plus');
+      const volSlider = document.getElementById('audio-vol');
+
+      let paused = false;
+      let elapsed = 0;
+      let lastTick = performance.now();
+      let audioLoaded = false;
+      let audioUrl = null;
+      let audioOffset = 0;
+
+      audioEl.volume = parseFloat(volSlider.value);
+
+      const updateTimer = () => {
+        const s = (elapsed % DURATION).toFixed(1).padStart(4, '0');
+        timerEl.textContent = `${s}s / 15.0s`;
+      };
+
+      const syncAudioTime = (seconds) => {
+        if (!audioLoaded) return;
+        const target = Math.max(0, audioOffset + seconds);
+        const maxDur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : target;
+        audioEl.currentTime = maxDur > 0 ? (target % maxDur) : 0;
+      };
+
+      const playAudioIfReady = () => {
+        if (!audioLoaded || paused) return;
+        const p = audioEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      };
+
+      const seekTo = (seconds) => {
+        elapsed = ((seconds % DURATION) + DURATION) % DURATION;
+        animatedNodes.forEach((node) => {
+          const anims = node.getAnimations ? node.getAnimations() : [];
+          anims.forEach((anim) => {
+            anim.currentTime = elapsed * 1000;
+          });
+        });
+        syncAudioTime(elapsed);
+        updateTimer();
+      };
+
+      const setPaused = (nextPaused) => {
+        paused = nextPaused;
+        stage.classList.toggle('is-paused', paused);
+        btnToggle.textContent = paused ? 'Play' : 'Pause';
+        if (audioLoaded) {
+          if (paused) {
+            audioEl.pause();
+          } else {
+            syncAudioTime(elapsed);
+            playAudioIfReady();
+          }
+        }
+      };
+
+      const setOffset = (nextOffset) => {
+        const clamped = Math.max(0, Math.round(nextOffset * 10) / 10);
+        audioOffset = clamped;
+        offsetInput.value = clamped.toFixed(1);
+        syncAudioTime(elapsed);
+      };
+
+      audioFileInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (audioUrl) URL.revokeObjectURL(audioUrl);
+        audioUrl = URL.createObjectURL(file);
+        audioEl.src = audioUrl;
+        audioLoaded = true;
+        trackNameEl.textContent = file.name;
+        btnMute.hidden = false;
+        audioSyncRow.hidden = false;
+
+        audioEl.addEventListener('loadedmetadata', () => {
+          seekTo(0);
+          setPaused(false);
+        }, { once: true });
+      });
+
+      btnMute.addEventListener('click', () => {
+        audioEl.muted = !audioEl.muted;
+        btnMute.textContent = audioEl.muted ? 'Unmute' : 'Mute';
+      });
+
+      volSlider.addEventListener('input', () => {
+        audioEl.volume = parseFloat(volSlider.value);
+      });
+
+      offsetInput.addEventListener('change', () => {
+        const val = parseFloat(offsetInput.value);
+        setOffset(Number.isFinite(val) ? val : 0);
+      });
+
+      offsetMinus.addEventListener('click', () => setOffset(audioOffset - 0.5));
+      offsetPlus.addEventListener('click', () => setOffset(audioOffset + 0.5));
+
+      btnToggle.addEventListener('click', () => setPaused(!paused));
+
+      btnReplay.addEventListener('click', () => {
+        seekTo(0);
+        setPaused(false);
+      });
+
+      btnClean.addEventListener('click', () => {
+        document.body.classList.toggle('is-clean');
+      });
+
+      document.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          seekTo(parseFloat(btn.dataset.jump));
+        });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.target && (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA')) return;
+        if (event.code === 'Space') {
+          event.preventDefault();
+          setPaused(!paused);
+        } else if (event.key.toLowerCase() === 'c') {
+          document.body.classList.toggle('is-clean');
+        } else if (event.key.toLowerCase() === 'r') {
+          seekTo(0);
+          setPaused(false);
+        }
+      });
+
+      const tick = (now) => {
+        const dt = (now - lastTick) / 1000;
+        lastTick = now;
+        if (!paused) {
+          const prev = elapsed;
+          elapsed = (elapsed + dt) % DURATION;
+          if (elapsed < prev && audioLoaded) {
+            syncAudioTime(0);
+            playAudioIfReady();
+          }
+          updateTimer();
+        }
+        requestAnimationFrame(tick);
+      };
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

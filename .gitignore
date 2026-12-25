@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+backend/dmad.sqlite3
+backend/dmad.sqlite3-journal
+.env
+venv/
+.venv/

@@ -1,0 +1,3987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060B16">
+<meta name="description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
+<title>DMAD | Branding, web and media for Nigerian businesses</title>
+<link rel="canonical" href="https://YOUR-DOMAIN-HERE/">
+<!-- Replace the canonical placeholder with your production domain before publishing. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DMAD">
+<meta property="og:title" content="DMAD | Branding, web and media for Nigerian businesses">
+<meta property="og:description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
+<meta property="og:url" content="https://YOUR-DOMAIN-HERE/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DMAD | Branding, web and media for Nigerian businesses">
+<meta name="twitter:description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1D3B'/%3E%3Ctext x='8' y='43' font-family='Arial,sans-serif' font-size='25' font-weight='900' font-style='italic' fill='%23EAF0FA'%3EDMAD%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="founders/founder-1.jpg" as="image" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Organization",
+"name": "DMAD",
+"email": "dmadgrps@gmail.com",
+"telephone": "+2348140112165"
+}
+</script>
+<style>
+/* =========================================================
+DMAD — Phase 1 foundation
+Dark-only design system. No framework or build step.
+========================================================= */
+:root {
+color-scheme: dark;
+--page: #060B16;
+--section-alt: #0A1222;
+--surface: #0E1728;
+--deep-blue: #0A1D3B;
+--brand-blue: #1F4C8F;
+--text: #EAF0FA;
+--muted: #B3BFD3;
+--quiet: #8393AD;
+--line: #66758D;
+--coral: #FF6B4A;
+--coral-soft: #FF8E75;
+--navy-on-coral: #0B1B33;
+--font-display: "Bricolage Grotesque", system-ui, sans-serif;
+--font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+--container: 1240px;
+--nav-height: 72px;
+--radius-card: 26px;
+--radius-pill: 999px;
+--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+--dur-press: 100ms;
+--dur-fast: 160ms;
+--dur-base: 260ms;
+--dur-reveal: 560ms;
+--glass-bg: rgba(10, 18, 34, 0.62);
+--glass-border: rgba(234, 240, 250, 0.42);
+--safe-top: env(safe-area-inset-top, 0px);
+--safe-right: env(safe-area-inset-right, 0px);
+--safe-bottom: env(safe-area-inset-bottom, 0px);
+--safe-left: env(safe-area-inset-left, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 16px); overflow-x: clip; }
+body { overflow-x: clip; }
+body {
+min-width: 320px;
+margin: 0;
+background: var(--page);
+color: var(--text);
+font-family: var(--font-body);
+font-size: 1rem;
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+text-rendering: optimizeLegibility;
+}
+body, button, input { font-family: var(--font-body); }
+img, svg { display: block; max-width: 100%; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; }
+::selection { color: var(--navy-on-coral); background: var(--coral); }
+.skip-link {
+position: fixed;
+z-index: 1000;
+top: calc(var(--safe-top) + .75rem);
+left: 1rem;
+padding: .75rem 1rem;
+transform: translateY(-160%);
+border-radius: var(--radius-pill);
+background: var(--coral);
+color: var(--navy-on-coral);
+font-weight: 800;
+}
+.skip-link:focus { transform: translateY(0); }
+:focus-visible {
+outline: 3px solid var(--coral);
+outline-offset: 4px;
+}
+.container {
+width: min(calc(100% - 2.5rem), var(--container));
+margin-inline: auto;
+}
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 {
+font-family: var(--font-display);
+font-weight: 700;
+letter-spacing: -.04em;
+line-height: 1;
+}
+h2 { margin-bottom: .75rem; font-size: clamp(2rem, 4vw, 3.5rem); }
+/* Buttons and fields */
+.button {
+min-height: 48px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: .65rem;
+padding: .8rem 1.25rem;
+border: 1px solid transparent;
+border-radius: var(--radius-pill);
+font-size: .9rem;
+font-weight: 750;
+line-height: 1;
+cursor: pointer;
+transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.button:active { transform: scale(.97); }
+.button--primary {
+background: var(--coral);
+color: var(--navy-on-coral);
+border-color: var(--coral);
+}
+.button--primary:hover { background: #ff8064; border-color: #ff8064; }
+.button--ghost {
+border-color: rgba(234, 240, 250, .62);
+background: rgba(6, 11, 22, .2);
+color: var(--text);
+}
+.button--ghost:hover { border-color: rgba(234, 240, 250, .65); background: rgba(255,255,255,.06); }
+/* Shared dark glass treatment */
+.glass {
+border: 1px solid var(--glass-border);
+background: var(--glass-bg);
+box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 16px 48px rgba(0,0,0,.22);
+-webkit-backdrop-filter: blur(22px) saturate(180%);
+backdrop-filter: blur(22px) saturate(180%);
+}
+/* Floating navigation */
+.site-header {
+position: absolute;
+z-index: 20;
+top: calc(var(--safe-top) + 1.15rem);
+left: 0;
+width: 100%;
+padding-inline: max(1.25rem, var(--safe-left));
+}
+.nav-shell {
+background: rgba(6,11,22,.9);
+width: min(100%, 1360px);
+min-height: var(--nav-height);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 1.5rem;
+margin-inline: auto;
+padding: .55rem .65rem .55rem 1.25rem;
+border-radius: var(--radius-pill);
+}
+.wordmark {
+flex: 0 0 auto;
+display: inline-block;
+color: var(--text);
+font-family: var(--font-display);
+font-size: 1.75rem;
+font-style: italic;
+font-weight: 800;
+letter-spacing: -.09em;
+line-height: 1;
+transform: skewX(-7deg);
+}
+.desktop-nav {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: clamp(1rem, 2.1vw, 2rem);
+margin-left: auto;
+}
+.desktop-nav a, .mobile-nav a {
+color: var(--muted);
+font-size: .84rem;
+font-weight: 650;
+transition: color var(--dur-fast) var(--ease-out);
+}
+.desktop-nav a {
+min-height: 44px;
+display: flex;
+align-items: center;
+}
+.desktop-nav a:hover, .mobile-nav a:hover { color: var(--text); }
+.nav-actions { display: flex; align-items: center; gap: .55rem; }
+.nav-actions .button { min-height: 44px; padding-inline: 1.05rem; font-size: .82rem; }
+.menu-toggle {
+width: 44px;
+height: 44px;
+display: none;
+place-items: center;
+padding: 0;
+border: 1px solid rgba(234,240,250,.62);
+border-radius: 50%;
+background: rgba(6,11,22,.25);
+color: var(--text);
+cursor: pointer;
+}
+.menu-toggle svg { width: 19px; height: 19px; }
+.mobile-nav {
+display: none;
+width: min(100%, 1360px);
+margin: .6rem auto 0;
+padding: .7rem;
+border-radius: 24px;
+opacity: 0;
+visibility: hidden;
+transform: translateY(-8px) scale(.98);
+transform-origin: top right;
+pointer-events: none;
+transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+}
+.mobile-nav a {
+min-height: 44px;
+display: flex;
+align-items: center;
+padding: .7rem 1rem;
+border-radius: 14px;
+}
+.mobile-nav a:hover { background: rgba(255,255,255,.06); }
+.mobile-nav.is-open {
+display: block;
+opacity: 1;
+visibility: visible;
+transform: translateY(0) scale(1);
+pointer-events: auto;
+transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s;
+}
+.mobile-nav[hidden] { display: none !important; }
+/* Hero foundation and founders portrait column. */
+.hero {
+position: relative;
+isolation: isolate;
+min-height: 100svh;
+display: flex;
+align-items: center;
+overflow: hidden;
+padding: calc(var(--safe-top) + 8.5rem) 0 5.5rem;
+background: #060B16;
+}
+.hero-content {
+width: min(calc(100% - 2.5rem), var(--container));
+margin-inline: auto;
+display: grid;
+grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+align-items: center;
+gap: clamp(2rem, 5vw, 5rem);
+}
+.hero-copy { width: 100%; min-width: 0; }
+.hero h1 {
+max-width: none;
+margin: 0 0 1.5rem;
+font-size: clamp(2.4rem, 5.2vw, 4.75rem);
+font-weight: 780;
+letter-spacing: -.045em;
+line-height: .98;
+color: #EAF0FA;
+text-align: left;
+}
+.hero h1 > span { display: block; }
+/* Hero motion: progressive enhancement keeps the copy visible if animation cannot start. */
+.hero-title--kinetic .hero-line {
+overflow: hidden;
+padding-block: .055em .1em;
+margin-block: -.055em -.1em;
+}
+.hero-title--kinetic .hero-line + .hero-line { margin-top: .065em; }
+.hero-title--kinetic .hero-word {
+position: relative;
+display: inline-block;
+}
+html.has-hero-motion .hero-title--kinetic .hero-word {
+opacity: 0;
+transform: translate3d(0, 105%, 0);
+animation: hero-word-arrive 600ms var(--ease-out) forwards;
+animation-delay: var(--word-delay, 0ms);
+}
+.hero-title--kinetic .hero-line:first-child .hero-word:nth-child(1) { --word-delay: 0ms; }
+.hero-title--kinetic .hero-line:first-child .hero-word:nth-child(2) { --word-delay: 50ms; }
+.hero-title--kinetic .hero-line:first-child .hero-word:nth-child(3) { --word-delay: 100ms; }
+.hero-title--kinetic .hero-line:first-child .hero-word:nth-child(4) { --word-delay: 150ms; }
+.hero-title--kinetic .hero-line:last-child .hero-word:nth-child(1) { --word-delay: 120ms; }
+.hero-title--kinetic .hero-line:last-child .hero-word:nth-child(2) { --word-delay: 170ms; }
+.hero-title--kinetic .hero-line:last-child .hero-word:nth-child(3) { --word-delay: 220ms; }
+.hero-title--kinetic .hero-line:last-child .hero-word:nth-child(4) { --word-delay: 270ms; }
+.hero-title--kinetic .hero-line:first-child .hero-word:nth-child(3)::after {
+position: absolute;
+right: 0;
+bottom: .015em;
+left: 0;
+height: 3px;
+border-radius: 999px;
+background: var(--coral);
+content: "";
+transform: scaleX(1);
+transform-origin: left center;
+}
+html.has-hero-motion .hero-title--kinetic .hero-line:first-child .hero-word:nth-child(3)::after {
+transform: scaleX(0);
+animation: hero-underline-draw 420ms var(--ease-out) 700ms forwards;
+}
+@keyframes hero-word-arrive {
+from { opacity: 0; transform: translate3d(0, 105%, 0); }
+to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes hero-underline-draw {
+to { transform: scaleX(1); }
+}
+.hero-description, .project-form { opacity: 1; transform: none; }
+html.has-hero-motion .hero-description,
+html.has-hero-motion .project-form {
+opacity: 0;
+transform: translate3d(0, 16px, 0);
+animation: hero-copy-arrive 400ms var(--ease-out) forwards;
+}
+html.has-hero-motion .hero-description { animation-delay: 560ms; }
+html.has-hero-motion .project-form { animation-delay: 640ms; }
+@keyframes hero-copy-arrive {
+to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+/* Project-start pill */
+.project-form {
+width: min(100%, 26rem);
+min-height: 3.5rem;
+display: flex;
+align-items: center;
+gap: .65rem;
+padding: .35rem .4rem .35rem 1rem;
+border: 1px solid rgba(255,255,255,.72);
+border-radius: var(--radius-pill);
+background: rgba(250,252,255,.97);
+box-shadow: 0 12px 38px rgba(0,0,0,.2);
+}
+.project-form:focus-within { outline: 3px solid var(--coral); outline-offset: 4px; }
+.project-form-icon {
+flex: 0 0 auto;
+width: 19px;
+height: 19px;
+color: var(--brand-blue);
+}
+.project-form-label {
+flex: 0 0 auto;
+color: #18365f;
+font-size: .82rem;
+font-weight: 750;
+white-space: nowrap;
+}
+.project-form-divider {
+width: 1px;
+height: 23px;
+flex: 0 0 auto;
+background: #d5deea;
+}
+.project-form input {
+width: 100%;
+min-width: 0;
+border: 0;
+outline: 0;
+background: transparent;
+color: #10294c;
+font-size: 1rem;
+}
+.project-form input::placeholder { color: #65758d; opacity: 1; }
+.project-form input:focus-visible { outline: 0; }
+.project-submit {
+width: 44px;
+height: 44px;
+flex: 0 0 44px;
+display: grid;
+place-items: center;
+border: 0;
+border-radius: 50%;
+background: var(--coral);
+color: var(--navy-on-coral);
+cursor: pointer;
+transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.project-submit:hover { background: #ff8064; }
+.project-submit:active { transform: scale(.97); }
+.project-submit svg { width: 18px; height: 18px; }
+.hero-secondary {
+min-height: 44px;
+display: inline-flex;
+align-items: center;
+padding-block: .45rem;
+margin-top: 1.15rem;
+color: var(--text);
+font-size: .88rem;
+font-weight: 650;
+text-decoration: underline;
+text-decoration-color: rgba(234,240,250,.5);
+text-underline-offset: 5px;
+transition: text-decoration-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.hero-secondary:hover { color: #fff; text-decoration-color: var(--coral); }
+.founder-rotator {
+position: relative;
+z-index: 0;
+width: min(100%, 440px);
+justify-self: end;
+padding: 0;
+}
+.founder-rotator::before {
+position: absolute;
+z-index: -1;
+inset: 14px -14px -14px 14px;
+border-radius: 32px;
+background: #1F4C8F;
+content: "";
+transform: rotate(3deg);
+transform-origin: center;
+}
+html.has-hero-motion .founder-rotator {
+opacity: 0;
+transform: translate3d(0, 16px, 0);
+animation: hero-copy-arrive 500ms var(--ease-out) 560ms forwards;
+}
+.founder-card {
+position: relative;
+width: 100%;
+max-width: 440px;
+aspect-ratio: 4 / 5;
+overflow: hidden;
+isolation: isolate;
+border-radius: 32px;
+background: #0A1D3B;
+touch-action: pan-y;
+outline-offset: 6px;
+}
+.founder-slide {
+position: absolute;
+z-index: 0;
+inset: 0;
+overflow: hidden;
+clip-path: inset(0 100% 0 0 round 32px);
+opacity: 0;
+pointer-events: none;
+transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms var(--ease-out);
+}
+.founder-slide.is-active {
+z-index: 1;
+clip-path: inset(0 0 0 0 round 32px);
+opacity: 1;
+}
+.founder-slide.is-incoming {
+z-index: 2;
+clip-path: inset(0 100% 0 0 round 32px);
+opacity: 1;
+}
+.founder-slide.is-wiping {
+clip-path: inset(0 0 0 0 round 32px);
+}
+.founder-slide img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center 25%;
+transform: scale(1);
+transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.founder-slide.is-incoming img { transform: scale(1.05); }
+.founder-slide.is-wiping img { transform: scale(1); }
+.founder-develop-overlay {
+position: absolute;
+inset: 0;
+background: #1F4C8F;
+opacity: 0;
+pointer-events: none;
+transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.founder-slide.is-incoming .founder-develop-overlay { opacity: .6; }
+.founder-slide.is-wiping .founder-develop-overlay { opacity: 0; }
+.founder-fallback {
+position: absolute;
+inset: 0;
+display: none;
+place-items: center;
+background: #0A1D3B;
+color: #EAF0FA;
+font-family: var(--font-display);
+font-size: clamp(5rem, 14vw, 9rem);
+font-weight: 800;
+letter-spacing: -.08em;
+}
+.founder-slide.has-failed img { display: none; }
+.founder-slide.has-failed .founder-fallback { display: grid; }
+.founder-caption {
+position: absolute;
+z-index: 4;
+right: 18px;
+bottom: 18px;
+left: 18px;
+padding: 1rem 1.1rem;
+border: 1px solid rgba(234,240,250,.18);
+border-radius: 18px;
+background: rgba(10,18,34,.62);
+-webkit-backdrop-filter: blur(16px);
+backdrop-filter: blur(16px);
+}
+.founder-caption-copy { opacity: 1; transform: none; }
+.founder-caption-copy.is-leaving { animation: founder-caption-leave 160ms var(--ease-out) forwards; }
+.founder-caption-copy.is-entering { animation: founder-caption-enter 260ms var(--ease-out) both; }
+.founder-name {
+margin: 0;
+color: #EAF0FA;
+font-family: var(--font-display);
+font-size: 1.25rem;
+font-weight: 650;
+line-height: 1.25;
+text-shadow: 0 1px 8px rgba(0,0,0,.45);
+}
+.founder-role {
+margin: .2rem 0 0;
+color: #B3BFD3;
+font-size: .9375rem;
+line-height: 1.35;
+text-shadow: 0 1px 8px rgba(0,0,0,.55);
+}
+@keyframes founder-caption-leave {
+to { opacity: 0; transform: translate3d(0, 0, 0); }
+}
+@keyframes founder-caption-enter {
+from { opacity: 0; transform: translate3d(0, 8px, 0); }
+to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.founder-controls {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: .75rem;
+margin-top: 1rem;
+}
+.founder-pause {
+width: 3rem;
+height: 3rem;
+flex: 0 0 3rem;
+display: grid;
+place-items: center;
+border: 1px solid rgba(234,240,250,.2);
+border-radius: 50%;
+background: rgba(10,18,34,.62);
+color: #EAF0FA;
+-webkit-backdrop-filter: blur(16px);
+backdrop-filter: blur(16px);
+cursor: pointer;
+transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.founder-pause:hover { background: rgba(31,76,143,.8); }
+.founder-pause:active { transform: scale(.97); }
+.founder-pause svg { width: 17px; height: 17px; }
+.founder-dots { display: flex; align-items: center; gap: .65rem; }
+.founder-dot {
+width: 12px;
+height: 12px;
+padding: 0;
+border: 1px solid rgba(234,240,250,.72);
+border-radius: 50%;
+background: transparent;
+cursor: pointer;
+transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.founder-dot[aria-current="true"] { border-color: #FF6B4A; background: #FF6B4A; }
+.founder-dot:active { transform: scale(.9); }
+.founder-announcer {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip: rect(0,0,0,0);
+white-space: nowrap;
+border: 0;
+}
+/* Footer shell */
+.site-footer {
+padding-block: 2rem calc(2rem + var(--safe-bottom));
+border-top: 1px solid var(--line);
+background: var(--page);
+color: var(--quiet);
+font-size: .82rem;
+}
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.footer-mark { color: var(--text); font-family: var(--font-display); font-style: italic; font-weight: 800; letter-spacing: -.08em; }
+/* Phase 2 — Contact section */
+.contact-section {
+padding-block: clamp(5rem, 9vw, 7.5rem);
+background: var(--section-alt);
+}
+.contact-card {
+width: min(100%, 1100px);
+display: grid;
+grid-template-columns: .9fr 1.1fr;
+gap: clamp(2rem, 5vw, 4rem);
+margin-inline: auto;
+padding: clamp(1.5rem, 4vw, 3.5rem);
+border: 1px solid var(--line);
+border-radius: 32px;
+background: var(--surface);
+}
+.contact-intro { min-width: 0; }
+.contact-tag {
+display: inline-flex;
+align-items: center;
+min-height: 2rem;
+margin-bottom: 1.5rem;
+padding: .35rem .85rem;
+border: 1px solid #6A9BE0;
+border-radius: var(--radius-pill);
+color: #9DB9E6;
+font-size: .875rem;
+line-height: 1;
+}
+.contact-title {
+max-width: 10ch;
+margin-bottom: 1rem;
+color: var(--text);
+font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+font-weight: 740;
+letter-spacing: -.05em;
+line-height: .99;
+}
+.contact-description {
+max-width: 26rem;
+margin-bottom: 2rem;
+color: var(--muted);
+}
+.contact-methods { display: grid; gap: .75rem; }
+.contact-method {
+min-width: 0;
+display: flex;
+align-items: center;
+gap: .9rem;
+padding: .7rem;
+border: 1px solid transparent;
+border-radius: 18px;
+transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.contact-method:hover {
+border-color: #6A9BE0;
+background: rgba(31,76,143,.10);
+}
+.contact-method:focus-visible {
+outline: 3px solid var(--coral);
+outline-offset: 3px;
+}
+.contact-icon {
+width: 2.75rem;
+height: 2.75rem;
+flex: 0 0 2.75rem;
+display: grid;
+place-items: center;
+border: 1px solid var(--line);
+border-radius: 14px;
+background: var(--page);
+color: #9DB9E6;
+}
+.contact-icon svg { width: 20px; height: 20px; }
+.contact-method-copy { min-width: 0; display: grid; gap: .1rem; }
+.contact-method-title { color: var(--text); font-size: .94rem; font-weight: 650; }
+.contact-method-detail {
+color: var(--quiet);
+font-size: .82rem;
+line-height: 1.45;
+overflow-wrap: anywhere;
+}
+.contact-referral {
+max-width: 27rem;
+margin: 1.5rem 0 0;
+color: var(--quiet);
+font-size: .84rem;
+line-height: 1.65;
+}
+.contact-illustration {
+position: relative;
+width: 140px;
+max-width: 100%;
+margin-top: 1.1rem;
+margin-left: 0;
+}
+.contact-illustration img { max-height: 140px; }
+.contact-form-wrap { min-width: 0; }
+.contact-form { display: grid; gap: 1.1rem; }
+.form-field { min-width: 0; display: grid; gap: .45rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.form-label, .form-legend {
+color: var(--text);
+font-size: .88rem;
+font-weight: 650;
+}
+.contact-input, .contact-textarea {
+width: 100%;
+font-size: 16px;
+min-width: 0;
+border: 1px solid var(--line);
+border-radius: 14px;
+padding: .85rem 1rem;
+background: var(--page);
+color: var(--text);
+font: inherit;
+font-size: 16px;
+line-height: 1.5;
+transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.contact-input { min-height: 3.25rem; }
+.contact-textarea { min-height: 9rem; resize: vertical; }
+.contact-input::placeholder, .contact-textarea::placeholder { color: var(--quiet); opacity: 1; }
+.contact-input:focus, .contact-textarea:focus {
+outline: 3px solid var(--coral);
+outline-offset: 3px;
+border-color: #6A9BE0;
+box-shadow: none;
+}
+.contact-input[aria-invalid="true"], .contact-textarea[aria-invalid="true"] {
+border-color: var(--coral-soft);
+}
+.field-error {
+min-height: 0;
+color: var(--coral-soft);
+font-size: .8rem;
+line-height: 1.4;
+}
+.field-error:empty { display: none; }
+.field-error:not(:empty) { animation: field-error-arrive var(--dur-fast) var(--ease-out) both; }
+@keyframes field-error-arrive {
+from { opacity: 0; transform: translate3d(0, 4px, 0); }
+to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.interest-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.interest-options { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.interest-option { position: relative; }
+.interest-option input {
+position: absolute;
+width: 1px;
+height: 1px;
+opacity: 0;
+pointer-events: none;
+}
+.interest-option span {
+min-height: 2.75rem;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: .55rem .9rem;
+border: 1px solid var(--line);
+border-radius: var(--radius-pill);
+color: var(--muted);
+font-size: .84rem;
+cursor: pointer;
+transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.interest-option input:checked + span {
+border-color: #9DB9E6;
+background: var(--brand-blue);
+color: #fff;
+}
+.interest-option input:focus-visible + span {
+outline: 3px solid var(--coral);
+outline-offset: 3px;
+}
+.contact-submit {
+width: fit-content;
+min-width: 174px;
+min-height: 3rem;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: .65rem;
+padding: .75rem 1.3rem;
+border: 0;
+border-radius: var(--radius-pill);
+background: var(--coral);
+color: var(--navy-on-coral);
+font-size: .92rem;
+font-weight: 650;
+cursor: pointer;
+transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.contact-submit:hover { background: #FF8467; }
+.contact-submit:active { transform: scale(.97); }
+.contact-submit:disabled { opacity: .7; cursor: wait; }
+.contact-submit svg { width: 17px; height: 17px; }
+.form-status { min-height: 1.5rem; margin: 0; font-size: .88rem; line-height: 1.5; }
+.form-status.success { color: #4ADE9A; animation: status-fade-in var(--dur-base) var(--ease-out) both; }
+.form-status.error { color: var(--coral-soft); }
+@keyframes status-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.submit-label { display: inline-block; transition: opacity 120ms linear; }
+.contact-submit.is-label-changing .submit-label { opacity: 0; }
+.form-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.honeypot { position: absolute !important; left: -5000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+/* Phase 3 — How we work */
+.process-section {
+padding-block: clamp(5rem, 9vw, 7.5rem);
+background: var(--page);
+overflow-x: clip;
+}
+.process-heading {
+max-width: 16ch;
+margin: 0 0 1rem;
+color: var(--text);
+font-size: clamp(2.1rem, 5vw, 3.75rem);
+font-weight: 740;
+letter-spacing: -.05em;
+line-height: .99;
+}
+.process-intro {
+max-width: 36rem;
+margin: 0 0 3rem;
+color: var(--muted);
+font-size: 1rem;
+line-height: 1.7;
+}
+.steps { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.step-card {
+min-height: 26rem;
+display: grid;
+grid-template-columns: 1.1fr .9fr;
+overflow: hidden;
+border: 1px solid var(--line);
+border-radius: 28px;
+background: var(--surface);
+}
+.step-copy {
+min-width: 0;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+justify-content: center;
+padding: clamp(1.5rem, 4vw, 3rem);
+}
+.step-label {
+display: inline-flex;
+align-items: center;
+min-height: 2rem;
+margin-bottom: 1.25rem;
+padding: .35rem .85rem;
+border: 1px solid var(--brand-blue);
+border-radius: var(--radius-pill);
+color: #9DB9E6;
+font-size: .875rem;
+line-height: 1;
+}
+.step-title {
+max-width: 15ch;
+margin: 0 0 .85rem;
+color: var(--text);
+font-size: clamp(1.75rem, 3vw, 2.5rem);
+font-weight: 700;
+letter-spacing: -.045em;
+line-height: 1.02;
+}
+.step-description { max-width: 30rem; margin: 0 0 1.35rem; color: var(--muted); line-height: 1.65; }
+.step-points {
+width: 100%;
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: .85rem 1rem;
+margin: 0 0 1.7rem;
+padding: 0;
+list-style: none;
+}
+.step-points li {
+min-width: 0;
+display: flex;
+align-items: flex-start;
+gap: .55rem;
+color: var(--text);
+font-size: .9375rem;
+line-height: 1.45;
+}
+.step-points svg { width: 18px; height: 18px; flex: 0 0 18px; margin-top: .08rem; color: #9DB9E6; }
+.step-action {
+min-height: 3rem;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: .65rem;
+margin-top: auto;
+padding: .75rem 1.2rem;
+border: 1px solid transparent;
+border-radius: var(--radius-pill);
+font-size: .9rem;
+font-weight: 700;
+line-height: 1;
+transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.step-action:active { transform: scale(.97); }
+.step-action svg { width: 17px; height: 17px; }
+.step-action--primary { background: var(--coral); color: var(--navy-on-coral); }
+.step-action--primary:hover { background: #FF8467; }
+.step-action--ghost { border-color: var(--text); background: transparent; color: var(--text); }
+.step-action--ghost:hover { background: rgba(234,240,250,.08); }
+/* Phase 8 — decorative Open Doodles stickers. */
+.illustration-sticker {
+position: absolute;
+z-index: 3;
+display: grid;
+place-items: center;
+width: 38%;
+max-width: 220px;
+padding: 10px;
+border: 1px solid rgba(10,29,59,0.25);
+border-radius: 18px;
+background: #EAF0FA;
+box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+pointer-events: none;
+}
+.illustration-sticker img {
+display: block;
+width: 100%;
+height: auto;
+max-height: 190px;
+object-fit: contain;
+pointer-events: none;
+filter: url(#brand-tone);
+}
+.step-visual {
+min-width: 0;
+min-height: 26rem;
+position: relative;
+display: grid;
+place-items: center;
+overflow: visible;
+background: var(--deep-blue);
+}
+.step-card--reverse .step-visual { order: -1; }
+.step-visual .illustration-sticker {
+right: -12px;
+bottom: -12px;
+}
+.step-visual--chat .illustration-sticker,
+.step-visual--scope .illustration-sticker { transform: rotate(-4deg); }
+.step-visual--draft .illustration-sticker { transform: rotate(3deg); }
+.visual-caption {
+position: absolute;
+right: 1.25rem;
+bottom: 1rem;
+color: #8393AD;
+font-size: .72rem;
+letter-spacing: .04em;
+}
+/* Step 1 visual: a simple discovery conversation. */
+.chat-scene { width: min(82%, 390px); display: grid; gap: 1rem; }
+.chat-bubble { max-width: 88%; padding: 1.1rem 1.2rem; border-radius: 18px; font-size: clamp(.85rem, 1.2vw, 1rem); font-weight: 600; line-height: 1.45; }
+.chat-bubble--question { justify-self: start; border-bottom-left-radius: 5px; background: var(--brand-blue); color: #fff; }
+.chat-bubble--answer { justify-self: end; border-bottom-right-radius: 5px; background: var(--text); color: var(--navy-on-coral); }
+.typing-dots { display: flex; gap: .35rem; justify-self: start; padding: .8rem 1rem; border: 1px solid rgba(234,240,250,.16); border-radius: var(--radius-pill); background: rgba(14,23,40,.8); }
+.typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: #9DB9E6; }
+/* Step 2 visual: an illustrative proof-of-concept sheet. */
+.draft-scene { width: min(76%, 340px); position: relative; }
+.draft-sheet {
+min-height: 20rem;
+padding: 2rem 1.7rem;
+transform: rotate(-3deg);
+border-radius: 18px;
+background: var(--text);
+box-shadow: 0 24px 55px rgba(0,0,0,.24);
+color: var(--navy-on-coral);
+}
+.draft-mark { width: 78px; height: 78px; position: relative; margin: .25rem 0 1.7rem; border: 5px solid var(--brand-blue); border-radius: 50%; }
+.draft-mark::after { content: ""; position: absolute; width: 76px; height: 13px; top: 28px; left: 13px; transform: rotate(-38deg); border-radius: 3px; background: var(--coral); }
+.draft-line { height: 9px; margin: .7rem 0; border-radius: 99px; background: #B9C5D8; }
+.draft-line--long { width: 82%; }
+.draft-line--short { width: 54%; }
+.draft-swatches { display: flex; gap: .65rem; margin-top: 1.8rem; }
+.draft-swatches span { width: 34px; height: 34px; border: 1px solid rgba(11,27,51,.16); border-radius: 9px; }
+.draft-swatches span:nth-child(1) { background: #1F4C8F; }
+.draft-swatches span:nth-child(2) { background: #FF6B4A; }
+.draft-swatches span:nth-child(3) { background: #0B1B33; }
+.concept-stamp {
+position: absolute;
+right: -1.1rem;
+bottom: 1.1rem;
+padding: .55rem .8rem;
+transform: rotate(-8deg);
+border: 3px solid var(--coral);
+border-radius: 8px;
+background: var(--text);
+color: #0B1B33;
+font-family: var(--font-display);
+font-size: 1.05rem;
+font-weight: 800;
+letter-spacing: .08em;
+}
+/* Step 3 visual: a scope checklist. */
+.scope-card { width: min(78%, 360px); padding: 1.4rem; border: 1px solid rgba(234,240,250,.12); border-radius: 20px; background: var(--surface); box-shadow: 0 22px 50px rgba(0,0,0,.22); }
+.scope-heading { margin: 0 0 1.2rem; color: var(--text); font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: -.03em; }
+.scope-row { display: flex; align-items: center; gap: .8rem; padding: .85rem 0; border-top: 1px solid var(--line); }
+.scope-dot { width: 11px; height: 11px; flex: 0 0 11px; border: 1.5px solid #9DB9E6; border-radius: 50%; }
+.scope-dot--active { border-color: var(--coral); background: var(--coral); }
+.scope-row-label { min-width: 6.5rem; color: var(--text); font-size: .84rem; font-weight: 600; }
+.scope-bar { height: 6px; flex: 1; border-radius: 99px; background: #1F4C8F; opacity: .8; }
+/* Phase 4 — Pricing */
+.pricing-section {
+padding-block: clamp(5rem, 9vw, 7.5rem);
+background: var(--page);
+}
+.pricing-heading {
+margin: 0 auto .85rem;
+color: var(--text);
+text-align: center;
+font-size: clamp(2.1rem, 5vw, 3.75rem);
+font-weight: 740;
+letter-spacing: -.05em;
+line-height: 1;
+}
+.pricing-intro {
+max-width: 34rem;
+margin: 0 auto 2rem;
+color: var(--muted);
+text-align: center;
+}
+.founding-offer {
+max-width: 52rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 1.25rem;
+margin: 0 auto 3.5rem;
+padding: 1.1rem 1.35rem;
+border-radius: 20px;
+background: var(--text);
+color: var(--navy-on-coral);
+}
+.founding-offer-copy { display: grid; gap: .15rem; }
+.founding-offer-copy strong { font-size: .98rem; line-height: 1.4; }
+.founding-offer-copy span { font-size: .85rem; line-height: 1.45; }
+.founding-offer-tag {
+flex: 0 0 auto;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 2rem;
+padding: .4rem .8rem;
+border-radius: 999px;
+background: var(--coral);
+color: var(--navy-on-coral);
+font-size: .78rem;
+font-weight: 750;
+white-space: nowrap;
+}
+.plans {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+align-items: end;
+gap: 1.5rem;
+margin: 0;
+padding: 0;
+list-style: none;
+}
+.plan-item { min-width: 0; }
+.plan-card {
+height: 100%;
+min-width: 0;
+display: flex;
+flex-direction: column;
+padding: 2rem 1.75rem;
+border: 1px solid var(--line);
+border-radius: 28px;
+background: var(--surface);
+}
+.plan-title {
+margin: 0 0 .45rem;
+color: var(--text);
+font-family: var(--font-display);
+font-size: 1.5rem;
+font-weight: 700;
+letter-spacing: -.04em;
+line-height: 1.1;
+text-align: center;
+}
+.plan-description {
+min-height: 3rem;
+max-width: 18rem;
+margin: 0 auto 1.35rem;
+color: var(--muted);
+font-size: .9375rem;
+line-height: 1.5;
+text-align: center;
+}
+.plan-price-box {
+min-height: 6rem;
+display: flex;
+flex-wrap: wrap;
+align-items: baseline;
+justify-content: center;
+align-content: center;
+gap: .2rem .45rem;
+margin-bottom: .75rem;
+padding: .85rem .75rem;
+border: 1.5px dashed #3A4D73;
+border-radius: 18px;
+text-align: center;
+}
+.plan-price-prefix { color: var(--text); font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; }
+.plan-price { color: var(--text); font-family: var(--font-display); font-size: clamp(2.1rem, 3vw, 2.8rem); font-weight: 760; letter-spacing: -.055em; line-height: 1; }
+.plan-unit { color: #9AA9C2; font-size: .82rem; }
+.plan-was { flex-basis: 100%; color: #9AA9C2; font-size: .82rem; line-height: 1.2; }
+.plan-founding { margin: 0 0 1.45rem; color: var(--coral-soft); font-size: .82rem; font-weight: 600; line-height: 1.4; text-align: center; }
+.plan-features {
+display: grid;
+gap: .7rem;
+margin: 0 0 1.75rem;
+padding: 0;
+list-style: none;
+}
+.plan-features li {
+display: flex;
+align-items: flex-start;
+gap: .6rem;
+color: var(--text);
+font-size: .9375rem;
+line-height: 1.45;
+}
+.plan-features svg { width: 18px; height: 18px; flex: 0 0 18px; margin-top: .05rem; color: #9DB9E6; }
+.plan-features .not-included { color: #9AA9C2; }
+.plan-features .not-included svg { color: #71829F; }
+.plan-button {
+width: 100%;
+min-height: 3rem;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: .55rem;
+margin-top: auto;
+padding: .75rem 1rem;
+border: 1px solid var(--text);
+border-radius: 999px;
+background: transparent;
+color: var(--text);
+font-size: .9rem;
+font-weight: 700;
+text-align: center;
+transition: transform var(--dur-press) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.plan-button:hover { background: rgba(234,240,250,.08); }
+.plan-button:active { transform: scale(.97); }
+.plan-button svg { width: 17px; height: 17px; }
+.plan-featured-frame {
+min-width: 0;
+padding: 0 .5rem .5rem;
+border-radius: 32px;
+background: var(--brand-blue);
+}
+.plan-featured-tab {
+min-height: 2.8rem;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: .6rem 1rem;
+color: #fff;
+font-family: var(--font-display);
+font-size: 1rem;
+font-weight: 700;
+text-align: center;
+}
+.plan-card--featured {
+min-height: calc(100% + 2.5rem);
+padding-top: 2.75rem;
+border-color: rgba(234,240,250,.12);
+border-radius: 26px;
+background: var(--deep-blue);
+}
+.plan-button--primary {
+border-color: var(--coral);
+background: var(--coral);
+color: var(--navy-on-coral);
+}
+.plan-button--primary:hover { border-color: #FF8467; background: #FF8467; }
+.plan-footnote {
+max-width: 44rem;
+margin: 2rem auto 0;
+color: #9AA9C2;
+font-size: .875rem;
+line-height: 1.6;
+text-align: center;
+}
+.work-section { min-width: 0; overflow-x: clip; background: var(--section-alt); }
+/* Phase 5 — Services bento grid */
+.services-section {
+padding-block: clamp(5rem, 9vw, 7.5rem);
+background: var(--section-alt);
+}
+.services-heading {
+max-width: 18ch;
+margin: 0 0 .9rem;
+color: var(--text);
+font-size: clamp(2.1rem, 5vw, 3.75rem);
+font-weight: 740;
+letter-spacing: -.05em;
+line-height: .99;
+}
+.services-intro {
+max-width: 36rem;
+margin: 0 0 2.75rem;
+color: var(--muted);
+line-height: 1.7;
+}
+.bento {
+display: grid;
+grid-template-columns: repeat(12, minmax(0, 1fr));
+gap: 1.25rem;
+margin: 0;
+padding: 0;
+list-style: none;
+}
+.bento-item { min-width: 0; grid-column: span 4; }
+.bento-item--branding { grid-column: span 5; }
+.bento-item--web { grid-column: span 7; }
+.service-card {
+min-width: 0;
+min-height: 21rem;
+height: 100%;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+border: 1px solid var(--line);
+border-radius: 28px;
+background: var(--surface);
+box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.bento-item--branding .service-card,
+.bento-item--web .service-card { min-height: 23rem; }
+.service-visual {
+min-height: 0;
+flex: 1 1 auto;
+display: grid;
+place-items: center;
+overflow: hidden;
+padding: 1.1rem 1.25rem .65rem;
+}
+.service-visual svg { width: 100%; height: 100%; max-height: 230px; overflow: visible; }
+.bento-item--branding .service-visual svg,
+.bento-item--web .service-visual svg { max-height: 250px; }
+.service-copy { padding: 0 1.5rem 1.5rem; }
+.service-group {
+display: inline-flex;
+align-items: center;
+min-height: 1.8rem;
+margin-bottom: .6rem;
+padding: .28rem .72rem;
+border: 1px solid #6A9BE0;
+border-radius: var(--radius-pill);
+color: #9DB9E6;
+font-size: .8125rem;
+line-height: 1;
+transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.service-title {
+position: relative;
+width: fit-content;
+max-width: 100%;
+margin: 0 0 .35rem;
+color: var(--text);
+font-size: 1.375rem;
+font-weight: 700;
+letter-spacing: -.04em;
+line-height: 1.1;
+}
+.service-title::after {
+content: "";
+position: absolute;
+right: 0;
+bottom: -.2rem;
+left: 0;
+height: 2px;
+border-radius: 2px;
+background: var(--coral);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+.service-card:hover { border-color: #6A9BE0; }
+.service-card:hover .service-group {
+border-color: #6A9BE0;
+background: rgba(31,76,143,.18);
+}
+}
+.service-description {
+max-width: 34rem;
+display: -webkit-box;
+overflow: hidden;
+margin: 0;
+color: var(--muted);
+font-size: .9375rem;
+line-height: 1.5;
+-webkit-box-orient: vertical;
+-webkit-line-clamp: 2;
+}
+.services-close {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 1.25rem;
+margin-top: 2.5rem;
+}
+.services-close p {
+margin: 0;
+color: var(--text);
+font-weight: 600;
+}
+.services-close .button { flex: 0 0 auto; }
+/* =========================================================
+Animated Geometric Characters (#services)
+GPU-friendly SVG group animations with fill-box pivots.
+========================================================= */
+.char-part {
+transform-box: fill-box;
+will-change: transform;
+}
+/* Shared natural eye blink */
+.char-blink {
+transform-box: fill-box;
+transform-origin: center;
+animation: char-blink 4.6s ease-in-out infinite;
+}
+.char-blink--delay-1 { animation-duration: 5.2s; animation-delay: 1.1s; }
+.char-blink--delay-2 { animation-duration: 4.9s; animation-delay: 2.3s; }
+.char-blink--delay-3 { animation-duration: 5.5s; animation-delay: 0.6s; }
+.char-blink--delay-4 { animation-duration: 4.4s; animation-delay: 1.7s; }
+/* 1. Branding character */
+.char-brand-body {
+transform-origin: 50% 90%;
+animation: char-breathe 3.8s ease-in-out infinite;
+}
+.char-brand-head {
+transform-origin: 50% 85%;
+animation: char-brand-tilt 4.8s ease-in-out infinite;
+}
+.char-brand-arm {
+transform-origin: 14% 55%;
+animation: char-brand-nudge 3.6s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+.char-brand-badge {
+transform-origin: center;
+animation: char-badge-align 3.6s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+/* 2. Web design character */
+.char-web-body {
+transform-origin: 50% 92%;
+animation: char-breathe 4.2s ease-in-out 0.4s infinite;
+}
+.char-web-head {
+transform-origin: 50% 85%;
+animation: char-web-head-sway 5.4s ease-in-out infinite;
+}
+.char-web-eyes {
+transform-origin: center;
+animation: char-eye-track 5.4s ease-in-out infinite;
+}
+.char-web-hand {
+transform-origin: 85% 65%;
+animation: char-web-tap 3.2s ease-in-out infinite;
+}
+.char-web-cursor {
+transform-origin: 15% 15%;
+animation: char-cursor-click 3.2s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+/* 3. Consulting characters */
+.char-consult-body-l {
+transform-origin: 50% 92%;
+animation: char-breathe 4.0s ease-in-out infinite;
+}
+.char-consult-arm {
+transform-origin: 15% 60%;
+animation: char-consult-gesture 3.4s ease-in-out infinite;
+}
+.char-consult-body-r {
+transform-origin: 50% 92%;
+animation: char-breathe 4.3s ease-in-out 0.8s infinite;
+}
+.char-consult-head-r {
+transform-origin: 50% 85%;
+animation: char-founder-nod 3.4s ease-in-out 0.4s infinite;
+}
+.char-consult-idea {
+transform-origin: center;
+animation: char-idea-float 3.4s ease-in-out infinite;
+}
+.char-consult-halo {
+transform-origin: center;
+animation: char-halo-pulse 3.4s ease-in-out infinite;
+}
+.char-consult-dot {
+animation: char-dot-travel 3.4s cubic-bezier(.45, .05, .55, .95) infinite;
+}
+/* 4. Media production character */
+.char-media-rig {
+transform-origin: 50% 92%;
+animation: char-media-frame 4.1s ease-in-out infinite;
+}
+.char-media-head {
+transform-origin: 50% 85%;
+animation: char-media-lean 4.1s ease-in-out infinite;
+}
+.char-rec-dot {
+animation: char-rec-blink 1.6s ease-in-out infinite;
+}
+.char-media-playhead {
+transform-origin: center;
+animation: char-playhead-pulse 2.8s ease-in-out infinite;
+}
+/* Pause decorative SVG motion when its service illustration is off-screen. */
+.service-visual:not(.is-in-view) svg *,
+html.is-tab-hidden .service-visual svg * {
+animation-play-state: paused !important;
+}
+/* Hover liveliness enhancement */
+@media (hover: hover) and (pointer: fine) {
+.service-card:hover .char-brand-arm,
+.service-card:hover .char-brand-badge { animation-duration: 2.4s; }
+.service-card:hover .char-web-hand,
+.service-card:hover .char-web-cursor { animation-duration: 2.2s; }
+.service-card:hover .char-consult-arm,
+.service-card:hover .char-consult-head-r,
+.service-card:hover .char-consult-dot { animation-duration: 2.4s; }
+.service-card:hover .char-media-rig,
+.service-card:hover .char-media-head { animation-duration: 2.8s; }
+}
+@keyframes char-blink {
+0%, 44%, 50%, 94%, 100% { transform: scaleY(1); }
+47%, 97% { transform: scaleY(0.1); }
+}
+@keyframes char-breathe {
+0%, 100% { transform: translateY(0) scaleY(1); }
+50% { transform: translateY(-2.5px) scaleY(1.018); }
+}
+@keyframes char-brand-tilt {
+0%, 100% { transform: rotate(0deg) translateY(0); }
+35% { transform: rotate(-4deg) translateY(-1.5px); }
+70% { transform: rotate(3deg) translateY(0); }
+}
+@keyframes char-brand-nudge {
+0%, 100% { transform: rotate(0deg) translateX(0); }
+45% { transform: rotate(-10deg) translate(4px, -3px); }
+65% { transform: rotate(-8deg) translate(6px, -4px); }
+}
+@keyframes char-badge-align {
+0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+45%, 68% { transform: translate(8px, -6px) rotate(0deg); }
+}
+@keyframes char-web-head-sway {
+0%, 100% { transform: rotate(0deg); }
+35% { transform: rotate(-3.5deg); }
+75% { transform: rotate(2.5deg); }
+}
+@keyframes char-eye-track {
+0%, 100% { transform: translateX(0); }
+30%, 50% { transform: translateX(-4.5px); }
+75%, 88% { transform: translateX(2.5px); }
+}
+@keyframes char-web-tap {
+0%, 100% { transform: rotate(0deg) translateY(0); }
+45% { transform: rotate(7deg) translateY(-4px); }
+58% { transform: rotate(-2deg) translateY(2px); }
+}
+@keyframes char-cursor-click {
+0%, 100% { transform: translate(0, 0) scale(1); }
+45% { transform: translate(-18px, 12px) scale(1); }
+56% { transform: translate(-18px, 12px) scale(0.84); }
+68% { transform: translate(-18px, 12px) scale(1); }
+}
+@keyframes char-consult-gesture {
+0%, 100% { transform: rotate(0deg); }
+45% { transform: rotate(-14deg) translateY(-2px); }
+70% { transform: rotate(-6deg); }
+}
+@keyframes char-founder-nod {
+0%, 100% { transform: rotate(0deg) translateY(0); }
+45% { transform: rotate(-5deg) translateY(2px); }
+62% { transform: rotate(2deg) translateY(-1px); }
+78% { transform: rotate(-3deg) translateY(1px); }
+}
+@keyframes char-idea-float {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-5px); }
+}
+@keyframes char-halo-pulse {
+0%, 100% { opacity: 0.22; transform: scale(0.92); }
+50% { opacity: 0.55; transform: scale(1.12); }
+}
+@keyframes char-dot-travel {
+0% { transform: translateX(0); opacity: 0.35; }
+15% { opacity: 1; }
+85% { opacity: 1; }
+100% { transform: translateX(132px); opacity: 0.35; }
+}
+@keyframes char-media-frame {
+0%, 100% { transform: translate(0, 0) rotate(0deg); }
+50% { transform: translate(3px, -3px) rotate(1.8deg); }
+}
+@keyframes char-media-lean {
+0%, 100% { transform: rotate(0deg); }
+50% { transform: rotate(3.5deg); }
+}
+@keyframes char-rec-blink {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.2; }
+}
+@keyframes char-playhead-pulse {
+0%, 100% { transform: translateX(0) scale(1); }
+50% { transform: translateX(22px) scale(1.12); }
+}
+@media (max-width: 899px) {
+.bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bento-item, .bento-item--branding, .bento-item--web { grid-column: span 1; }
+.bento-item--branding, .bento-item--web { grid-column: 1 / -1; }
+}
+@media (max-width: 559px) {
+.bento { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.bento-item, .bento-item--branding, .bento-item--web { grid-column: 1; }
+.service-card, .bento-item--branding .service-card, .bento-item--web .service-card { min-height: 20rem; }
+.service-visual { min-height: 12rem; padding: 1rem 1.1rem .5rem; }
+.service-copy { padding: 0 1.25rem 1.35rem; }
+.services-intro { margin-bottom: 2rem; }
+.services-close { align-items: stretch; flex-direction: column; }
+.services-close .button { align-self: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+.service-card, .service-group, .service-title::after, .service-visual svg {
+transition: none !important;
+}
+.service-card:hover .service-visual svg { transform: none; }
+.char-part,
+.char-blink,
+.char-brand-body,
+.char-brand-head,
+.char-brand-arm,
+.char-brand-badge,
+.char-web-body,
+.char-web-head,
+.char-web-eyes,
+.char-web-hand,
+.char-web-cursor,
+.char-consult-body-l,
+.char-consult-arm,
+.char-consult-body-r,
+.char-consult-head-r,
+.char-consult-idea,
+.char-consult-halo,
+.char-consult-dot,
+.char-media-rig,
+.char-media-head,
+.char-rec-dot,
+.char-media-playhead {
+animation: none !important;
+transform: none !important;
+}
+}
+@media (max-width: 1099px) {
+.plans { grid-template-columns: 1fr; max-width: 28rem; margin-inline: auto; gap: 1.5rem; }
+.plan-card--featured { min-height: 0; padding-top: 2rem; }
+.founding-offer { margin-bottom: 2.5rem; }
+}
+@media (max-width: 559px) {
+.founding-offer { align-items: flex-start; flex-direction: column; gap: .75rem; padding: 1.1rem; }
+.plan-card { padding: 1.65rem 1.35rem; }
+.plan-card--featured { padding-top: 1.9rem; }
+}
+@media (max-width: 859px) {
+.step-card { grid-template-columns: 1fr; }
+.step-card--reverse .step-visual { order: -1; }
+.step-visual { min-height: 0; aspect-ratio: 16 / 10; }
+.step-copy { padding: clamp(1.5rem, 5vw, 2.5rem); }
+}
+@media (max-width: 559px) {
+.process-intro { margin-bottom: 2rem; }
+.step-points { grid-template-columns: 1fr; gap: .7rem; }
+.step-visual { aspect-ratio: 16 / 10; }
+.chat-scene { width: 84%; }
+.draft-sheet { min-height: 15rem; padding: 1.4rem; }
+.draft-mark { width: 58px; height: 58px; border-width: 4px; margin-bottom: 1rem; }
+.draft-mark::after { width: 58px; height: 10px; top: 20px; left: 10px; }
+.draft-swatches { margin-top: 1.2rem; }
+.draft-swatches span { width: 27px; height: 27px; }
+.concept-stamp { right: -.8rem; bottom: .7rem; font-size: .85rem; }
+}
+@media (max-width: 899px) {
+.contact-card { grid-template-columns: 1fr; gap: 2.5rem; }
+.contact-title { max-width: 12ch; }
+}
+@media (max-width: 559px) {
+.contact-section { padding-block: 4.5rem; }
+.contact-card { gap: 2rem; border-radius: 24px; }
+.form-row { grid-template-columns: 1fr; }
+.contact-submit { width: 100%; }
+.contact-referral { margin-top: 1.1rem; }
+.contact-illustration { width: 110px; }
+}
+@media (max-width: 859px) {
+:root { --nav-height: 60px; }
+.site-header {
+top: calc(var(--safe-top) + .65rem);
+padding-inline: max(.85rem, var(--safe-left)) max(.85rem, var(--safe-right));
+}
+.nav-shell { min-height: var(--nav-height); padding: .45rem .5rem .45rem 1rem; gap: .6rem; }
+.desktop-nav, .nav-actions .button--ghost { display: none; }
+.nav-actions { margin-left: auto; }
+.nav-actions .button--primary { min-height: 44px; padding-inline: .95rem; }
+.menu-toggle { display: grid; }
+.mobile-nav { display: block; padding: .55rem; }
+.hero {
+min-height: 100svh;
+padding: calc(var(--safe-top) + 7.7rem) 0 4rem;
+background: #060B16;
+}
+.hero-content { width: min(calc(100% - 2rem), var(--container)); }
+.hero-copy { width: min(100%, 650px); }
+.hero h1 { max-width: 10ch; font-size: clamp(2.9rem, 11vw, 5.2rem); }
+.hero-description { max-width: 31rem; }
+.project-form { width: 100%; }
+}
+@media (max-width: 420px) {
+.container, .hero-content { width: calc(100% - 2rem); }
+.wordmark { font-size: 1.55rem; }
+.nav-actions .button--primary { min-height: 44px; padding-inline: .8rem; font-size: .78rem; }
+.hero { padding-bottom: 3.2rem; }
+.hero h1 { font-size: clamp(2.9rem, 13vw, 4rem); }
+.project-form { gap: .5rem; padding-left: .8rem; }
+.project-form-label { font-size: .76rem; }
+.project-form input { font-size: 1rem; }
+.project-submit { width: 44px; height: 44px; flex-basis: 44px; }
+.footer-inner { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 999px) {
+.hero h1 { max-width: none; font-size: clamp(2.25rem, 10vw, 3.5rem); }
+.hero {
+align-items: flex-start;
+padding-top: calc(var(--safe-top) + 7.7rem);
+}
+.hero-content {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 0;
+width: min(calc(100% - 2rem), var(--container));
+}
+.hero-copy { width: 100%; max-width: 650px; }
+.founder-rotator {
+width: min(100%, 320px);
+max-width: 320px;
+align-self: center;
+margin-top: 2rem;
+}
+.founder-card { max-width: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+scroll-behavior: auto !important;
+animation: none !important;
+transition: none !important;
+}
+.hero-title--kinetic .hero-word {
+opacity: 1;
+transform: none;
+animation: none;
+}
+.hero-title--kinetic .hero-line:first-child .hero-word:nth-child(3)::after {
+transform: scaleX(1);
+animation: none;
+}
+.founder-rotator { opacity: 1 !important; transform: none !important; animation: none !important; }
+.founder-slide,
+.founder-slide.is-active,
+.founder-slide.is-incoming,
+.founder-slide.is-wiping {
+clip-path: none !important;
+transition: none !important;
+}
+.founder-slide img { transform: none !important; transition: none !important; }
+.founder-develop-overlay { display: none; }
+.founder-caption-copy,
+.founder-caption-copy.is-leaving,
+.founder-caption-copy.is-entering { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+.glass { background: #0A1222; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+:root { --line: #8393AD; --glass-border: rgba(255,255,255,.62); }
+.button--ghost { border-color: rgba(234,240,250,.72); }
+.project-form { border: 2px solid #fff; }
+}
+/* Phase 6 — Work concept portfolio */
+.work-section {
+padding-block: clamp(5rem, 9vw, 7.5rem);
+background: var(--section-alt);
+overflow-x: clip;
+}
+.work-heading {
+max-width: 18ch;
+margin: 0 0 .85rem;
+color: var(--text);
+font-size: clamp(2.1rem, 5vw, 3.75rem);
+font-weight: 740;
+letter-spacing: -.05em;
+line-height: 1;
+}
+.work-intro {
+max-width: 38rem;
+margin: 0 0 1.75rem;
+color: var(--muted);
+}
+.work-controls {
+display: flex;
+justify-content: flex-end;
+gap: .65rem;
+margin: 0 0 1rem;
+padding-right: .1rem;
+}
+.work-control {
+width: 3rem;
+height: 3rem;
+display: grid;
+place-items: center;
+border: 1px solid rgba(234,240,250,.58);
+border-radius: 50%;
+background: var(--glass-bg);
+color: var(--text);
+-webkit-backdrop-filter: blur(22px) saturate(180%);
+backdrop-filter: blur(22px) saturate(180%);
+cursor: pointer;
+transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+.work-control:hover:not(:disabled) { border-color: #6A9BE0; background: #101f38; }
+.work-control:disabled { opacity: .32; cursor: not-allowed; }
+.work-control svg { width: 1.15rem; height: 1.15rem; }
+.work-row-bleed {
+width: calc(100% + (100vw - min(100vw - 2.5rem, var(--container))) / 2);
+}
+.work-row {
+position: relative;
+display: flex;
+gap: 1.25rem;
+overflow-x: auto;
+overscroll-behavior-inline: contain;
+overscroll-behavior-x: contain;
+scroll-snap-type: x mandatory;
+scrollbar-width: none;
+-ms-overflow-style: none;
+margin: 0;
+padding: .25rem max(1.25rem, var(--safe-right)) 1rem 0;
+list-style: none;
+}
+.work-row::-webkit-scrollbar { display: none; }
+.work-item { flex: 0 0 clamp(260px, 78vw, 360px); min-width: 0; scroll-snap-align: start; }
+.work-card {
+height: 100%;
+display: flex;
+flex-direction: column;
+color: inherit;
+border-radius: 24px;
+outline-offset: 4px;
+}
+.work-preview {
+position: relative;
+aspect-ratio: 4 / 5;
+overflow: hidden;
+border: 1px solid var(--line);
+border-radius: 22px;
+background: var(--surface);
+transition: border-color var(--dur-fast) var(--ease-out);
+}
+.work-preview-media {
+position: absolute;
+inset: 0;
+overflow: hidden;
+border-radius: inherit;
+}
+.work-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform var(--dur-reveal) var(--ease-out); }
+.work-preview-media { transition: clip-path var(--dur-reveal) var(--ease-out); }
+.work-fallback {
+position: absolute;
+inset: 0;
+display: flex;
+align-items: flex-end;
+padding: 1.4rem;
+background: var(--deep-blue);
+color: var(--text);
+}
+.work-fallback[hidden] { display: none; }
+.work-fallback::before {
+position: absolute;
+inset: 1rem;
+border: 1px solid var(--brand-blue);
+content: "";
+pointer-events: none;
+}
+.work-fallback span {
+position: relative;
+max-width: 9ch;
+font-family: var(--font-display);
+font-size: clamp(2rem, 5vw, 3.4rem);
+font-weight: 800;
+letter-spacing: -.055em;
+line-height: .95;
+}
+.work-stamp {
+position: absolute;
+z-index: 1;
+top: 1.15rem;
+right: .8rem;
+padding: .42rem .62rem;
+transform: rotate(-8deg);
+border: 3px solid var(--coral);
+border-radius: 8px;
+background: rgba(6,11,22,.78);
+color: var(--coral-soft);
+font-family: var(--font-display);
+font-size: .78rem;
+font-weight: 800;
+letter-spacing: .1em;
+line-height: 1;
+}
+.work-card-copy { padding: 1rem .15rem 0; }
+.work-card-topline { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+.work-card h3 {
+margin: 0;
+color: var(--text);
+font-size: 1.1875rem;
+font-weight: 650;
+letter-spacing: -.035em;
+line-height: 1.2;
+}
+.work-demo-link {
+flex: 0 0 auto;
+display: inline-flex;
+align-items: center;
+gap: .3rem;
+color: #9DB9E6;
+font-size: .82rem;
+font-weight: 650;
+text-decoration: none;
+text-underline-offset: 4px;
+}
+.work-demo-link svg { width: .9rem; height: .9rem; }
+.work-kind { margin: .35rem 0 .35rem; color: var(--quiet); font-size: .9375rem; }
+.work-problem { max-width: 34ch; margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.work-card:hover .work-preview, .work-card:focus-visible .work-preview { border-color: #6A9BE0; }
+.work-card:hover .work-demo-link, .work-card:focus-visible .work-demo-link { text-decoration: underline; }
+.work-close {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 1.25rem;
+margin: 1.75rem 0 0;
+padding-top: 1.25rem;
+border-top: 1px solid var(--line);
+color: var(--muted);
+font-size: .95rem;
+}
+/* One restrained reveal system for Work and How we work. */
+html.has-reveal-motion [data-reveal] {
+opacity: 0;
+transform: translate3d(0, 22px, 0);
+transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+transition-delay: var(--reveal-delay, 0ms);
+will-change: opacity, transform;
+}
+html.has-reveal-motion [data-reveal="left"],
+html.has-reveal-motion [data-reveal="right"] {
+transform: translate3d(0, 22px, 0);
+}
+@media (min-width: 860px) {
+html.has-reveal-motion [data-reveal="left"] { transform: translate3d(-22px, 0, 0); }
+html.has-reveal-motion [data-reveal="right"] { transform: translate3d(22px, 0, 0); }
+}
+html.has-reveal-motion [data-reveal].is-revealed {
+opacity: 1;
+transform: translate3d(0, 0, 0);
+}
+html.has-reveal-motion [data-reveal].reveal-complete { will-change: auto; }
+/* Step 4 — site-wide motion choreography. */
+.nav-shell { transform-origin: top center; }
+html.has-site-intro .nav-shell {
+animation: dmad-nav-arrive 720ms var(--ease-out) both;
+}
+@keyframes dmad-nav-arrive {
+from { opacity: 0; transform: translate3d(0, -12px, 0) scale(.985); }
+to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+html.has-sitewide-reveals [data-site-reveal] {
+opacity: 0;
+transform: translate3d(0, 28px, 0);
+transition: opacity 720ms var(--ease-out), transform 720ms var(--ease-out);
+transition-delay: var(--site-reveal-delay, 0ms);
+will-change: opacity, transform;
+}
+html.has-sitewide-reveals [data-site-reveal="left"] {
+transform: translate3d(-28px, 0, 0);
+}
+html.has-sitewide-reveals [data-site-reveal="right"] {
+transform: translate3d(28px, 0, 0);
+}
+html.has-sitewide-reveals [data-site-reveal].is-site-revealed {
+opacity: 1;
+transform: translate3d(0, 0, 0);
+}
+html.has-sitewide-reveals [data-site-reveal].site-reveal-complete {
+will-change: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+.service-card,
+.plan-card {
+transition: transform 360ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 360ms var(--ease-out);
+}
+.service-card:hover,
+.plan-card:hover {
+transform: translate3d(0, -7px, 0);
+border-color: #6A9BE0;
+box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 42px rgba(0,0,0,.2);
+}
+.plan-card--featured:hover {
+transform: translate3d(0, -9px, 0);
+}
+.contact-method {
+transition: transform 260ms var(--ease-out), border-color 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+.contact-method:hover {
+transform: translate3d(5px, 0, 0);
+}
+.button svg,
+.plan-button svg,
+.services-close .button svg {
+transition: transform 260ms var(--ease-out);
+}
+.button:hover svg,
+.plan-button:hover svg,
+.services-close .button:hover svg {
+transform: translate3d(4px, 0, 0);
+}
+.nav-shell a:not(.button) {
+transition: color 180ms var(--ease-out), opacity 180ms var(--ease-out);
+}
+.nav-shell a:not(.button):hover { color: #9DB9E6; }
+}
+@media (prefers-reduced-motion: reduce) {
+html.has-site-intro .nav-shell {
+animation: none !important;
+}
+html.has-sitewide-reveals [data-site-reveal],
+html.has-sitewide-reveals [data-site-reveal].is-site-revealed {
+opacity: 1 !important;
+transform: none !important;
+transition: none !important;
+will-change: auto !important;
+}
+.service-card,
+.plan-card,
+.contact-method,
+.button svg,
+.plan-button svg {
+transition: none !important;
+}
+}
+/* Shared tactile press response; hover remains colour-only. */
+button, .button, .project-submit, .interest-option span, .contact-submit, .work-card, .project-form {
+transition-property: transform, color, background-color, border-color, opacity;
+transition-duration: var(--dur-fast);
+transition-timing-function: var(--ease-out);
+}
+button:active, .button:active, .project-submit:active, .contact-submit:active,
+.interest-option input:active + span, .project-form:active {
+transform: scale(.97);
+transition-duration: var(--dur-press);
+}
+.work-card:active {
+transform: scale(.985);
+transition-duration: var(--dur-press);
+}
+.work-control:disabled { transition: opacity var(--dur-fast) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+scroll-behavior: auto !important;
+animation: none !important;
+transition: none !important;
+}
+html.has-hero-motion .hero-title--kinetic .hero-word,
+.hero-title--kinetic .hero-word {
+opacity: 1 !important;
+transform: none !important;
+}
+.hero-title--kinetic .hero-line:first-child .hero-word:nth-child(3)::after {
+transform: scaleX(1) !important;
+animation: none !important;
+}
+.hero-description, .project-form { opacity: 1 !important; transform: none !important; }
+.work-preview-media { clip-path: none !important; transition: none !important; }
+.work-preview img { transform: none !important; transition: none !important; }
+html.has-reveal-motion [data-reveal],
+html.has-reveal-motion [data-reveal].is-revealed {
+opacity: 1 !important;
+transform: none !important;
+transition: none !important;
+will-change: auto !important;
+}
+.service-visual svg * { animation: none !important; }
+.mobile-nav { transition: none !important; }
+}
+@media (max-width: 559px) {
+.work-section { padding-block: 4.5rem; }
+.work-intro { margin-bottom: 1.25rem; }
+.work-row-bleed { width: calc(100% + 1rem); }
+.work-row { gap: 1rem; }
+.work-close { align-items: flex-start; flex-direction: column; gap: .9rem; }
+}
+/* Visually hidden utility kept close to the markup using it. */
+.visually-hidden {
+position: absolute !important;
+width: 1px !important;
+height: 1px !important;
+padding: 0 !important;
+margin: -1px !important;
+overflow: hidden !important;
+clip: rect(0, 0, 0, 0) !important;
+white-space: nowrap !important;
+border: 0 !important;
+}
+/* Step 3 — quiet ambient motion behind the hero content. */
+.hero-atmosphere {
+position: absolute;
+z-index: 0;
+inset: 0;
+overflow: hidden;
+pointer-events: none;
+contain: paint;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-atmosphere-orb {
+position: absolute;
+top: 9%;
+right: 13%;
+width: min(42vw, 34rem);
+aspect-ratio: 1;
+border-radius: 50%;
+background: #1F4C8F;
+opacity: .16;
+filter: blur(76px);
+transform: translate3d(0, 0, 0);
+animation: dmad-ambient-orb 22s var(--ease-in-out) infinite alternate;
+animation-play-state: paused;
+}
+.hero-atmosphere-ring {
+position: absolute;
+top: 15%;
+right: 9%;
+width: min(43vw, 35rem);
+aspect-ratio: 1;
+border: 1px solid rgba(106,155,224,.13);
+border-radius: 50%;
+opacity: .7;
+transform: rotate(-8deg);
+animation: dmad-ambient-ring 28s linear infinite;
+animation-play-state: paused;
+}
+.hero-atmosphere-particle {
+position: absolute;
+width: 5px;
+height: 5px;
+border-radius: 50%;
+background: #9DB9E6;
+opacity: .38;
+box-shadow: 0 0 18px rgba(106,155,224,.35);
+animation: dmad-ambient-particle 16s var(--ease-in-out) infinite alternate;
+animation-play-state: paused;
+}
+.hero-atmosphere-particle--one { top: 24%; right: 31%; }
+.hero-atmosphere-particle--two { top: 63%; right: 17%; width: 4px; height: 4px; animation-delay: -5s; }
+.hero-atmosphere-particle--three { top: 42%; right: 45%; width: 3px; height: 3px; animation-delay: -9s; }
+.hero-atmosphere-particle--four { top: 77%; right: 38%; width: 4px; height: 4px; animation-delay: -12s; }
+.hero-atmosphere-particle--five { top: 16%; right: 19%; width: 3px; height: 3px; animation-delay: -7s; }
+.hero.is-atmosphere-active .hero-atmosphere-orb,
+.hero.is-atmosphere-active .hero-atmosphere-ring,
+.hero.is-atmosphere-active .hero-atmosphere-particle {
+animation-play-state: running;
+}
+@keyframes dmad-ambient-orb {
+from { transform: translate3d(-12px, 8px, 0); }
+to { transform: translate3d(18px, -16px, 0); }
+}
+@keyframes dmad-ambient-ring {
+from { transform: rotate(-8deg) translate3d(0, 0, 0); }
+to { transform: rotate(8deg) translate3d(8px, -8px, 0); }
+}
+@keyframes dmad-ambient-particle {
+from { opacity: .2; transform: translate3d(0, 10px, 0); }
+to { opacity: .58; transform: translate3d(8px, -12px, 0); }
+}
+/* Step 3 — staggered product-style entrance for concept cards. */
+html.has-work-card-motion .work-item {
+opacity: 0;
+transform: translate3d(0, 24px, 0);
+transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out);
+transition-delay: var(--work-card-delay, 0ms);
+will-change: opacity, transform;
+}
+html.has-work-card-motion .work-item.is-in-view {
+opacity: 1;
+transform: translate3d(0, 0, 0);
+}
+html.has-work-card-motion .work-item.work-reveal-complete { will-change: auto; }
+@media (max-width: 559px) {
+.hero-atmosphere-orb {
+top: 22%;
+right: -18%;
+width: 19rem;
+opacity: .13;
+filter: blur(58px);
+}
+.hero-atmosphere-ring {
+top: 24%;
+right: -23%;
+width: 18rem;
+}
+.hero-atmosphere-particle--three { right: 58%; }
+.hero-atmosphere-particle--four { right: 23%; }
+}
+@media (prefers-reduced-motion: reduce) {
+.hero-atmosphere-orb,
+.hero-atmosphere-ring,
+.hero-atmosphere-particle {
+animation: none !important;
+transform: none !important;
+}
+html.has-work-card-motion .work-item,
+html.has-work-card-motion .work-item.is-in-view {
+opacity: 1 !important;
+transform: none !important;
+transition: none !important;
+will-change: auto !important;
+}
+}
+/* Interactive studio layer — index navigation, live progress and pointer physics. */
+.dmad-progress { position: fixed; z-index: 1002; inset: 0 0 auto; height: 3px; pointer-events: none; background: rgba(234,240,250,.08); }
+.dmad-progress span { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--coral); box-shadow:0 0 14px rgba(255,107,74,.42); }
+.dmad-index { position:fixed; z-index:30; right:max(1.25rem, var(--safe-right)); top:50%; display:grid; gap:.7rem; transform:translateY(-50%); }
+.dmad-index a { position:relative; display:flex; align-items:center; justify-content:flex-end; min-width:2rem; min-height:24px; color:var(--quiet); font-size:.65rem; font-weight:800; letter-spacing:.08em; }
+.dmad-index a::after { content:""; width:6px; height:6px; border:1px solid var(--quiet); border-radius:50%; background:var(--page); transition:transform 260ms var(--ease-out), background 260ms, border-color 260ms; }
+.dmad-index a span { position:absolute; right:1.2rem; padding:.28rem .55rem; border:1px solid rgba(234,240,250,.18); border-radius:999px; background:rgba(6,11,22,.88); opacity:0; transform:translateX(7px); transition:opacity 180ms, transform 180ms; white-space:nowrap; pointer-events:none; }
+.dmad-index a:hover span, .dmad-index a:focus-visible span { opacity:1; transform:translateX(0); }
+.dmad-index a[aria-current="location"]::after { transform:scale(1.65); border-color:var(--coral); background:var(--coral); box-shadow:0 0 12px rgba(255,107,74,.5); }
+.dmad-cursor { position:fixed; z-index:1001; top:0; left:0; width:34px; height:34px; border:1px solid rgba(234,240,250,.72); border-radius:50%; pointer-events:none; opacity:0; transform:translate3d(-100px,-100px,0) translate(-50%,-50%); transition:width 180ms var(--ease-out),height 180ms var(--ease-out),border-color 180ms,background 180ms,opacity 180ms; mix-blend-mode:difference; }
+.dmad-cursor::after { content:""; position:absolute; width:4px; height:4px; left:50%; top:50%; border-radius:50%; background:var(--text); transform:translate(-50%,-50%); }
+.dmad-cursor.is-visible { opacity:1; }
+.dmad-cursor.is-hovering { width:58px; height:58px; border-color:var(--coral); background:rgba(255,107,74,.12); }
+.work-card, .service-card, .plan-card, .process-step { transform-style:preserve-3d; will-change:transform; }
+.work-card, .service-card, .plan-card { transition:transform 420ms var(--ease-out), border-color 260ms var(--ease-out), box-shadow 420ms var(--ease-out); }
+.button[data-magnetic] { will-change:transform; }
+@media (max-width: 900px) { .dmad-index { right:.45rem; gap:.4rem; } .dmad-index a span { display:none; } }
+@media (max-width: 700px), (pointer:coarse) { .dmad-index, .dmad-cursor { display:none !important; } }
+@media (prefers-reduced-motion: reduce) {
+.dmad-progress span { transform:scaleX(1) !important; }
+.dmad-index a::after, .dmad-index a span, .dmad-cursor, .work-card, .service-card, .plan-card, .process-step, .button[data-magnetic] { transition:none !important; }
+}
+/* Phase 2 — Spring Physics & Interactive Depth */
+.hero-content {
+perspective: 1200px;
+transform-style: preserve-3d;
+}
+.hero-copy, .founder-rotator {
+will-change: transform;
+}
+.work-preview {
+position: relative;
+overflow: hidden;
+}
+.card-glare {
+position: absolute;
+inset: 0;
+border-radius: inherit;
+opacity: 0;
+transition: opacity 0.4s ease;
+pointer-events: none;
+z-index: 2;
+background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.18) 0%, transparent 60%);
+mix-blend-mode: overlay;
+}
+@supports (animation-timeline: view()) {
+.process-section, .services-section, .pricing-section {
+animation: section-scroll-wipe linear both;
+animation-timeline: view();
+animation-range: entry 0% entry 35%;
+}
+@keyframes section-scroll-wipe {
+from {
+clip-path: inset(12% 4% 12% 4% round 40px);
+opacity: 0.6;
+transform: scale(0.96);
+}
+to {
+clip-path: inset(0% 0% 0% 0% round 0px);
+opacity: 1;
+transform: scale(1);
+}
+}
+}
+/* Phase 2.5 — Premium Interaction Upgrades */
+body::after {
+content: "";
+position: fixed;
+inset: 0;
+z-index: 9999;
+pointer-events: none;
+opacity: 0.035;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+.spotlight-card {
+position: relative;
+border: 1px solid rgba(102, 117, 141, 0.3);
+background: var(--surface);
+overflow: hidden;
+}
+.spotlight-card::before {
+content: "";
+position: absolute;
+inset: 0;
+border-radius: inherit;
+padding: 1px;
+background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 107, 74, 0.4), transparent 40%);
+-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+opacity: 0;
+transition: opacity 0.3s ease;
+pointer-events: none;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.scramble-text { display: inline-block; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+<filter id="brand-tone" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+<feComponentTransfer>
+<feFuncR type="table" tableValues="0.043 0.122 0.918"/>
+<feFuncG type="table" tableValues="0.106 0.298 0.941"/>
+<feFuncB type="table" tableValues="0.200 0.561 0.980"/>
+</feComponentTransfer>
+</filter>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="dmad-progress" aria-hidden="true"><span id="dmad-progress-fill"></span></div>
+<nav class="dmad-index" aria-label="Page sections">
+<a href="#top" data-index-section><span>01 · Intro</span></a>
+<a href="#work" data-index-section><span>02 · Selected work</span></a>
+<a href="#about" data-index-section><span>03 · Process</span></a>
+<a href="#services" data-index-section><span>04 · Services</span></a>
+<a href="#pricing" data-index-section><span>05 · Pricing</span></a>
+<a href="#contact" data-index-section><span>06 · Contact</span></a>
+</nav>
+<div class="dmad-cursor" aria-hidden="true"></div>
+<header class="site-header">
+<div class="nav-shell glass">
+<a class="wordmark" href="#top" aria-label="DMAD home">DMAD</a>
+<nav class="desktop-nav" aria-label="Main navigation">
+<a href="#work">Work</a>
+<a href="#about">How we work</a>
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="nav-actions">
+<a class="button button--ghost" data-magnetic href="#work">See work</a>
+<a class="button button--primary" data-magnetic href="#contact">Start a project</a>
+<button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+</button>
+</div>
+</div>
+<nav class="mobile-nav glass" id="mobile-menu" aria-label="Mobile navigation" hidden>
+<a href="#work">Work</a>
+<a href="#about">How we work</a>
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+<div class="hero-atmosphere" aria-hidden="true">
+<span class="hero-atmosphere-orb"></span>
+<span class="hero-atmosphere-ring"></span>
+<span class="hero-atmosphere-particle hero-atmosphere-particle--one"></span>
+<span class="hero-atmosphere-particle hero-atmosphere-particle--two"></span>
+<span class="hero-atmosphere-particle hero-atmosphere-particle--three"></span>
+<span class="hero-atmosphere-particle hero-atmosphere-particle--four"></span>
+<span class="hero-atmosphere-particle hero-atmosphere-particle--five"></span>
+</div>
+<div class="hero-content">
+<div class="hero-copy">
+<h1 class="hero-title--kinetic" id="hero-title">
+<span class="hero-line"><span class="hero-word">See</span> <span class="hero-word">the</span> <span class="hero-word">draft</span> <span class="hero-word">today.</span></span>
+<span class="hero-line"><span class="hero-word">Own</span> <span class="hero-word">the</span> <span class="hero-word">brand</span> <span class="hero-word">tomorrow.</span></span>
+</h1>
+<p class="hero-description">
+DMAD is a new creative agency for Nigerian businesses. We design your brand,
+website or media first, as a proof-of-concept draft, so you judge real work
+before you commit.
+</p>
+<form class="project-form" id="project-start-form" action="#contact">
+<svg class="project-form-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M8.5 21v-7h7v7M3.5 10.5h17" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+</svg>
+<span class="project-form-label">My brand</span>
+<span class="project-form-divider" aria-hidden="true"></span>
+<label class="visually-hidden" for="business-name">Your business name</label>
+<input id="business-name" name="businessName" type="text" autocomplete="organization" placeholder="Your business name">
+<button class="project-submit" type="submit" aria-label="Start a project">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+</form>
+<a class="hero-secondary" href="#work">or see our concept work</a>
+</div>
+<div class="founder-rotator" id="founder-rotator">
+<div class="founder-card" id="founder-card" role="group" aria-roledescription="carousel" aria-label="DMAD founders" aria-live="off" tabindex="0">
+<div class="founder-slide is-active" data-founder-index="0">
+<img src="founders/founder-1.jpg" width="900" height="1125" alt="Portrait of Akinyemi Mercy, CEO &amp; Founder of DMAD" decoding="async" fetchpriority="high">
+<div class="founder-fallback" aria-hidden="true">AM</div>
+<div class="founder-develop-overlay" aria-hidden="true"></div>
+</div>
+<div class="founder-slide" data-founder-index="1">
+<img src="founders/founder-2.jpg" width="900" height="1125" alt="Portrait of Chukwudiebube Divine, Co. CEO &amp; Co. Founder of DMAD" decoding="async" loading="lazy">
+<div class="founder-fallback" aria-hidden="true">CD</div>
+<div class="founder-develop-overlay" aria-hidden="true"></div>
+</div>
+<div class="founder-caption">
+<div class="founder-caption-copy" id="founder-caption-copy">
+<p class="founder-name" id="founder-name">Akinyemi Mercy</p>
+<p class="founder-role" id="founder-role">CEO &amp; Founder</p>
+</div>
+</div>
+</div>
+<div class="founder-controls">
+<button class="founder-pause" id="founder-pause" type="button" aria-label="Pause founder rotation" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+</button>
+<div class="founder-dots" aria-label="Choose founder">
+<button class="founder-dot" type="button" aria-label="Show Akinyemi Mercy" aria-current="true" data-founder-dot="0"></button>
+<button class="founder-dot" type="button" aria-label="Show Chukwudiebube Divine" data-founder-dot="1"></button>
+</div>
+</div>
+<span class="founder-announcer" id="founder-announcer" aria-live="polite" aria-atomic="true"></span>
+</div>
+</div>
+</section>
+<section class="work-section" id="work" aria-labelledby="work-heading">
+<div class="container">
+<h2 class="work-heading" id="work-heading">Concept work, built to show how we think.</h2>
+<p class="work-intro">DMAD is new. These are self-initiated concept websites, each solving a problem we see small businesses live with. Your project could be the first real case study.</p>
+<div class="work-controls" aria-label="Project carousel controls">
+<button class="work-control" type="button" data-work-prev aria-label="Previous project" disabled>
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6 7-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button class="work-control" type="button" data-work-next aria-label="Next project">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+</div>
+<div class="work-row-bleed">
+<ul class="work-row" data-work-row role="region" aria-label="Concept website projects" tabindex="0">
+<li class="work-item">
+<a class="work-card" href="demos/velora/index.html" target="_blank" rel="noopener">
+<div class="work-preview">
+<div class="work-preview-media"><img src="previews/velora.jpeg" loading="lazy" decoding="async" width="1000" height="1250" alt="Preview of the Velora concept website">
+<div class="work-fallback" hidden><span>Velora</span></div></div>
+<span class="work-stamp" aria-hidden="true">CONCEPT</span>
+</div>
+<div class="work-card-copy">
+<div class="work-card-topline"><h3>Velora</h3><span class="work-demo-link">View demo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<span class="work-kind">Fashion e-commerce</span>
+<span class="work-problem">Selling through DMs. No catalogue, no checkout.</span>
+</div><span class="visually-hidden">(opens in a new tab)</span>
+</a>
+</li>
+<li class="work-item">
+<a class="work-card" href="demos/nexa-logistics/index.html" target="_blank" rel="noopener">
+<div class="work-preview">
+<div class="work-preview-media"><img src="previews/nexa-logistics.jpeg" loading="lazy" decoding="async" width="1000" height="1250" alt="Preview of the Nexa Logistics concept website">
+<div class="work-fallback" hidden><span>Nexa Logistics</span></div></div>
+<span class="work-stamp" aria-hidden="true">CONCEPT</span>
+</div>
+<div class="work-card-copy">
+<div class="work-card-topline"><h3>Nexa Logistics</h3><span class="work-demo-link">View demo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<span class="work-kind">Logistics website</span>
+<span class="work-problem">Corporate clients can't track shipments or request quotes online.</span>
+</div><span class="visually-hidden">(opens in a new tab)</span>
+</a>
+</li>
+<li class="work-item">
+<a class="work-card" href="demos/lumie/index.html" target="_blank" rel="noopener">
+<div class="work-preview">
+<div class="work-preview-media"><img src="previews/lumie.jpeg" loading="lazy" decoding="async" width="1000" height="1250" alt="Preview of the Lumié concept website">
+<div class="work-fallback" hidden><span>Lumié</span></div></div>
+<span class="work-stamp" aria-hidden="true">CONCEPT</span>
+</div>
+<div class="work-card-copy">
+<div class="work-card-topline"><h3>Lumié</h3><span class="work-demo-link">View demo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<span class="work-kind">Skincare e-commerce</span>
+<span class="work-problem">Products blend into a crowded market. No way to guide the buyer.</span>
+</div><span class="visually-hidden">(opens in a new tab)</span>
+</a>
+</li>
+<li class="work-item">
+<a class="work-card" href="demos/so-lounge/index.html" target="_blank" rel="noopener">
+<div class="work-preview">
+<div class="work-preview-media"><img src="previews/so-lounge.jpeg" loading="lazy" decoding="async" width="1000" height="1250" alt="Preview of the So Lounge concept website">
+<div class="work-fallback" hidden><span>So Lounge</span></div></div>
+<span class="work-stamp" aria-hidden="true">CONCEPT</span>
+</div>
+<div class="work-card-copy">
+<div class="work-card-topline"><h3>So Lounge</h3><span class="work-demo-link">View demo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<span class="work-kind">Concept website</span>
+</div><span class="visually-hidden">(opens in a new tab)</span>
+</a>
+</li>
+<li class="work-item">
+<a class="work-card" href="demos/the-box/index.html" target="_blank" rel="noopener">
+<div class="work-preview">
+<div class="work-preview-media"><img src="previews/the-box.jpeg" loading="lazy" decoding="async" width="1000" height="1250" alt="Preview of The Box concept website">
+<div class="work-fallback" hidden><span>The Box</span></div></div>
+<span class="work-stamp" aria-hidden="true">CONCEPT</span>
+</div>
+<div class="work-card-copy">
+<div class="work-card-topline"><h3>The Box</h3><span class="work-demo-link">View demo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<span class="work-kind">Concept website</span>
+</div><span class="visually-hidden">(opens in a new tab)</span>
+</a>
+</li>
+</ul>
+</div>
+<p class="work-close">Your project could be the first real case study.</p>
+</div>
+</section>
+<section class="process-section" id="about" aria-labelledby="about-heading">
+<div class="container">
+<h2 class="process-heading" id="about-heading">Most agencies pitch with a deck. We start with the work.</h2>
+<p class="process-intro">DMAD is new, so we don't ask you to take our word for it. This is how every project begins.</p>
+<ol class="steps">
+<li>
+<article class="step-card">
+<div class="step-copy">
+<span class="step-label">Step 1</span>
+<h3 class="step-title">Discovery call</h3>
+<p class="step-description">A short conversation about your brand, your goals and what is holding it back today.</p>
+<ul class="step-points">
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We listen first and ask about your customers</span></li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>On WhatsApp or by phone, at a time that suits you</span></li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No pitch deck and no sales script</span></li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>You leave with a clear next step</span></li>
+</ul>
+<a class="step-action step-action--primary" href="#contact">Book a discovery call <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="step-visual step-visual--chat" aria-hidden="true">
+<span class="illustration-sticker" aria-hidden="true"><img src="illustrations/discovery.svg" width="440" height="340" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" onerror="this.closest('.illustration-sticker').hidden=true"></span>
+<div class="chat-scene">
+<div class="chat-bubble chat-bubble--question">What is holding your brand back today?</div>
+<div class="chat-bubble chat-bubble--answer">Our packaging looks different on every product.</div>
+<div class="typing-dots"><span></span><span></span><span></span></div>
+</div>
+<span class="visual-caption">Illustration</span>
+</div>
+</article>
+</li>
+<li>
+<article class="step-card step-card--reverse">
+<div class="step-copy">
+<span class="step-label">Step 2</span>
+<h3 class="step-title">Proof-of-concept draft</h3>
+<p class="step-description">One low-risk deliverable made for your own brand, such as a logo refresh, a label or a landing page.</p>
+<ul class="step-points">
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Made for your business, not from a template</span></li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>You see sketches and drafts as they take shape</span></li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Judge the work before you commit to more</span></li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No obligation to continue to a full project</span></li>
+</ul>
+<a class="step-action step-action--primary" href="#contact">Start your draft <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="step-visual step-visual--draft" aria-hidden="true">
+<span class="illustration-sticker" aria-hidden="true"><img src="illustrations/draft.svg" width="440" height="340" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" onerror="this.closest('.illustration-sticker').hidden=true"></span>
+<div class="draft-scene">
+<div class="draft-sheet">
+<div class="draft-mark"></div>
+<div class="draft-line draft-line--long"></div>
+<div class="draft-line draft-line--short"></div>
+<div class="draft-swatches"><span></span><span></span><span></span></div>
+</div>
+<span class="concept-stamp">CONCEPT</span>
+</div>
+<span class="visual-caption">Illustration</span>
+</div>
+</article>
+</li>
+<li>
+<article class="step-card">
+<div class="step-copy">
+<span class="step-label">Step 3</span>
+<h3 class="step-title">Full engagement</h3>
+<p class="step-description">Once you have seen the work, we scope the right package and get moving.</p>
+<ul class="step-points">
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A package matched to your goals and budget</span></li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Branding, web and media from one team</span></li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drafts and finals shared as they happen</span></li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10.2 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Packages start at ₦50,000</span></li>
+</ul>
+<a class="step-action step-action--ghost" href="#pricing">See packages <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="step-visual step-visual--scope" aria-hidden="true">
+<span class="illustration-sticker" aria-hidden="true"><img src="illustrations/engagement.svg" width="440" height="340" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" onerror="this.closest('.illustration-sticker').hidden=true"></span>
+<div class="scope-card">
+<h4 class="scope-heading">Project scope</h4>
+<div class="scope-row"><span class="scope-dot scope-dot--active"></span><span class="scope-row-label">Brand identity</span><span class="scope-bar"></span></div>
+<div class="scope-row"><span class="scope-dot"></span><span class="scope-row-label">Website</span><span class="scope-bar"></span></div>
+<div class="scope-row"><span class="scope-dot"></span><span class="scope-row-label">Social media</span><span class="scope-bar"></span></div>
+</div>
+<span class="visual-caption">Illustration</span>
+</div>
+</article>
+</li>
+</ol>
+</div>
+</section>
+<section class="services-section" id="services" aria-labelledby="services-heading">
+<div class="container">
+<h2 class="services-heading" id="services-heading">Branding, web and media under one roof.</h2>
+<p class="services-intro">Eight services, one team, so everything you put out looks like it came from the same brand.</p>
+<ul class="bento">
+<!-- 1. Branding — Animated geometric brand designer nudging logo mark into blueprint alignment -->
+<li class="bento-item bento-item--branding">
+<article class="service-card">
+<div class="service-visual" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 560 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Blueprint grid & frame on the right -->
+<rect x="252" y="24" width="236" height="192" rx="22" fill="#060B16" stroke="#1B2842" stroke-width="1.5"/>
+<path d="M370 24V216M252 120H488M286 42L454 198M454 42L286 198" stroke="#1F4C8F" stroke-width="1" opacity=".55" stroke-dasharray="5 7"/>
+<circle cx="370" cy="120" r="68" stroke="#1F4C8F" stroke-width="1.5" opacity=".8"/>
+<path d="M370 52V64M370 176V188M302 120H314M426 120H438" stroke="#6A9BE0" stroke-width="2" stroke-linecap="round"/>
+<!-- Floating coral brand mark being nudged into alignment -->
+<g class="char-part char-brand-badge">
+<rect x="316" y="72" width="96" height="96" rx="24" fill="#0A1D3B" stroke="#6A9BE0" stroke-width="2"/>
+<circle cx="356" cy="120" r="21" stroke="#EAF0FA" stroke-width="6.5"/>
+<path d="M352 129L386 95" stroke="#FF6B4A" stroke-width="9.5" stroke-linecap="round"/>
+<circle cx="364" cy="120" r="2.5" fill="#6A9BE0"/>
+</g>
+<!-- Brand colour swatches at bottom right -->
+<circle cx="326" cy="242" r="9.5" fill="#1F4C8F"/>
+<circle cx="370" cy="242" r="9.5" fill="#FF6B4A"/>
+<circle cx="414" cy="242" r="9.5" fill="#EAF0FA"/>
+<!-- Ground shadow -->
+<ellipse cx="144" cy="244" rx="54" ry="8" fill="#060B16" opacity=".65"/>
+<!-- Friendly geometric brand-designer character -->
+<g class="char-part char-brand-body">
+<!-- Resting back arm -->
+<rect x="78" y="150" width="24" height="58" rx="12" transform="rotate(14 78 150)" fill="#0A1D3B" stroke="#1F4C8F" stroke-width="2"/>
+<!-- Pill torso -->
+<rect x="102" y="138" width="84" height="100" rx="40" fill="#1F4C8F"/>
+<path d="M128 139C134 150 154 150 160 139" stroke="#6A9BE0" stroke-width="3" stroke-linecap="round"/>
+<!-- Pocket / badge detail -->
+<rect x="122" y="176" width="22" height="14" rx="4" fill="#0A1D3B"/>
+<circle cx="133" cy="183" r="3" fill="#FF6B4A"/>
+<!-- Head with coral beret & blinking navy eyes -->
+<g class="char-part char-brand-head">
+<circle cx="144" cy="96" r="33" fill="#EAF0FA"/>
+<!-- Coral beret / cap -->
+<path d="M111 82C115 62 146 53 171 65C178 68 180 76 173 80C156 84 126 86 111 82Z" fill="#FF6B4A"/>
+<path d="M142 58L145 50" stroke="#FF6B4A" stroke-width="4" stroke-linecap="round"/>
+<!-- Blinking eyes -->
+<g class="char-blink">
+<circle cx="138" cy="97" r="3.6" fill="#0B1B33"/>
+<circle cx="156" cy="97" r="3.6" fill="#0B1B33"/>
+</g>
+<!-- Gentle smile -->
+<path d="M142 109C145 113 151 113 154 109" stroke="#0B1B33" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+<!-- Gesturing arm nudging the logo badge -->
+<g class="char-part char-brand-arm">
+<path d="M174 162C204 162 232 146 266 132" stroke="#1F4C8F" stroke-width="20" stroke-linecap="round"/>
+<path d="M174 162C204 162 232 146 266 132" stroke="#6A9BE0" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<circle cx="272" cy="129" r="11" fill="#EAF0FA"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="service-copy">
+<span class="service-group">Brand</span>
+<h3 class="service-title">Branding</h3>
+<p class="service-description">Logo and identity systems, packaging, label design.</p>
+</div>
+</article>
+</li>
+<!-- 2. Web design — Dark browser wireframe with animated developer character & coral UI cursor -->
+<li class="bento-item bento-item--web">
+<article class="service-card">
+<div class="service-visual" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 700 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Subtle background window layer -->
+<rect x="44" y="28" width="420" height="206" rx="17" fill="#0A1D3B" stroke="#1B2842" stroke-width="2" opacity=".75"/>
+<!-- Primary dark browser wireframe -->
+<rect x="66" y="14" width="458" height="230" rx="18" fill="#060B16" stroke="#6A9BE0" stroke-width="1.5"/>
+<path d="M66 53H524" stroke="#1B2842" stroke-width="2"/>
+<circle cx="90" cy="34" r="5" fill="#FF6B4A"/>
+<circle cx="108" cy="34" r="5" fill="#1F4C8F"/>
+<circle cx="126" cy="34" r="5" fill="#EAF0FA"/>
+<rect x="330" y="25" width="166" height="17" rx="8.5" fill="#0A1D3B" stroke="#1F4C8F"/>
+<!-- Wireframe content blocks -->
+<rect x="98" y="78" width="160" height="11" rx="5.5" fill="#1F4C8F"/>
+<rect x="98" y="104" width="188" height="22" rx="5" fill="#EAF0FA"/>
+<rect x="98" y="134" width="142" height="22" rx="5" fill="#EAF0FA"/>
+<rect x="98" y="172" width="136" height="8" rx="4" fill="#6A9BE0"/>
+<rect x="98" y="187" width="104" height="8" rx="4" fill="#1B2842"/>
+<!-- Coral CTA pill -->
+<rect x="98" y="206" width="96" height="21" rx="10.5" fill="#FF6B4A"/>
+<!-- Right wireframe media block -->
+<rect x="314" y="76" width="180" height="144" rx="16" fill="#1F4C8F"/>
+<rect x="332" y="96" width="144" height="96" rx="10" fill="#0A1D3B" stroke="#6A9BE0" stroke-width="1.5"/>
+<circle cx="404" cy="144" r="27" fill="#EAF0FA" opacity=".95"/>
+<path d="M396 130L420 144L396 158V130Z" fill="#0B1B33"/>
+<!-- Floating coral UI cursor hovering/clicking over CTA -->
+<g class="char-part char-web-cursor">
+<path d="M174 202L174 226L181 219L187 230L192 227L186 216L196 215L174 202Z" fill="#FF6B4A" stroke="#0B1B33" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<!-- Ground shadow for character -->
+<ellipse cx="596" cy="248" rx="58" ry="8" fill="#060B16" opacity=".65"/>
+<!-- Geometric developer/designer character beside browser -->
+<g class="char-part char-web-body">
+<!-- Rounded shoulders / torso -->
+<rect x="542" y="144" width="108" height="100" rx="46" fill="#0A1D3B" stroke="#6A9BE0" stroke-width="2"/>
+<path d="M572 146C582 160 610 160 620 146" stroke="#1F4C8F" stroke-width="4" stroke-linecap="round"/>
+<!-- Small coral lapel pin -->
+<circle cx="622" cy="184" r="5" fill="#FF6B4A"/>
+<!-- Head with eye tracking & blinking -->
+<g class="char-part char-web-head">
+<rect x="564" y="64" width="64" height="68" rx="32" fill="#EAF0FA"/>
+<!-- Sleek headphone band -->
+<path d="M560 96C560 72 576 58 596 58C616 58 632 72 632 96" stroke="#1F4C8F" stroke-width="6" stroke-linecap="round"/>
+<rect x="554" y="88" width="10" height="22" rx="5" fill="#1F4C8F"/>
+<rect x="628" y="88" width="10" height="22" rx="5" fill="#1F4C8F"/>
+<!-- Eye tracking group + blinking -->
+<g class="char-part char-web-eyes">
+<g class="char-blink char-blink--delay-1">
+<circle cx="585" cy="98" r="3.6" fill="#0B1B33"/>
+<circle cx="603" cy="98" r="3.6" fill="#0B1B33"/>
+</g>
+</g>
+<!-- Subtle confident smile -->
+<path d="M588 111C592 114 598 114 602 111" stroke="#0B1B33" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<!-- Tapping/waving hand reaching toward browser edge -->
+<g class="char-part char-web-hand">
+<path d="M554 178C534 178 522 164 510 152" stroke="#0A1D3B" stroke-width="18" stroke-linecap="round"/>
+<path d="M554 178C534 178 522 164 510 152" stroke="#6A9BE0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="505" cy="147" r="10" fill="#EAF0FA"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="service-copy">
+<span class="service-group">Web</span>
+<h3 class="service-title">Web design</h3>
+<p class="service-description">Landing pages, full websites, e-commerce setup.</p>
+</div>
+</article>
+</li>
+<li class="bento-item">
+<article class="service-card">
+<div class="service-visual" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 420 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="68" y="50" width="170" height="150" rx="17" transform="rotate(-9 68 50)" fill="#1F4C8F" stroke="#6A9BE0" stroke-width="1.5"/>
+<circle cx="148" cy="116" r="38" fill="#FF6B4A"/><path d="M114 153L182 85" stroke="#EAF0FA" stroke-width="9" stroke-linecap="round"/>
+<rect x="185" y="22" width="112" height="188" rx="17" transform="rotate(7 185 22)" fill="#0A1D3B" stroke="#6A9BE0" stroke-width="1.5"/>
+<circle cx="250" cy="105" r="30" stroke="#EAF0FA" stroke-width="7"/><path d="M250 68V142M213 105H287" stroke="#1F4C8F" stroke-width="3"/>
+<rect x="236" y="132" width="142" height="94" rx="14" transform="rotate(-5 236 132)" fill="#EAF0FA"/>
+<path d="M258 196L298 151L337 196H258Z" fill="#1F4C8F"/><circle cx="345" cy="158" r="12" fill="#FF6B4A"/>
+</svg>
+</div>
+<div class="service-copy">
+<span class="service-group">Brand</span>
+<h3 class="service-title">Graphic design</h3>
+<p class="service-description">Social graphics, photo and video editing, ad creatives.</p>
+</div>
+</article>
+</li>
+<li class="bento-item">
+<article class="service-card">
+<div class="service-visual" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 420 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M130 46V22H112M290 46V22H308" stroke="#6A9BE0" stroke-width="4" stroke-linecap="round"/>
+<path d="M130 44H290V61H130V44Z" fill="#1F4C8F"/>
+<rect x="58" y="61" width="304" height="116" rx="18" fill="#EAF0FA"/>
+<rect x="88" y="93" width="164" height="16" rx="5" fill="#0B1B33"/>
+<rect x="88" y="119" width="95" height="12" rx="4" fill="#FF6B4A"/>
+<path d="M58 177H362L342 207H78L58 177Z" fill="#0A1D3B" stroke="#1F4C8F" stroke-width="1.5"/>
+<path d="M78 177L96 207M126 177L144 207M174 177L192 207M222 177L240 207M270 177L288 207M318 177L336 207" stroke="#FF6B4A" stroke-width="12"/>
+<path d="M58 177L78 207M106 177L126 207M154 177L174 207M202 177L222 207M250 177L270 207M298 177L318 207" stroke="#EAF0FA" stroke-width="12"/>
+</svg>
+</div>
+<div class="service-copy">
+<span class="service-group">Brand</span>
+<h3 class="service-title">Print and signage</h3>
+<p class="service-description">Banners, shop signage, point-of-sale materials.</p>
+</div>
+</article>
+</li>
+<!-- 3. Consulting — Two friendly geometric characters across a strategy milestone line -->
+<li class="bento-item">
+<article class="service-card">
+<div class="service-visual" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 420 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Strategy milestone connecting line -->
+<path d="M138 196H282" stroke="#1B2842" stroke-width="3" stroke-linecap="round"/>
+<path d="M138 196H282" stroke="#6A9BE0" stroke-width="1.5" stroke-dasharray="5 6" opacity=".7"/>
+<circle cx="144" cy="196" r="4" fill="#6A9BE0"/>
+<circle cx="210" cy="196" r="4" fill="#1F4C8F" stroke="#6A9BE0" stroke-width="1.5"/>
+<circle cx="276" cy="196" r="4" fill="#6A9BE0"/>
+<!-- Traveling coral progress dot -->
+<circle class="char-part char-consult-dot" cx="144" cy="196" r="5.5" fill="#FF6B4A"/>
+<!-- Floating glowing coral lightbulb / strategy node -->
+<g class="char-part char-consult-idea">
+<circle class="char-part char-consult-halo" cx="210" cy="76" r="28" fill="#FF6B4A"/>
+<circle cx="210" cy="74" r="17" fill="#FF6B4A"/>
+<rect x="203" y="92" width="14" height="6" rx="3" fill="#EAF0FA"/>
+<path d="M210 66V76M206 72L210 76L214 72" stroke="#0B1B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<!-- Left character: Consultant -->
+<g class="char-part char-consult-body-l">
+<rect x="58" y="138" width="72" height="84" rx="34" fill="#1F4C8F"/>
+<!-- Coral collar/badge -->
+<path d="M80 140L94 154L108 140" stroke="#FF6B4A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Head -->
+<circle cx="94" cy="100" r="28" fill="#EAF0FA"/>
+<g class="char-blink char-blink--delay-2">
+<circle cx="96" cy="99" r="3.2" fill="#0B1B33"/>
+<circle cx="110" cy="99" r="3.2" fill="#0B1B33"/>
+</g>
+<path d="M98 110C102 113 107 113 110 110" stroke="#0B1B33" stroke-width="2.3" stroke-linecap="round"/>
+<!-- Gesturing arm toward strategy node -->
+<g class="char-part char-consult-arm">
+<path d="M120 158C142 152 158 134 172 118" stroke="#1F4C8F" stroke-width="16" stroke-linecap="round"/>
+<circle cx="176" cy="113" r="8.5" fill="#EAF0FA"/>
+</g>
+</g>
+<!-- Right character: Founder -->
+<g class="char-part char-consult-body-r">
+<rect x="290" y="138" width="72" height="84" rx="34" fill="#0A1D3B" stroke="#6A9BE0" stroke-width="2"/>
+<path d="M312 142C318 152 334 152 340 142" stroke="#1F4C8F" stroke-width="3.5" stroke-linecap="round"/>
+<!-- Nodding head -->
+<g class="char-part char-consult-head-r">
+<circle cx="326" cy="100" r="28" fill="#EAF0FA"/>
+<g class="char-blink char-blink--delay-3">
+<circle cx="310" cy="99" r="3.2" fill="#0B1B33"/>
+<circle cx="324" cy="99" r="3.2" fill="#0B1B33"/>
+</g>
+<path d="M310 110C313 113 318 113 322 110" stroke="#0B1B33" stroke-width="2.3" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="service-copy">
+<span class="service-group">Web</span>
+<h3 class="service-title">Consulting</h3>
+<p class="service-description">Positioning, messaging, go-to-market guidance.</p>
+</div>
+</article>
+</li>
+<!-- 4. Media production — Vertical video frame + animated filmmaker character with camera -->
+<li class="bento-item">
+<article class="service-card">
+<div class="service-visual" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 420 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Vertical phone / video frame on the right -->
+<rect x="252" y="24" width="112" height="176" rx="20" fill="#060B16" stroke="#6A9BE0" stroke-width="2"/>
+<rect x="262" y="38" width="92" height="144" rx="12" fill="#0A1D3B" stroke="#1B2842"/>
+<!-- Framing brackets inside phone screen -->
+<path d="M272 52H282V62M344 52H334V62M272 168H282V158M344 168H334V158" stroke="#6A9BE0" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+<circle cx="308" cy="110" r="28" fill="#EAF0FA"/>
+<path d="M300 95L322 110L300 125V95Z" fill="#0B1B33"/>
+<!-- Timeline bar with pulsing coral playhead -->
+<path d="M252 218H364" stroke="#1B2842" stroke-width="7" stroke-linecap="round"/>
+<path d="M252 218H298" stroke="#FF6B4A" stroke-width="7" stroke-linecap="round"/>
+<g class="char-part char-media-playhead">
+<circle cx="298" cy="218" r="6" fill="#FF6B4A"/>
+</g>
+<!-- Animated filmmaker character holding camera -->
+<g class="char-part char-media-rig">
+<!-- Torso -->
+<rect x="64" y="138" width="76" height="84" rx="34" fill="#1F4C8F"/>
+<path d="M88 140C95 150 109 150 116 140" stroke="#6A9BE0" stroke-width="3" stroke-linecap="round"/>
+<!-- Head with coral visor cap & blinking eyes -->
+<g class="char-part char-media-head">
+<circle cx="102" cy="96" r="29" fill="#EAF0FA"/>
+<!-- Coral filmmaker cap/visor -->
+<path d="M74 84C77 65 98 58 118 66C125 69 130 76 132 82H74Z" fill="#FF6B4A"/>
+<path d="M116 80H142" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/>
+<g class="char-blink char-blink--delay-4">
+<circle cx="105" cy="97" r="3.3" fill="#0B1B33"/>
+<circle cx="119" cy="97" r="3.3" fill="#0B1B33"/>
+</g>
+</g>
+<!-- Arms holding stylized viewfinder/camera box -->
+<path d="M126 164L162 146" stroke="#1F4C8F" stroke-width="15" stroke-linecap="round"/>
+<circle cx="164" cy="144" r="8" fill="#EAF0FA"/>
+<!-- Camera / viewfinder box -->
+<rect x="148" y="102" width="60" height="42" rx="10" fill="#0A1D3B" stroke="#6A9BE0" stroke-width="2"/>
+<path d="M208 113L224 106V140L208 133V113Z" fill="#1F4C8F" stroke="#6A9BE0" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="160" y="95" width="18" height="7" rx="3.5" fill="#1F4C8F"/>
+<!-- Blinking coral REC indicator -->
+<circle class="char-rec-dot" cx="162" cy="115" r="4" fill="#FF6B4A"/>
+<rect x="172" y="113" width="22" height="4" rx="2" fill="#6A9BE0" opacity=".7"/>
+</g>
+</svg>
+</div>
+<div class="service-copy">
+<span class="service-group">Media</span>
+<h3 class="service-title">Media production</h3>
+<p class="service-description">Short-form video and product photography.</p>
+</div>
+</article>
+</li>
+<li class="bento-item">
+<article class="service-card">
+<div class="service-visual" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 420 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(53 42)">
+<rect x="0" y="0" width="314" height="162" rx="16" fill="#060B16" stroke="#1B2842" stroke-width="2"/>
+<g fill="#1B2842">
+<rect x="15" y="16" width="34" height="32" rx="7"/><rect x="57" y="16" width="34" height="32" rx="7"/><rect x="99" y="16" width="34" height="32" rx="7"/><rect x="141" y="16" width="34" height="32" rx="7"/><rect x="183" y="16" width="34" height="32" rx="7"/><rect x="225" y="16" width="34" height="32" rx="7"/><rect x="267" y="16" width="32" height="32" rx="7"/>
+<rect x="15" y="62" width="34" height="32" rx="7"/><rect x="57" y="62" width="34" height="32" rx="7"/><rect x="99" y="62" width="34" height="32" rx="7"/><rect x="141" y="62" width="34" height="32" rx="7"/><rect x="183" y="62" width="34" height="32" rx="7"/><rect x="225" y="62" width="34" height="32" rx="7"/><rect x="267" y="62" width="32" height="32" rx="7"/>
+<rect x="15" y="108" width="34" height="32" rx="7"/><rect x="57" y="108" width="34" height="32" rx="7"/><rect x="99" y="108" width="34" height="32" rx="7"/><rect x="141" y="108" width="34" height="32" rx="7"/><rect x="183" y="108" width="34" height="32" rx="7"/><rect x="225" y="108" width="34" height="32" rx="7"/><rect x="267" y="108" width="32" height="32" rx="7"/>
+</g>
+<rect x="15" y="16" width="34" height="32" rx="7" fill="#1F4C8F"/><rect x="99" y="16" width="34" height="32" rx="7" fill="#FF6B4A"/><rect x="225" y="16" width="34" height="32" rx="7" fill="#1F4C8F"/><rect x="57" y="62" width="34" height="32" rx="7" fill="#1F4C8F"/><rect x="183" y="62" width="34" height="32" rx="7" fill="#FF6B4A"/><rect x="267" y="62" width="32" height="32" rx="7" fill="#1F4C8F"/><rect x="141" y="108" width="34" height="32" rx="7" fill="#1F4C8F"/>
+</g>
+</svg>
+</div>
+<div class="service-copy">
+<span class="service-group">Media</span>
+<h3 class="service-title">Social media</h3>
+<p class="service-description">Content calendars, posting, community engagement.</p>
+</div>
+</article>
+</li>
+<li class="bento-item">
+<article class="service-card">
+<div class="service-visual" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 420 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="72" y="38" width="276" height="52" rx="13" fill="#060B16" stroke="#1B2842"/>
+<rect x="86" y="105" width="276" height="52" rx="13" fill="#060B16" stroke="#1B2842"/>
+<rect x="58" y="172" width="276" height="52" rx="13" fill="#060B16" stroke="#1B2842"/>
+<circle cx="96" cy="64" r="7" fill="#FF6B4A"/><circle cx="110" cy="131" r="7" stroke="#6A9BE0" stroke-width="2"/><circle cx="82" cy="198" r="7" stroke="#6A9BE0" stroke-width="2"/>
+<rect x="120" y="54" width="104" height="7" rx="3.5" fill="#EAF0FA"/><rect x="120" y="68" width="72" height="5" rx="2.5" fill="#1F4C8F"/>
+<rect x="134" y="121" width="112" height="7" rx="3.5" fill="#EAF0FA"/><rect x="134" y="135" width="78" height="5" rx="2.5" fill="#1F4C8F"/>
+<rect x="106" y="188" width="112" height="7" rx="3.5" fill="#EAF0FA"/><rect x="106" y="202" width="78" height="5" rx="2.5" fill="#1F4C8F"/>
+<path d="M250 58H319M270 125H340M242 192H312" stroke="#1B2842" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="service-copy">
+<span class="service-group">Media</span>
+<h3 class="service-title">Brand management</h3>
+<p class="service-description">Monthly content calendars, ad creative, retainers.</p>
+</div>
+</article>
+</li>
+</ul>
+<div class="services-close">
+<p>Not sure what you need? Start with a proof-of-concept draft.</p>
+<a class="button button--primary" data-magnetic href="#contact">Start a project <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+</div>
+</section>
+<section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+<div class="container">
+<h2 class="pricing-heading" id="pricing-heading">Pricing that fits where your brand is.</h2>
+<p class="pricing-intro">Clear prices, no surprises. Every package starts with a proof-of-concept draft.</p>
+<aside class="founding-offer" aria-label="Founding 20 offer">
+<div class="founding-offer-copy">
+<strong>Founding 20 offer: 20% off your first project.</strong>
+<span>First 20 clients only. Valid on any package.</span>
+</div>
+<span class="founding-offer-tag">Limited spots</span>
+</aside>
+<ul class="plans">
+<li class="plan-item">
+<article class="plan-card" aria-labelledby="plan-start-title">
+<h3 class="plan-title" id="plan-start-title">DMAD Start</h3>
+<p class="plan-description">For brands that need a clean, professional foundation.</p>
+<div class="plan-price-box" aria-label="50,000 naira one-off">
+<span class="plan-price-prefix">₦</span><span class="plan-price">50,000</span><span class="plan-unit">one-off</span>
+</div>
+<p class="plan-founding">From ₦40,000 with Founding 20</p>
+<ul class="plan-features">
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Logo design or refinement</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brand colours and typography</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Basic brand direction</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>5 social media templates</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>1 promotional design</li>
+<li class="not-included"><span class="visually-hidden">Not included: </span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>Full brand identity system</li>
+<li class="not-included"><span class="visually-hidden">Not included: </span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>Website or landing page</li>
+<li class="not-included"><span class="visually-hidden">Not included: </span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>30-day content direction</li>
+</ul>
+<a class="plan-button" href="#contact">Get started <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</article>
+</li>
+<li class="plan-item">
+<div class="plan-featured-frame">
+<div class="plan-featured-tab">Save 20%</div>
+<article class="plan-card plan-card--featured" aria-labelledby="plan-grow-title">
+<h3 class="plan-title" id="plan-grow-title">DMAD Grow</h3>
+<p class="plan-description">A complete brand identity and a website to start scaling.</p>
+<div class="plan-price-box" aria-label="Was 100,000 naira, now 80,000 naira one-off">
+<span class="visually-hidden">Was ₦100,000, now </span><s class="plan-was">₦100,000</s>
+<span class="plan-price-prefix">₦</span><span class="plan-price">80,000</span><span class="plan-unit">one-off</span>
+</div>
+<p class="plan-founding">From ₦64,000 with Founding 20</p>
+<ul class="plan-features">
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Complete brand identity</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brand direction and mini guidelines</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>10 social media designs</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Content direction</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Landing page or basic website</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Promotional campaign concept</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day content direction</li>
+<li class="not-included"><span class="visually-hidden">Not included: </span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>Monthly social media management</li>
+</ul>
+<a class="plan-button plan-button--primary" href="#contact">Start 7-day concept trial <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</article>
+</div>
+</li>
+<li class="plan-item">
+<article class="plan-card" aria-labelledby="plan-premium-title">
+<h3 class="plan-title" id="plan-premium-title">DMAD Brand Premium</h3>
+<p class="plan-description">Full-service brand management, month after month.</p>
+<div class="plan-price-box" aria-label="120,000 naira per month">
+<span class="plan-price-prefix">₦</span><span class="plan-price">120,000</span><span class="plan-unit">per month</span>
+</div>
+<p class="plan-founding">From ₦96,000/mo with Founding 20</p>
+<ul class="plan-features">
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Social media management</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Content planning</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Graphic design</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Publishing and scheduling</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Campaign development</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly strategy and reporting</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Creative direction</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated account manager</li>
+</ul>
+<a class="plan-button" href="#contact">Start 7-day concept trial <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</article>
+</li>
+</ul>
+<p class="plan-footnote">Website development, professional photo and video shoots, influencers, printing, billboard fees and advertising spend are quoted separately when they apply.</p>
+</div>
+</section>
+<section class="contact-section" id="contact" aria-labelledby="contact-heading">
+<div class="container">
+<div class="contact-card">
+<div class="contact-intro">
+<span class="contact-tag">Contact us</span>
+<h2 class="contact-title" id="contact-heading">Tell us about<br>your brand.</h2>
+<p class="contact-description">Send a message, email or WhatsApp. We reply within 24 hours.</p>
+<div class="contact-methods">
+<a class="contact-method" href="https://wa.me/2349123767786" target="_blank" rel="noopener" aria-label="Chat on WhatsApp at +234 912 376 7786">
+<span class="contact-icon" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5c.3 2.1 2.4 4.2 4.5 4.5l1.1-1.1 2 1c-.2 1.4-1.3 2.2-2.6 2.1-3.4-.4-6.6-3.6-7-7-.1-1.3.7-2.4 2.1-2.6l1 2L9 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</span>
+<span class="contact-method-copy">
+<span class="contact-method-title">Chat on WhatsApp</span>
+<span class="contact-method-detail">+234 912 376 7786. We reply within 24 hours.</span>
+</span>
+<span class="visually-hidden"> (opens in a new tab)</span></a>
+<a class="contact-method" href="tel:+2348140112165" aria-label="Call DMAD at +234 814 011 2165">
+<span class="contact-icon" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7.2 3.5h-3A1.2 1.2 0 0 0 3 4.7C3 13.7 10.3 21 19.3 21a1.2 1.2 0 0 0 1.2-1.2v-3l-4.2-1-1.3 2a14.4 14.4 0 0 1-6.8-6.8l2-1.3-1-4.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</span>
+<span class="contact-method-copy">
+<span class="contact-method-title">Call us</span>
+<span class="contact-method-detail">+234 814 011 2165. Monday to Saturday, 9 AM to 6 PM WAT.</span>
+</span>
+</a>
+<a class="contact-method" href="mailto:dmadgrps@gmail.com" aria-label="Email DMAD at dmadgrps@gmail.com">
+<span class="contact-icon" aria-hidden="true">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</span>
+<span class="contact-method-copy">
+<span class="contact-method-title">Email us</span>
+<span class="contact-method-detail">dmadgrps@gmail.com</span>
+</span>
+</a>
+</div>
+<p class="contact-referral">Know a business that needs a real digital presence? We welcome referral partnerships and collaborations. Mention it in your message.</p>
+<div class="illustration-sticker contact-illustration" aria-hidden="true"><img src="illustrations/contact.svg" width="280" height="280" loading="lazy" decoding="async" alt="" aria-hidden="true" draggable="false" onerror="this.closest('.contact-illustration').hidden=true"></div>
+</div>
+<div class="contact-form-wrap">
+<form class="contact-form" id="contactForm" action="https://formspree.io/f/xvkgbbjv" method="POST" novalidate>
+<input type="hidden" name="_subject" value="New DMAD Website Enquiry">
+<div class="honeypot" aria-hidden="true">
+<label for="contact-website">Leave this field empty</label>
+<input id="contact-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+</div>
+<div class="form-field">
+<label class="form-label" for="contact-name">Your name <span aria-hidden="true">*</span></label>
+<input class="contact-input" id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
+<span class="field-error" id="contact-name-error" aria-live="polite" aria-atomic="true"></span>
+</div>
+<div class="form-row">
+<div class="form-field">
+<label class="form-label" for="contact-email">Email <span aria-hidden="true">*</span></label>
+<input class="contact-input" id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error" placeholder="you@example.com">
+<span class="field-error" id="contact-email-error" aria-live="polite" aria-atomic="true"></span>
+</div>
+<div class="form-field">
+<label class="form-label" for="contact-phone">Phone</label>
+<input class="contact-input" id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+234 ...">
+</div>
+</div>
+<div class="form-field">
+<label class="form-label" for="contact-business">Business name</label>
+<input class="contact-input" id="contact-business" name="business" type="text" autocomplete="organization" placeholder="Your business name">
+</div>
+<fieldset class="interest-fieldset">
+<legend class="form-legend">What do you need?</legend>
+<div class="interest-options">
+<label class="interest-option"><input type="radio" name="Interested in" value="Branding"><span>Branding</span></label>
+<label class="interest-option"><input type="radio" name="Interested in" value="Website"><span>Website</span></label>
+<label class="interest-option"><input type="radio" name="Interested in" value="Media"><span>Media</span></label>
+<label class="interest-option"><input type="radio" name="Interested in" value="Not sure yet"><span>Not sure yet</span></label>
+</div>
+</fieldset>
+<div class="form-field">
+<label class="form-label" for="contact-message">Your message <span aria-hidden="true">*</span></label>
+<textarea class="contact-textarea" id="contact-message" name="message" rows="5" minlength="1" required aria-describedby="contact-message-error" placeholder="Tell us about your business and what you want to build."></textarea>
+<span class="field-error" id="contact-message-error" aria-live="polite" aria-atomic="true"></span>
+</div>
+<button class="contact-submit" id="contact-submit" type="submit">
+<span class="submit-label">Send message</span>
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-7.2 18-3.4-7.4L3 10.2 21 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m10.4 13.6 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
+<p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<span class="footer-mark">DMAD</span>
+<span>Proof before promises.</span>
+</div>
+</footer>
+<script>
+(() => {
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+document.documentElement.classList.add('has-site-intro');
+window.setTimeout(() => document.documentElement.classList.remove('has-site-intro'), 800);
+}
+const heroTitle = document.querySelector('.hero-title--kinetic');
+if (heroTitle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+document.documentElement.classList.add('has-hero-motion');
+window.setTimeout(() => document.documentElement.classList.remove('has-hero-motion'), 1700);
+}
+/* Step 3 — ambient hero motion runs only while the hero is visible and the tab is active. */
+const heroSection = document.querySelector('.hero');
+const reduceAmbientMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (heroSection && !reduceAmbientMotion.matches && 'IntersectionObserver' in window) {
+let heroIsInView = false;
+const syncHeroAtmosphere = () => {
+heroSection.classList.toggle('is-atmosphere-active', heroIsInView && !document.hidden && !reduceAmbientMotion.matches);
+};
+const heroAtmosphereObserver = new IntersectionObserver((entries) => {
+heroIsInView = entries.some((entry) => entry.isIntersecting);
+syncHeroAtmosphere();
+}, { threshold: 0.08 });
+heroAtmosphereObserver.observe(heroSection);
+document.addEventListener('visibilitychange', syncHeroAtmosphere);
+const handleAmbientMotionPreference = () => {
+if (reduceAmbientMotion.matches) {
+heroSection.classList.remove('is-atmosphere-active');
+heroAtmosphereObserver.disconnect();
+} else {
+heroAtmosphereObserver.observe(heroSection);
+syncHeroAtmosphere();
+}
+};
+if (reduceAmbientMotion.addEventListener) reduceAmbientMotion.addEventListener('change', handleAmbientMotionPreference);
+else if (reduceAmbientMotion.addListener) reduceAmbientMotion.addListener(handleAmbientMotionPreference);
+}
+const menuButton = document.querySelector('.menu-toggle');
+const mobileMenu = document.querySelector('#mobile-menu');
+const projectForm = document.querySelector('#project-start-form');
+const businessNameInput = document.querySelector('#business-name');
+/* Founders portrait rotator: pauses for interaction, visibility and reduced motion. */
+const founderRotator = document.querySelector('#founder-rotator');
+if (founderRotator) {
+const founderCard = founderRotator.querySelector('#founder-card');
+const founderSlides = [...founderCard.querySelectorAll('.founder-slide')];
+const founderDots = [...founderRotator.querySelectorAll('[data-founder-dot]')];
+const founderPause = founderRotator.querySelector('#founder-pause');
+const founderCaption = founderRotator.querySelector('#founder-caption-copy');
+const founderName = founderRotator.querySelector('#founder-name');
+const founderRole = founderRotator.querySelector('#founder-role');
+const founderAnnouncer = founderRotator.querySelector('#founder-announcer');
+const founders = [
+{ name: 'Akinyemi Mercy', role: 'CEO & Founder' },
+{ name: 'Chukwudiebube Divine', role: 'Co. CEO & Co. Founder' }
+];
+const reduceFounderMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let activeFounder = 0;
+let activeLayer = founderSlides[0];
+let userPaused = false;
+let hovered = false;
+let focused = false;
+let fingerDown = false;
+let tabHidden = document.hidden;
+let cardInView = false;
+let rotationTimer = 0;
+let remainingDelay = 1800;
+let dueAt = 0;
+let transitionTimers = [];
+let pendingLayer = null;
+let swipeStartX = null;
+founderSlides.forEach((slide) => {
+const image = slide.querySelector('img');
+image.addEventListener('error', () => slide.classList.add('has-failed'), { once: true });
+});
+const updateFounderControls = () => {
+founderDots.forEach((dot, index) => {
+if (index === activeFounder) dot.setAttribute('aria-current', 'true');
+else dot.removeAttribute('aria-current');
+});
+founderPause.setAttribute('aria-pressed', String(userPaused));
+founderPause.setAttribute('aria-label', userPaused ? 'Play founder rotation' : 'Pause founder rotation');
+founderPause.innerHTML = userPaused
+? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" fill="currentColor"/></svg>'
+: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+if (reduceFounderMotion.matches) {
+founderPause.disabled = true;
+founderPause.setAttribute('aria-label', 'Pause founder rotation');
+founderPause.setAttribute('aria-pressed', 'true');
+} else {
+founderPause.disabled = false;
+}
+};
+const clearTransitionTimers = () => {
+transitionTimers.forEach(window.clearTimeout);
+transitionTimers = [];
+};
+const finalizeFounderTransition = () => {
+if (!pendingLayer) return;
+clearTransitionTimers();
+founderSlides.forEach((slide) => slide.classList.remove('is-active', 'is-incoming', 'is-wiping'));
+pendingLayer.classList.add('is-active');
+activeLayer = pendingLayer;
+pendingLayer = null;
+founderCaption.classList.remove('is-leaving', 'is-entering');
+founderName.textContent = founders[activeFounder].name;
+founderRole.textContent = founders[activeFounder].role;
+};
+const announceFounder = () => {
+founderAnnouncer.textContent = `${founders[activeFounder].name}, ${founders[activeFounder].role}`;
+};
+const switchFounder = (nextIndex, manual = false) => {
+nextIndex = (nextIndex + founders.length) % founders.length;
+if (nextIndex === activeFounder) return;
+if (pendingLayer) finalizeFounderTransition();
+activeFounder = nextIndex;
+updateFounderControls();
+if (manual) announceFounder();
+if (reduceFounderMotion.matches) {
+founderSlides.forEach((slide, index) => {
+slide.classList.remove('is-active', 'is-incoming', 'is-wiping');
+if (index === nextIndex) slide.classList.add('is-active');
+});
+activeLayer = founderSlides[nextIndex];
+founderName.textContent = founders[nextIndex].name;
+founderRole.textContent = founders[nextIndex].role;
+founderCaption.classList.remove('is-leaving', 'is-entering');
+return;
+}
+const incoming = founderSlides.find((slide) => Number(slide.dataset.founderIndex) === nextIndex);
+pendingLayer = incoming;
+incoming.classList.remove('is-active', 'is-wiping');
+incoming.classList.add('is-incoming');
+void incoming.offsetWidth;
+requestAnimationFrame(() => incoming.classList.add('is-wiping'));
+transitionTimers.push(window.setTimeout(() => {
+founderCaption.classList.remove('is-entering');
+founderCaption.classList.add('is-leaving');
+}, 190));
+transitionTimers.push(window.setTimeout(() => {
+founderCaption.classList.remove('is-leaving');
+founderName.textContent = founders[nextIndex].name;
+founderRole.textContent = founders[nextIndex].role;
+founderCaption.classList.add('is-entering');
+}, 350));
+transitionTimers.push(window.setTimeout(() => {
+finalizeFounderTransition();
+}, 920));
+};
+const canAutoRotate = () => !reduceFounderMotion.matches && !userPaused && !hovered && !focused && !fingerDown && !tabHidden && cardInView;
+const stopRotationTimer = () => {
+if (!rotationTimer) return;
+remainingDelay = Math.max(0, dueAt - Date.now());
+window.clearTimeout(rotationTimer);
+rotationTimer = 0;
+};
+const syncRotation = () => {
+if (!canAutoRotate()) {
+stopRotationTimer();
+return;
+}
+if (rotationTimer) return;
+dueAt = Date.now() + remainingDelay;
+rotationTimer = window.setTimeout(() => {
+rotationTimer = 0;
+switchFounder((activeFounder + 1) % founders.length, false);
+remainingDelay = 4000;
+syncRotation();
+}, remainingDelay);
+};
+founderPause.addEventListener('click', () => {
+if (reduceFounderMotion.matches) return;
+userPaused = !userPaused;
+updateFounderControls();
+if (userPaused) stopRotationTimer();
+else syncRotation();
+});
+founderDots.forEach((dot, index) => dot.addEventListener('click', () => {
+stopRotationTimer();
+switchFounder(index, true);
+remainingDelay = 4000;
+syncRotation();
+}));
+founderCard.addEventListener('keydown', (event) => {
+if (event.target !== founderCard) return;
+if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+event.preventDefault();
+stopRotationTimer();
+switchFounder(activeFounder + (event.key === 'ArrowRight' ? 1 : -1), true);
+remainingDelay = 4000;
+syncRotation();
+}
+});
+founderCard.addEventListener('pointerdown', (event) => {
+if (event.pointerType !== 'touch') return;
+fingerDown = true;
+swipeStartX = event.clientX;
+stopRotationTimer();
+try { founderCard.setPointerCapture(event.pointerId); } catch (error) {}
+});
+founderCard.addEventListener('pointerup', (event) => {
+if (event.pointerType !== 'touch') return;
+if (swipeStartX !== null && Math.abs(event.clientX - swipeStartX) > 40) {
+stopRotationTimer();
+switchFounder(activeFounder + (event.clientX < swipeStartX ? 1 : -1), true);
+remainingDelay = 4000;
+}
+swipeStartX = null;
+fingerDown = false;
+syncRotation();
+});
+founderCard.addEventListener('pointercancel', () => {
+swipeStartX = null;
+fingerDown = false;
+syncRotation();
+});
+founderRotator.addEventListener('pointerenter', () => { hovered = true; stopRotationTimer(); });
+founderRotator.addEventListener('pointerleave', () => { hovered = false; syncRotation(); });
+founderRotator.addEventListener('focusin', (event) => {
+focused = event.target.matches(':focus-visible');
+if (focused) stopRotationTimer();
+else syncRotation();
+});
+founderRotator.addEventListener('focusout', (event) => {
+focused = Boolean(event.relatedTarget && founderRotator.contains(event.relatedTarget) && event.relatedTarget.matches(':focus-visible'));
+if (focused) stopRotationTimer();
+else syncRotation();
+});
+document.addEventListener('visibilitychange', () => {
+tabHidden = document.hidden;
+if (tabHidden) stopRotationTimer();
+else syncRotation();
+});
+if ('IntersectionObserver' in window) {
+const founderObserver = new IntersectionObserver((entries) => {
+cardInView = entries.some((entry) => entry.isIntersecting);
+if (cardInView) syncRotation();
+else stopRotationTimer();
+}, { threshold: 0.1 });
+founderObserver.observe(founderCard);
+} else {
+cardInView = true;
+}
+const handleReducedMotionChange = () => {
+if (reduceFounderMotion.matches) {
+stopRotationTimer();
+clearTransitionTimers();
+pendingLayer = null;
+activeFounder = 0;
+activeLayer = founderSlides[0];
+founderSlides.forEach((slide, index) => {
+slide.classList.remove('is-incoming', 'is-wiping', 'is-active');
+if (index === 0) slide.classList.add('is-active');
+});
+founderName.textContent = founders[0].name;
+founderRole.textContent = founders[0].role;
+founderCaption.classList.remove('is-leaving', 'is-entering');
+} else {
+remainingDelay = 1800;
+syncRotation();
+}
+updateFounderControls();
+};
+if (reduceFounderMotion.addEventListener) reduceFounderMotion.addEventListener('change', handleReducedMotionChange);
+else if (reduceFounderMotion.addListener) reduceFounderMotion.addListener(handleReducedMotionChange);
+updateFounderControls();
+if (reduceFounderMotion.matches) {
+founderPause.disabled = true;
+founderPause.setAttribute('aria-pressed', 'true');
+}
+const startFounderRotation = () => {
+if (reduceFounderMotion.matches) return;
+remainingDelay = 1800;
+syncRotation();
+};
+if (document.readyState === 'complete') startFounderRotation();
+else window.addEventListener('load', startFounderRotation, { once: true });
+}
+if (menuButton && mobileMenu) {
+const closeMenu = () => {
+menuButton.setAttribute('aria-expanded', 'false');
+menuButton.setAttribute('aria-label', 'Open navigation menu');
+mobileMenu.inert = true;
+mobileMenu.classList.remove('is-open');
+mobileMenu.setAttribute('aria-hidden', 'true');
+const hideMenu = () => {
+if (menuButton.getAttribute('aria-expanded') === 'false') mobileMenu.hidden = true;
+};
+mobileMenu.addEventListener('transitionend', (event) => {
+if (event.target === mobileMenu && event.propertyName === 'opacity') hideMenu();
+}, { once: true });
+window.setTimeout(hideMenu, 180);
+};
+const openMenu = () => {
+menuButton.setAttribute('aria-expanded', 'true');
+menuButton.setAttribute('aria-label', 'Close navigation menu');
+mobileMenu.hidden = false;
+mobileMenu.inert = false;
+mobileMenu.setAttribute('aria-hidden', 'false');
+requestAnimationFrame(() => mobileMenu.classList.add('is-open'));
+};
+menuButton.addEventListener('click', () => menuButton.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu());
+mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (event) => {
+if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { closeMenu(); menuButton.focus(); }
+});
+document.addEventListener('click', (event) => {
+if (menuButton.getAttribute('aria-expanded') === 'true' && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+});
+}
+if (projectForm) {
+projectForm.addEventListener('submit', (event) => {
+event.preventDefault();
+const businessName = businessNameInput.value.trim();
+const businessField = document.querySelector('#contact-business');
+const contactSection = document.querySelector('#contact');
+if (businessName && businessField) businessField.value = businessName;
+if (contactSection) {
+contactSection.scrollIntoView({
+behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+block: 'start'
+});
+window.setTimeout(() => {
+const nextEmptyField = [
+document.querySelector('#contact-name'),
+document.querySelector('#contact-email'),
+document.querySelector('#contact-message')
+].find((field) => field && !field.value.trim());
+(nextEmptyField || businessField || document.querySelector('#contact-name'))?.focus();
+}, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350);
+}
+});
+}
+/* Work carousel controls and missing-preview fallbacks. */
+const workRow = document.querySelector('[data-work-row]');
+if (workRow) {
+const previousButton = document.querySelector('[data-work-prev]');
+const nextButton = document.querySelector('[data-work-next]');
+const updateWorkControls = () => {
+const maxScroll = Math.max(0, workRow.scrollWidth - workRow.clientWidth);
+previousButton.disabled = workRow.scrollLeft <= 2;
+nextButton.disabled = workRow.scrollLeft >= maxScroll - 2;
+};
+const scrollWork = (direction) => {
+const firstCard = workRow.querySelector('.work-item');
+const styles = getComputedStyle(workRow);
+const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+const distance = firstCard ? firstCard.getBoundingClientRect().width + gap : workRow.clientWidth * .85;
+workRow.scrollBy({ left: direction * distance, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+requestAnimationFrame(updateWorkControls);
+};
+previousButton.addEventListener('click', () => scrollWork(-1));
+nextButton.addEventListener('click', () => scrollWork(1));
+workRow.addEventListener('scroll', updateWorkControls, { passive: true });
+window.addEventListener('resize', updateWorkControls);
+workRow.querySelectorAll('.work-preview img').forEach((image) => {
+image.addEventListener('error', () => {
+image.hidden = true;
+const fallback = image.parentElement.querySelector('.work-fallback');
+if (fallback) fallback.hidden = false;
+}, { once: true });
+if (image.complete && image.naturalWidth === 0) image.dispatchEvent(new Event('error'));
+});
+updateWorkControls();
+}
+/* Phase 8 — once-only clip-path reveals for the Work previews. */
+const workPreviews = document.querySelectorAll('.work-preview-media');
+if (workPreviews.length) {
+const revealAllWorkPreviews = () => {
+workPreviews.forEach((media) => {
+media.style.clipPath = 'inset(0 0 0 0 round 22px)';
+const image = media.querySelector('img');
+if (image) image.style.transform = 'scale(1)';
+media.style.willChange = 'auto';
+});
+};
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+revealAllWorkPreviews();
+} else {
+workPreviews.forEach((media) => {
+media.style.clipPath = 'inset(0 0 100% 0 round 22px)';
+media.style.willChange = 'clip-path';
+const image = media.querySelector('img');
+if (image) {
+image.style.transform = 'scale(1.06)';
+image.style.willChange = 'transform';
+}
+});
+const revealWorkPreview = (media, index) => {
+const delay = Math.min(index, 3) * 80;
+window.setTimeout(() => {
+media.style.clipPath = 'inset(0 0 0 0 round 22px)';
+const image = media.querySelector('img');
+if (image) image.style.transform = 'scale(1)';
+media.style.willChange = 'auto';
+if (image) image.style.willChange = 'auto';
+}, delay);
+};
+const firstTwo = Array.from(workPreviews).slice(0, 2);
+const firstTwoSectionObserver = new IntersectionObserver((entries, observer) => {
+entries.forEach((entry) => {
+if (!entry.isIntersecting) return;
+firstTwo.forEach((media, index) => revealWorkPreview(media, index));
+observer.disconnect();
+});
+}, { threshold: 0.05 });
+const workSectionForPreview = document.querySelector('#work');
+if (workSectionForPreview) firstTwoSectionObserver.observe(workSectionForPreview);
+else firstTwo.forEach((media, index) => revealWorkPreview(media, index));
+const previewObserver = new IntersectionObserver((entries, observer) => {
+entries.forEach((entry) => {
+if (!entry.isIntersecting || entry.intersectionRatio < 0.25) return;
+const media = entry.target;
+const index = Array.from(workPreviews).indexOf(media);
+if (index < 2) {
+observer.unobserve(media);
+return;
+}
+revealWorkPreview(media, index);
+observer.unobserve(media);
+});
+}, { root: workRow || null, rootMargin: '0px 120px 0px 0px', threshold: 0.25 });
+workPreviews.forEach((media) => previewObserver.observe(media));
+window.setTimeout(() => {
+revealAllWorkPreviews();
+previewObserver.disconnect();
+firstTwoSectionObserver.disconnect();
+}, 2500);
+}
+}
+/* Step 3 — reveal concept cards in sequence as they enter the horizontal showcase. */
+const conceptWorkRow = document.querySelector('[data-work-row]');
+const conceptWorkCards = conceptWorkRow ? [...conceptWorkRow.querySelectorAll('.work-item')] : [];
+const reduceWorkCardMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (conceptWorkCards.length && !reduceWorkCardMotion && 'IntersectionObserver' in window) {
+conceptWorkCards.forEach((card, index) => {
+card.style.setProperty('--work-card-delay', `${(index % 4) * 70}ms`);
+});
+document.documentElement.classList.add('has-work-card-motion');
+const workCardObserver = new IntersectionObserver((entries, observer) => {
+entries.forEach((entry) => {
+if (!entry.isIntersecting || entry.intersectionRatio < 0.12) return;
+const card = entry.target;
+card.classList.add('is-in-view');
+const finishCardReveal = () => card.classList.add('work-reveal-complete');
+card.addEventListener('transitionend', (event) => {
+if (event.target === card && event.propertyName === 'opacity') finishCardReveal();
+}, { once: true });
+window.setTimeout(finishCardReveal, 700);
+observer.unobserve(card);
+});
+}, { root: conceptWorkRow, rootMargin: '0px 72px 0px 0px', threshold: 0.12 });
+conceptWorkCards.forEach((card) => workCardObserver.observe(card));
+window.setTimeout(() => {
+conceptWorkCards.forEach((card) => card.classList.add('is-in-view', 'work-reveal-complete'));
+workCardObserver.disconnect();
+}, 5000);
+}
+/* Unified once-only reveals for Work and How we work. */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion && 'IntersectionObserver' in window) {
+const workTargets = ['.work-heading', '.work-intro', '.work-controls', '.work-close']
+.map((selector) => document.querySelector(`#work ${selector}`)).filter(Boolean);
+const processTargets = [
+document.querySelector('#about .process-heading'),
+document.querySelector('#about .process-intro'),
+...document.querySelectorAll('#about .step-card')
+].filter(Boolean);
+const revealTargets = [...workTargets, ...processTargets];
+revealTargets.forEach((element, index) => {
+const localIndex = processTargets.includes(element) ? processTargets.indexOf(element) : workTargets.indexOf(element);
+element.setAttribute('data-reveal', element.classList.contains('step-card') ? (localIndex % 2 ? 'right' : 'left') : '');
+element.style.setProperty('--reveal-delay', `${Math.min(localIndex, 2) * 60}ms`);
+});
+if (revealTargets.length) {
+document.documentElement.classList.add('has-reveal-motion');
+const revealObserver = new IntersectionObserver((entries, observer) => {
+entries.forEach((entry) => {
+if (!entry.isIntersecting) return;
+const target = entry.target;
+target.classList.add('is-revealed');
+const finish = () => target.classList.add('reveal-complete');
+target.addEventListener('transitionend', (event) => {
+if (event.target === target && event.propertyName === 'opacity') finish();
+}, { once: true });
+window.setTimeout(finish, 700);
+observer.unobserve(target);
+});
+}, { threshold: 0.12 });
+revealTargets.forEach((element) => revealObserver.observe(element));
+window.setTimeout(() => {
+revealTargets.forEach((element) => element.classList.add('is-revealed', 'reveal-complete'));
+revealObserver.disconnect();
+}, 5000);
+}
+}
+/* Step 4 — coordinated reveals for Services, Pricing, Contact and the footer. */
+const siteMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const siteRevealGroups = [
+{
+selector: '#services .services-heading, #services .services-intro, #services .bento-item, #services .services-close',
+direction: 'up',
+stagger: 85
+},
+{
+selector: '#pricing .pricing-heading, #pricing .pricing-intro, #pricing .founding-offer, #pricing .plan-item, #pricing .plan-footnote',
+direction: 'up',
+stagger: 95
+},
+{
+selector: '#contact .contact-intro, #contact .contact-form-wrap',
+direction: 'up',
+stagger: 120
+},
+{
+selector: '.site-footer .footer-inner',
+direction: 'up',
+stagger: 0
+}
+];
+const siteRevealTargets = [];
+siteRevealGroups.forEach((group) => {
+document.querySelectorAll(group.selector).forEach((element, index) => {
+element.setAttribute('data-site-reveal', group.direction);
+element.style.setProperty('--site-reveal-delay', `${Math.min(index, 4) * group.stagger}ms`);
+siteRevealTargets.push(element);
+});
+});
+if (siteRevealTargets.length && !siteMotionReduced && 'IntersectionObserver' in window) {
+document.documentElement.classList.add('has-sitewide-reveals');
+const siteRevealObserver = new IntersectionObserver((entries, observer) => {
+entries.forEach((entry) => {
+if (!entry.isIntersecting) return;
+const target = entry.target;
+target.classList.add('is-site-revealed');
+const finishSiteReveal = () => target.classList.add('site-reveal-complete');
+target.addEventListener('transitionend', (event) => {
+if (event.target === target && event.propertyName === 'opacity') finishSiteReveal();
+}, { once: true });
+window.setTimeout(finishSiteReveal, 850);
+observer.unobserve(target);
+});
+}, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+siteRevealTargets.forEach((target) => siteRevealObserver.observe(target));
+window.setTimeout(() => {
+siteRevealTargets.forEach((target) => target.classList.add('is-site-revealed', 'site-reveal-complete'));
+siteRevealObserver.disconnect();
+}, 6500);
+}
+/* Service illustration loops pause off-screen and whenever the tab is hidden. */
+const serviceVisuals = document.querySelectorAll('.service-visual');
+if ('IntersectionObserver' in window) {
+const serviceMotionObserver = new IntersectionObserver((entries) => {
+entries.forEach((entry) => entry.target.classList.toggle('is-in-view', entry.isIntersecting));
+}, { threshold: 0.4 });
+serviceVisuals.forEach((visual) => serviceMotionObserver.observe(visual));
+} else {
+serviceVisuals.forEach((visual) => visual.classList.add('is-in-view'));
+}
+document.addEventListener('visibilitychange', () => {
+document.documentElement.classList.toggle('is-tab-hidden', document.hidden);
+});
+/* Contact form: accessible validation and asynchronous Formspree submission. */
+const contactForm = document.querySelector('#contactForm');
+if (contactForm) {
+const nameField = document.querySelector('#contact-name');
+const emailField = document.querySelector('#contact-email');
+const messageField = document.querySelector('#contact-message');
+const submitButton = document.querySelector('#contact-submit');
+const submitLabel = submitButton.querySelector('.submit-label');
+const statusRegion = document.querySelector('#contact-status');
+const whatsappUrl = 'https://wa.me/2349123767786';
+const validators = [
+{
+field: nameField,
+error: document.querySelector('#contact-name-error'),
+validate: () => nameField.value.trim() ? '' : 'Please enter your name.'
+},
+{
+field: emailField,
+error: document.querySelector('#contact-email-error'),
+validate: () => {
+const email = emailField.value.trim();
+return !email ? 'Please enter your email address.' :
+/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Enter a valid email address.';
+}
+},
+{
+field: messageField,
+error: document.querySelector('#contact-message-error'),
+validate: () => messageField.value.trim() ? '' : 'Please tell us a little about your project.'
+}
+];
+const clearError = (item) => {
+item.field.removeAttribute('aria-invalid');
+item.error.textContent = '';
+};
+validators.forEach((item) => {
+item.field.addEventListener('input', () => {
+if (item.field.hasAttribute('aria-invalid')) {
+const message = item.validate();
+if (message) item.error.textContent = message;
+else clearError(item);
+}
+});
+item.field.addEventListener('blur', () => {
+if (item.field.hasAttribute('aria-invalid')) {
+const message = item.validate();
+if (message) item.error.textContent = message;
+else clearError(item);
+}
+});
+});
+contactForm.addEventListener('submit', async (event) => {
+event.preventDefault();
+statusRegion.textContent = '';
+statusRegion.className = 'form-status';
+let firstInvalid = null;
+validators.forEach((item) => {
+const message = item.validate();
+if (message) {
+item.field.setAttribute('aria-invalid', 'true');
+item.error.textContent = message;
+if (!firstInvalid) firstInvalid = item.field;
+} else {
+clearError(item);
+}
+});
+if (firstInvalid) { firstInvalid.focus(); return; }
+if (contactForm.elements._gotcha.value.trim()) return;
+submitButton.disabled = true;
+if (submitLabel) submitLabel.textContent = 'Sending...';
+// Map form data to match Flask backend expectations
+const formData = new FormData(contactForm);
+const interestValue = formData.get('Interested in');
+formData.set('interest', interestValue || 'Not sure yet');
+formData.delete('Interested in');
+const payload = Object.fromEntries(formData.entries());
+try {
+// 1. Primary Route: Try Flask API first
+const response = await fetch('https://YOUR-RENDER-URL.onrender.com/api/contact', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+body: JSON.stringify(payload)
+});
+if (!response.ok) throw new Error('Flask API failed');
+contactForm.reset();
+validators.forEach(clearError);
+statusRegion.textContent = 'Message sent. We will reply within 24 hours.';
+statusRegion.classList.add('success');
+} catch (flaskError) {
+// 2. Fallback Route: Try Formspree if Flask is unreachable
+try {
+const formSpreeData = new FormData(contactForm);
+formSpreeData.set('interest', interestValue || 'Not sure yet');
+const fsResponse = await fetch(contactForm.action, {
+method: 'POST',
+body: formSpreeData,
+headers: { 'Accept': 'application/json' }
+});
+if (!fsResponse.ok) throw new Error('Formspree failed');
+contactForm.reset();
+validators.forEach(clearError);
+statusRegion.textContent = 'Message sent. We will reply within 24 hours.';
+statusRegion.classList.add('success');
+} catch (formspreeError) {
+// 3. Final Fallback: WhatsApp
+statusRegion.classList.add('error');
+statusRegion.innerHTML = 'That did not send. Please try <a href="' + whatsappUrl + '" target="_blank" rel="noopener">WhatsApp instead<span class="visually-hidden"> (opens in a new tab)</span></a>.';
+}
+} finally {
+submitButton.disabled = false;
+if (submitLabel) submitLabel.textContent = 'Send message';
+}
+});
+}
+/* Interactive index experience: scroll-linked progress, section tracking, cursor and magnetic/tilt physics. */
+const progressFill = document.querySelector('#dmad-progress-fill');
+const indexLinks = [...document.querySelectorAll('[data-index-section]')];
+const indexedSections = indexLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+let scrollTicking = false;
+const updateScrollExperience = () => {
+const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+if (progressFill) progressFill.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / maxScroll))})`;
+scrollTicking = false;
+};
+window.addEventListener('scroll', () => { if (!scrollTicking) { requestAnimationFrame(updateScrollExperience); scrollTicking = true; } }, { passive: true });
+window.addEventListener('resize', updateScrollExperience, { passive: true });
+updateScrollExperience();
+if ('IntersectionObserver' in window && indexedSections.length) {
+const sectionObserver = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if (!entry.isIntersecting) return;
+indexLinks.forEach(link => {
+const active = link.getAttribute('href') === `#${entry.target.id}`;
+if (active) link.setAttribute('aria-current', 'location');
+else link.removeAttribute('aria-current');
+});
+});
+}, { rootMargin: '-38% 0px -48% 0px', threshold: 0 });
+indexedSections.forEach(section => sectionObserver.observe(section));
+}
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const reducedMotionNow = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (finePointer.matches && !reducedMotionNow.matches) {
+const cursor = document.querySelector('.dmad-cursor');
+let pointerX = -100, pointerY = -100, cursorX = -100, cursorY = -100, cursorFrame = 0;
+const moveCursor = () => {
+cursorX += (pointerX - cursorX) * .22;
+cursorY += (pointerY - cursorY) * .22;
+cursor.style.transform = `translate3d(${cursorX}px,${cursorY}px,0) translate(-50%,-50%)`;
+if (Math.abs(pointerX - cursorX) + Math.abs(pointerY - cursorY) > .3) cursorFrame = requestAnimationFrame(moveCursor);
+else cursorFrame = 0;
+};
+window.addEventListener('pointermove', event => {
+pointerX = event.clientX; pointerY = event.clientY;
+cursor.classList.add('is-visible');
+if (!cursorFrame) cursorFrame = requestAnimationFrame(moveCursor);
+}, { passive: true });
+document.addEventListener('pointerover', event => { if (event.target.closest('a,button,input,textarea,select,[role="button"]')) cursor.classList.add('is-hovering'); });
+document.addEventListener('pointerout', event => { if (event.target.closest('a,button,input,textarea,select,[role="button"]')) cursor.classList.remove('is-hovering'); });
+document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
+// 1. Hero Parallax with Spring Physics
+const heroContent = document.querySelector('.hero-content');
+const heroCopy = document.querySelector('.hero-copy');
+const founderRotatorEl = document.querySelector('.founder-rotator');
+if (heroContent && heroCopy && founderRotatorEl) {
+heroContent.addEventListener('pointermove', (e) => {
+const rect = heroContent.getBoundingClientRect();
+const x = (e.clientX - rect.left) / rect.width - 0.5;
+const y = (e.clientY - rect.top) / rect.height - 0.5;
+anime({
+targets: heroCopy,
+translateX: x * -15,
+translateY: y * -10,
+rotateY: x * 2,
+rotateX: y * -2,
+duration: 800,
+easing: 'easeOutExpo'
+});
+anime({
+targets: founderRotatorEl,
+translateX: x * 20,
+translateY: y * 15,
+rotateY: x * -3,
+rotateX: y * 3,
+duration: 1000,
+easing: 'easeOutExpo'
+});
+});
+heroContent.addEventListener('pointerleave', () => {
+anime({
+targets: [heroCopy, founderRotatorEl],
+translateX: 0,
+translateY: 0,
+rotateX: 0,
+rotateY: 0,
+duration: 1200,
+easing: 'easeOutElastic(1, 0.6)'
+});
+});
+}
+// 2. Magnetic Buttons with True Spring Physics
+document.querySelectorAll('[data-magnetic]').forEach(button => {
+button.addEventListener('pointermove', event => {
+const rect = button.getBoundingClientRect();
+const dx = (event.clientX - rect.left - rect.width / 2) * 0.3;
+const dy = (event.clientY - rect.top - rect.height / 2) * 0.4;
+anime({
+targets: button,
+x: dx,
+y: dy,
+duration: 400,
+easing: 'easeOutExpo'
+});
+});
+button.addEventListener('pointerleave', () => {
+anime({
+targets: button,
+x: 0,
+y: 0,
+duration: 900,
+easing: 'easeOutElastic(1, 0.5)'
+});
+});
+});
+// 3. Interactive Glare on Concept Work Cards
+document.querySelectorAll('.work-card').forEach(card => {
+const preview = card.querySelector('.work-preview');
+if (!preview) return;
+const glare = document.createElement('div');
+glare.className = 'card-glare';
+preview.appendChild(glare);
+card.addEventListener('pointermove', (e) => {
+const rect = card.getBoundingClientRect();
+const x = ((e.clientX - rect.left) / rect.width) * 100;
+const y = ((e.clientY - rect.top) / rect.height) * 100;
+glare.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.18) 0%, transparent 60%)`;
+glare.style.opacity = 1;
+});
+card.addEventListener('pointerleave', () => {
+glare.style.opacity = 0;
+});
+});
+// Work cards keep the standard tilt
+document.querySelectorAll('.work-card').forEach(card => {
+card.addEventListener('pointermove', event => {
+if (event.pointerType !== 'mouse') return;
+const rect = card.getBoundingClientRect();
+const x = (event.clientX - rect.left) / rect.width;
+const y = (event.clientY - rect.top) / rect.height;
+const tiltX = (0.5 - y) * 5;
+const tiltY = (x - 0.5) * 6;
+card.style.transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
+});
+card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+card.addEventListener('blur', () => { card.style.transform = ''; }, true);
+});
+// 1. Spotlight Border Tracking & Enhanced Tilt for Service/Plan cards
+document.querySelectorAll('.service-card, .plan-card').forEach(card => {
+card.classList.add('spotlight-card');
+card.addEventListener('pointermove', (e) => {
+if (e.pointerType !== 'mouse') return;
+const rect = card.getBoundingClientRect();
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+card.style.setProperty('--mouse-x', `${x}px`);
+card.style.setProperty('--mouse-y', `${y}px`);
+const centerX = rect.width / 2;
+const centerY = rect.height / 2;
+const rotateX = ((y - centerY) / centerY) * -4;
+const rotateY = ((x - centerX) / centerX) * 4;
+card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+});
+card.addEventListener('pointerleave', () => {
+card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+});
+});
+// 2. Text Scramble Effect on Nav and Stamps
+class TextScramble {
+constructor(el) {
+this.el = el;
+this.chars = '!<>-_\\/[]{}—=+*^?#________';
+this.originalText = el.innerText;
+this.frame = 0;
+this.frameRequest = null;
+}
+scramble() {
+this.frame = 0;
+this.update();
+}
+update() {
+let output = '';
+const progress = this.frame / 12;
+for (let i = 0; i < this.originalText.length; i++) {
+if (progress > (i / this.originalText.length)) {
+output += this.originalText[i];
+} else {
+output += this.chars[Math.floor(Math.random() * this.chars.length)];
+}
+}
+this.el.innerText = output;
+if (this.frame < 12) {
+this.frame++;
+this.frameRequest = requestAnimationFrame(() => this.update());
+} else {
+this.el.innerText = this.originalText;
+}
+}
+}
+document.querySelectorAll('.desktop-nav a, .work-stamp').forEach(el => {
+const scrambler = new TextScramble(el);
+el.addEventListener('mouseenter', () => scrambler.scramble());
+});
+}
+if (reducedMotionNow.matches) {
+document.querySelectorAll('[data-magnetic], .service-card, .plan-card').forEach(el => { el.style.transform = ''; });
+}
+// 5. Scroll-Linked Section Masking (Fallback for browsers without animation-timeline)
+if (typeof CSS !== 'undefined' && CSS.supports && !CSS.supports('animation-timeline', 'view()')) {
+const maskedSections = document.querySelectorAll('.process-section, .services-section, .pricing-section');
+const maskObserver = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+anime({
+targets: entry.target,
+clipPath: ['inset(12% 4% 12% 4% round 40px)', 'inset(0% 0% 0% 0% round 0px)'],
+opacity: [0.6, 1],
+scale: [0.96, 1],
+duration: 1000,
+easing: 'easeOutExpo'
+});
+maskObserver.unobserve(entry.target);
+}
+});
+}, { threshold: 0.15 });
+maskedSections.forEach(sec => {
+sec.style.clipPath = 'inset(12% 4% 12% 4% round 40px)';
+sec.style.opacity = '0.6';
+sec.style.transform = 'scale(0.96)';
+maskObserver.observe(sec);
+});
+}
+})();
+</script>
+</body>
+</html>
