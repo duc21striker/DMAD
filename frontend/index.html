@@ -1233,6 +1233,173 @@ html.has-dossier-motion .service-tile.is-in .service-number {
   .founder-frame::before{inset:8px -8px -8px 8px}
 }
 
+/* Contact submit — sharp 3x3 registration loader */
+.contact-submit .submit-visual {
+  width: 3.5rem;
+  min-height: 3.5rem;
+  align-self: stretch;
+  flex: 0 0 3.5rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--navy-on-coral);
+  color: var(--coral);
+}
+.contact-submit .submit-arrow {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  align-self: center;
+}
+.contact-submit .dmad-loader {
+  display: none;
+  --dmad-loader-size: 24px;
+  --dmad-loader-radius: 0px;
+  --dmad-dot-base: var(--bone);
+  --dmad-dot-center: var(--coral);
+  --dmad-dot-c1: #6A9BE0;
+  --dmad-dot-c2: #9DB9E6;
+  --dmad-dot-c3: var(--coral-soft);
+  aspect-ratio: 1;
+  width: var(--dmad-loader-size);
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: calc(var(--dmad-loader-size) * 0.125);
+}
+.contact-submit:disabled .submit-arrow { display: none; }
+.contact-submit:disabled .dmad-loader { display: grid; }
+
+.dmad-loader__dot {
+  position: relative;
+}
+.dmad-loader__dot,
+.dmad-loader__dot::before,
+.dmad-loader__dot::after {
+  animation-duration: 2s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.dmad-loader__dot::before,
+.dmad-loader__dot::after {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--dmad-loader-radius);
+  background-color: var(--dmad-dot-base);
+}
+.dmad-loader__dot::after {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+.dmad-loader__dot--c1::before,
+.dmad-loader__dot--c1::after { background-color: var(--dmad-dot-c1); }
+.dmad-loader__dot--center::before,
+.dmad-loader__dot--center::after { background-color: var(--dmad-dot-center); }
+.dmad-loader__dot--c2::before,
+.dmad-loader__dot--c2::after { background-color: var(--dmad-dot-c2); }
+.dmad-loader__dot--c3::before,
+.dmad-loader__dot--c3::after { background-color: var(--dmad-dot-c3); }
+
+.dmad-loader__dot--lg::after { width: 500%; }
+.dmad-loader__dot--sm::after { width: 167%; }
+
+.dmad-loader__dot:nth-child(1)::before { animation-name: dmad-scale1; }
+.dmad-loader__dot:nth-child(2) { transform-origin: 50% 200%; animation-name: dmad-rotate; }
+.dmad-loader__dot:nth-child(2)::before { animation-name: dmad-scale2; }
+.dmad-loader__dot:nth-child(3)::before { animation-name: dmad-scale3; }
+.dmad-loader__dot:nth-child(3)::after { animation-name: dmad-wave3; }
+.dmad-loader__dot:nth-child(4) { transform-origin: 200% 50%; animation-name: dmad-rotate; }
+.dmad-loader__dot:nth-child(4)::before { animation-name: dmad-scale4; }
+.dmad-loader__dot:nth-child(5)::before { animation-name: dmad-scale5; }
+.dmad-loader__dot:nth-child(5)::after { animation-name: dmad-wave5a, dmad-wave5b; }
+.dmad-loader__dot:nth-child(6) { transform-origin: -100% 50%; animation-name: dmad-rotate; }
+.dmad-loader__dot:nth-child(6)::before { animation-name: dmad-scale6; }
+.dmad-loader__dot:nth-child(7)::before { animation-name: dmad-scale7; }
+.dmad-loader__dot:nth-child(7)::after { animation-name: dmad-wave7; }
+.dmad-loader__dot:nth-child(8) { transform-origin: 50% -100%; animation-name: dmad-rotate; }
+.dmad-loader__dot:nth-child(8)::before { animation-name: dmad-scale8; }
+.dmad-loader__dot:nth-child(9)::before { animation-name: dmad-scale9; }
+.dmad-loader__dot:nth-child(9)::after { animation-name: dmad-wave9; }
+
+@keyframes dmad-rotate {
+  from, 22% { animation-timing-function: ease-out; transform: rotate(-45deg); }
+  37%, to { transform: rotate(0); }
+}
+@keyframes dmad-scale1 {
+  from, 36% { transform: translate(0, 0) scale(0); }
+  50%, 71% { transform: translate(0, 0) scale(1); }
+  87%, to { transform: translate(75%, 75%) scale(0); }
+}
+@keyframes dmad-scale2 {
+  from, 25% { animation-timing-function: ease-out; transform: translate(0, 0) scale(0); }
+  40%, 71% { transform: translate(0, 0) scale(1); }
+  87%, to { transform: translate(0, -100%) scale(0); }
+}
+@keyframes dmad-scale3 {
+  from, 27% { animation-timing-function: ease-in; transform: translate(0, 0) scale(0); }
+  45%, 71% { transform: translate(0, 0) scale(1); }
+  87%, to { transform: translate(-75%, 75%) scale(0); }
+}
+@keyframes dmad-scale4 {
+  from, 28% { animation-timing-function: ease-out; transform: translate(0, 0) scale(0); }
+  43%, 71% { transform: translate(0, 0) scale(1); }
+  87%, to { transform: translate(-100%, 0) scale(0); }
+}
+@keyframes dmad-scale5 {
+  from, 9%, to { transform: scale(0); }
+  26% { transform: scale(1.17); }
+  41%, 75% { transform: scale(1); }
+}
+@keyframes dmad-scale6 {
+  from, 22% { animation-timing-function: ease-out; transform: translate(0, 0) scale(0); }
+  37%, 71% { transform: translate(0, 0) scale(1); }
+  87%, to { transform: translate(100%, 0) scale(0); }
+}
+@keyframes dmad-scale7 {
+  from, 36% { animation-timing-function: ease-in; transform: translate(0, 0) scale(0); }
+  53%, 71% { transform: translate(0, 0) scale(1); }
+  87%, to { transform: translate(75%, -75%) scale(0); }
+}
+@keyframes dmad-scale8 {
+  from, 24% { animation-timing-function: ease-out; transform: translate(0, 0) scale(0); }
+  39%, 71% { transform: translate(0, 0) scale(1); }
+  87%, to { transform: translate(0, 100%) scale(0); }
+}
+@keyframes dmad-scale9 {
+  from, 32% { animation-timing-function: ease-in; transform: translate(0, 0) scale(0); }
+  49%, 71% { transform: translate(0, 0) scale(1); }
+  87%, to { transform: translate(-75%, -75%) scale(0); }
+}
+@keyframes dmad-wave3 {
+  from, 44.9% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  45% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+  61%, to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes dmad-wave5a {
+  from { transform: translate(-50%, -50%) scale(0.2); }
+  8% { transform: translate(-50%, -50%) scale(0.8); }
+  25%, to { transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes dmad-wave5b {
+  from, 25%, to { opacity: 0; }
+  8% { opacity: 0.45; }
+}
+@keyframes dmad-wave7 {
+  from, 52.9% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  53% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+  69%, to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes dmad-wave9 {
+  from, 48.9% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  49% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+  65%, to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
 @media(prefers-reduced-motion:reduce) {
 html{scroll-behavior:auto}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -1240,6 +1407,16 @@ html{scroll-behavior:auto}
 .service-tile,.service-number,.service-mark{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
 .service-tile:hover{box-shadow:none!important}
 [data-dossier-reveal],.proof-chat,.proof-chat-bubble,.proof-draft-wrap,.proof-sheet,.proof-geometric-mark rect,.proof-geometric-mark path,.proof-swatches span,.proof-concept-stamp,.proof-scope tbody tr,.proof-scope-marker,.founding-offer,.founding-offer-tag,.footer-monument::before,.work-item.is-dossier-entering{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;stroke-dashoffset:0!important}
+.dmad-loader__dot,
+.dmad-loader__dot::before {
+  animation: none !important;
+  transform: scale(1) !important;
+  opacity: 1 !important;
+}
+.dmad-loader__dot::after {
+  animation: none !important;
+  opacity: 0 !important;
+}
 }</style>
 </head>
 <body>
@@ -1645,7 +1822,20 @@ before you commit.
 </div>
 <button class="contact-submit" id="contact-submit" type="submit">
 <span class="submit-label">Send message</span>
-<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span class="submit-visual" aria-hidden="true">
+  <svg class="submit-arrow" viewBox="0 0 24 24" fill="none"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="dmad-loader">
+    <span class="dmad-loader__dot"></span>
+    <span class="dmad-loader__dot"></span>
+    <span class="dmad-loader__dot dmad-loader__dot--c1 dmad-loader__dot--sm"></span>
+    <span class="dmad-loader__dot"></span>
+    <span class="dmad-loader__dot dmad-loader__dot--center dmad-loader__dot--lg"></span>
+    <span class="dmad-loader__dot"></span>
+    <span class="dmad-loader__dot dmad-loader__dot--c2 dmad-loader__dot--sm"></span>
+    <span class="dmad-loader__dot"></span>
+    <span class="dmad-loader__dot dmad-loader__dot--c3 dmad-loader__dot--sm"></span>
+  </span>
+</span>
 </button>
 <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
 </form>
