@@ -418,16 +418,7 @@ width: min(100%, 440px);
 justify-self: end;
 padding: 0;
 }
-.founder-rotator::before {
-position: absolute;
-z-index: -1;
-inset: 14px -14px -14px 14px;
-border-radius: 32px;
-background: #1F4C8F;
-content: "";
-transform: rotate(3deg);
-transform-origin: center;
-}
+
 html.has-hero-motion .founder-rotator {
 opacity: 0;
 transform: translate3d(0, 16px, 0);
@@ -833,7 +824,7 @@ html.has-hero-motion .hero-description,html.has-hero-motion .project-form{opacit
 .project-form-label{color:var(--bone);font:500 .68rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
 .project-form-divider{height:30px;background:var(--hairline)}.project-form input{color:var(--bone);font-size:16px}.project-form input::placeholder{color:var(--quiet)}
 .project-submit{width:46px;height:46px;flex-basis:46px;border-radius:0}.hero-secondary{margin-top:.65rem;font-weight:550}
-.founder-rotator{width:min(100%,440px)}.founder-rotator::before{inset:12px -12px -12px 12px;border-radius:0;transform:none;background:var(--brand-blue)}
+.founder-rotator{width:min(100%,440px)}
 html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .founder-index-label{display:block;margin:0 0 .6rem;color:var(--quiet);font:500 .68rem ui-monospace,monospace;letter-spacing:.1em}
 .founder-card{border-radius:0}.founder-slide,.founder-slide.is-active,.founder-slide.is-incoming{clip-path:inset(0);border-radius:0}
@@ -1034,7 +1025,7 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 }
 @media(max-width:520px) {
 
-.nav-shell{width:calc(100% - 1.5rem)}.nav-actions .button{padding-left:.65rem;font-size:.72rem}.nav-actions .button::after{width:32px;height:32px;margin-left:.55rem}.hero-content{width:calc(100% - 2rem)}.work-section .container{width:calc(100% - 2rem)}.hero h1{font-size:clamp(2.25rem,10vw,3.4rem)}.hero-photo-strip{width:clamp(3.8rem,19vw,6.3rem)}.project-form{gap:.45rem;padding-left:.6rem}.project-form-label{font-size:.58rem}.founder-rotator::before{inset:8px -8px -8px 8px}.work-heading{font-size:clamp(2rem,9vw,3rem)}
+.nav-shell{width:calc(100% - 1.5rem)}.nav-actions .button{padding-left:.65rem;font-size:.72rem}.nav-actions .button::after{width:32px;height:32px;margin-left:.55rem}.hero-content{width:calc(100% - 2rem)}.work-section .container{width:calc(100% - 2rem)}.hero h1{font-size:clamp(2.25rem,10vw,3.4rem)}.hero-photo-strip{width:clamp(3.8rem,19vw,6.3rem)}.project-form{gap:.45rem;padding-left:.6rem}.project-form-label{font-size:.58rem}.work-heading{font-size:clamp(2rem,9vw,3rem)}
 
 
 .nav-actions .button--primary{padding-right:0}.hero-content,.work-section .container{width:calc(100% - 2rem)}.proof-chapter{padding-inline:1rem}.proof-checks{grid-template-columns:1fr}.service-checkerboard{grid-template-columns:1fr}.service-tile{min-height:15rem}.founding-offer{align-items:flex-start;flex-direction:column}.plans{max-width:none}.footer-right{grid-template-columns:1fr 1fr;gap:1rem}.footer-micro{line-height:1.6}.services-close{align-items:flex-start;flex-direction:column}
@@ -1216,6 +1207,32 @@ html.has-dossier-motion .service-tile.is-in .service-number {
   }
 }
 
+
+/* Contact, scope, founder frame and shared desktop alignment repairs */
+.contact-card{display:grid}
+.contact-methods{display:grid;gap:.75rem}
+.contact-intro{padding-left:0}
+.proof-scope tbody td:first-child{width:2rem}
+.founder-frame{position:relative;z-index:0;isolation:isolate;width:100%}
+.founder-frame::before{position:absolute;z-index:-1;inset:12px -12px -12px 12px;border-radius:0;background:var(--brand-blue);content:""}
+@media(min-width:860px){
+  .nav-shell,.hero-content,.work-section .container{width:min(calc(100% - 2.5rem),var(--container))}
+}
+@media(min-width:768px){
+  .work-preview-media,.work-preview-media img,.work-fallback{min-height:0}
+}
+@media(max-width:899px){
+  .contact-card{grid-template-columns:1fr}
+  .contact-intro,.contact-form-wrap{padding-inline:0}
+}
+@media(max-width:767px){
+  .work-preview-media,.work-preview-media img,.work-fallback{min-height:260px}
+}
+@media(max-width:520px){
+  .form-row{grid-template-columns:1fr}
+  .founder-frame::before{inset:8px -8px -8px 8px}
+}
+
 @media(prefers-reduced-motion:reduce) {
 html{scroll-behavior:auto}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -1270,10 +1287,6 @@ website or media first, as a proof-of-concept draft, so you judge real work
 before you commit.
 </p>
 <form class="project-form" id="project-start-form" action="#contact">
-<svg class="project-form-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M8.5 21v-7h7v7M3.5 10.5h17" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-</svg>
 <span class="project-form-label">My brand</span>
 <span class="project-form-divider" aria-hidden="true"></span>
 <label class="visually-hidden" for="business-name">Your business name</label>
@@ -1288,6 +1301,7 @@ before you commit.
 </div>
 <div class="founder-rotator" id="founder-rotator">
 <span class="founder-index-label">FOUNDERS · 01 / 02</span>
+<div class="founder-frame">
 <div class="founder-card" id="founder-card" role="group" aria-roledescription="carousel" aria-label="DMAD founders" aria-live="off" tabindex="0">
 <div class="founder-slide is-active" data-founder-index="0">
 <img src="founders/founder-1.jpg" width="900" height="1125" alt="Portrait of Akinyemi Mercy, CEO & Founder of DMAD" decoding="async" fetchpriority="high">
@@ -1303,6 +1317,7 @@ before you commit.
 <div class="founder-caption-copy" id="founder-caption-copy">
 <p class="founder-name" id="founder-name">Akinyemi Mercy</p>
 <p class="founder-role" id="founder-role">CEO & Founder</p>
+</div>
 </div>
 </div>
 </div>
