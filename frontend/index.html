@@ -1152,10 +1152,76 @@ html.has-dossier-motion .footer-monument:not(.is-in)::before{transform:scaleX(0)
 }
 .is-dossier-entering{will-change:transform,opacity}
 
+
+/* Services — Spring Tile Pop + Counter Hop */
+.service-checkerboard .service-tile {
+  transform-origin: center bottom;
+}
+.service-tile--01 { --tile-delay: 0ms; }
+.service-tile--02 { --tile-delay: 75ms; }
+.service-tile--03 { --tile-delay: 150ms; }
+.service-tile--04 { --tile-delay: 215ms; }
+.service-tile--05 { --tile-delay: 280ms; }
+.service-tile--06 { --tile-delay: 345ms; }
+.service-tile--07 { --tile-delay: 410ms; }
+.service-tile--08 { --tile-delay: 475ms; }
+/* Mobile single-column uses per-tile observation, so remove stacked delay */
+@media (max-width: 520px) {
+  .service-checkerboard .service-tile { --tile-delay: 0ms; }
+}
+
+html.has-dossier-motion .service-checkerboard:not(.is-in) .service-tile:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0) scale(0.92);
+}
+
+html.has-dossier-motion .service-checkerboard.is-in .service-tile,
+html.has-dossier-motion .service-tile.is-in {
+  animation: dossier-tile-pop 580ms cubic-bezier(0.22, 1, 0.36, 1) var(--tile-delay, 0ms) backwards;
+}
+
+html.has-dossier-motion .service-checkerboard.is-in .service-number,
+html.has-dossier-motion .service-tile.is-in .service-number {
+  animation: dossier-num-hop 460ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--tile-delay, 0ms) + 90ms) backwards;
+}
+
+@keyframes dossier-tile-pop {
+  0%   { opacity: 0; transform: translate3d(0, 36px, 0) scale(0.92); }
+  58%  { opacity: 1; transform: translate3d(0, -8px, 0) scale(1.018); }
+  80%  { opacity: 1; transform: translate3d(0, 2px, 0) scale(0.996); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes dossier-num-hop {
+  0%   { opacity: 0; transform: translate3d(0, 16px, 0); }
+  65%  { opacity: 1; transform: translate3d(0, -5px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Hover lift (using backwards fill-mode above ensures hover transform still works!) */
+@media (hover: hover) and (pointer: fine) {
+  .service-tile {
+    transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 160ms ease;
+  }
+  .service-tile .service-mark {
+    transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .service-tile:hover {
+    z-index: 2;
+    transform: translate3d(0, -4px, 0);
+    box-shadow: inset 0 2px 0 var(--coral);
+  }
+  .service-tile:hover .service-mark {
+    transform: translate3d(0, -2px, 0) scale(1.12);
+  }
+}
+
 @media(prefers-reduced-motion:reduce) {
 html{scroll-behavior:auto}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 .proof-ticker-track{animation:none!important;transform:none!important}
+.service-tile,.service-number,.service-mark{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+.service-tile:hover{box-shadow:none!important}
 [data-dossier-reveal],.proof-chat,.proof-chat-bubble,.proof-draft-wrap,.proof-sheet,.proof-geometric-mark rect,.proof-geometric-mark path,.proof-swatches span,.proof-concept-stamp,.proof-scope tbody tr,.proof-scope-marker,.founding-offer,.founding-offer-tag,.footer-monument::before,.work-item.is-dossier-entering{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;stroke-dashoffset:0!important}
 }</style>
 </head>
@@ -2218,7 +2284,6 @@ if (depthMotion.addEventListener) depthMotion.addEventListener('change', updateS
   };
   stagger('#work .work-heading, #work .work-intro, #work .folder-tabs, #work-dossier', 60);
   document.querySelectorAll('#about .chapter-heading, #about .proof-chapter .proof-copy, #services .chapter-heading, #services .services-close').forEach(element => element.dataset.dossierReveal = '');
-  stagger('#services .service-tile', 70, 3);
   stagger('#pricing .pricing-heading, #pricing .pricing-intro, #pricing .plan-item, #pricing .plan-footnote', 75);
   stagger('#contact .contact-intro, #contact .contact-form-wrap', 90);
   const observed = new Set(document.querySelectorAll('[data-dossier-reveal], #about .proof-chat, #about .proof-draft-wrap, #about .proof-scope, #pricing .founding-offer, .footer-monument'));
@@ -2234,13 +2299,52 @@ if (depthMotion.addEventListener) depthMotion.addEventListener('change', updateS
   observed.forEach(element => observer.observe(element));
   window.setTimeout(() => {
     observed.forEach(element => {
-      if (!element.classList.contains('is-in')) {
+      if (element.classList.contains('is-in')) return;
+      if (element.getBoundingClientRect().top < window.innerHeight) {
         element.classList.add('is-in');
         observer.unobserve(element);
       }
     });
-    observer.disconnect();
   }, 3500);
+
+  const serviceGrid = document.querySelector('#services .service-checkerboard');
+  const serviceTiles = [...document.querySelectorAll('#services .service-tile')];
+  if (serviceGrid && serviceTiles.length) {
+    const isPhone = window.matchMedia('(max-width: 520px)').matches;
+    if (isPhone) {
+      const tileObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          tileObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.16, rootMargin: '0px 0px -4% 0px' });
+      serviceTiles.forEach((tile) => tileObserver.observe(tile));
+      window.setTimeout(() => {
+        serviceTiles.forEach((tile) => {
+          if (tile.classList.contains('is-in')) return;
+          if (tile.getBoundingClientRect().top < window.innerHeight) {
+            tile.classList.add('is-in');
+            tileObserver.unobserve(tile);
+          }
+        });
+      }, 3500);
+    } else {
+      const gridObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        serviceGrid.classList.add('is-in');
+        gridObserver.disconnect();
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      gridObserver.observe(serviceGrid);
+      window.setTimeout(() => {
+        if (serviceGrid.classList.contains('is-in')) return;
+        if (serviceGrid.getBoundingClientRect().top < window.innerHeight) {
+          serviceGrid.classList.add('is-in');
+          gridObserver.disconnect();
+        }
+      }, 3500);
+    }
+  }
 })();
 
 })();
