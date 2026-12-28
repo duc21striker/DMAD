@@ -2173,7 +2173,7 @@ will-change: auto !important;
 .dmad-cursor.is-hovering { width:58px; height:58px; border-color:var(--coral); background:rgba(255,107,74,.12); }
 .work-card, .service-card, .plan-card, .process-step { transform-style:preserve-3d; will-change:transform; }
 .work-card, .service-card, .plan-card { transition:transform 420ms var(--ease-out), border-color 260ms var(--ease-out), box-shadow 420ms var(--ease-out); }
-.button[data-magnetic] { will-change:transform; }
+.button[data-magnetic] { will-change:translate; }
 @media (max-width: 900px) { .dmad-index { right:.45rem; gap:.4rem; } .dmad-index a span { display:none; } }
 @media (max-width: 700px), (pointer:coarse) { .dmad-index, .dmad-cursor { display:none !important; } }
 @media (prefers-reduced-motion: reduce) {
@@ -3962,29 +3962,67 @@ if (heroContent && heroCopy && founderRotatorEl) {
     applyParallaxPosition();
   });
 }
-// 2. Magnetic Buttons with True Spring Physics
-document.querySelectorAll('[data-magnetic]').forEach(button => {
-button.addEventListener('pointermove', event => {
-const rect = button.getBoundingClientRect();
-const dx = (event.clientX - rect.left - rect.width / 2) * 0.3;
-const dy = (event.clientY - rect.top - rect.height / 2) * 0.4;
-anime({
-targets: button,
-x: dx,
-y: dy,
-duration: 400,
-easing: 'easeOutExpo'
-});
-});
-button.addEventListener('pointerleave', () => {
-anime({
-targets: button,
-x: 0,
-y: 0,
-duration: 900,
-easing: 'easeOutElastic(1, 0.5)'
-});
-});
+// 2. Magnetic Buttons — one interruptible spring loop per control.
+document.querySelectorAll('[data-magnetic]').forEach((button) => {
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let velocityX = 0;
+  let velocityY = 0;
+  let frame = 0;
+
+  const render = () => {
+    button.style.translate = `${currentX}px ${currentY}px`;
+  };
+
+  const update = () => {
+    velocityX = (velocityX + (targetX - currentX) * 0.18) * 0.68;
+    velocityY = (velocityY + (targetY - currentY) * 0.18) * 0.68;
+    currentX += velocityX;
+    currentY += velocityY;
+    render();
+
+    const settled =
+      Math.abs(targetX - currentX) < 0.08 &&
+      Math.abs(targetY - currentY) < 0.08 &&
+      Math.abs(velocityX) < 0.08 &&
+      Math.abs(velocityY) < 0.08;
+
+    if (settled) {
+      currentX = targetX;
+      currentY = targetY;
+      velocityX = 0;
+      velocityY = 0;
+      render();
+      frame = 0;
+      return;
+    }
+
+    frame = requestAnimationFrame(update);
+  };
+
+  const start = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  button.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const rect = button.getBoundingClientRect();
+    targetX = (event.clientX - rect.left - rect.width / 2) * 0.18;
+    targetY = (event.clientY - rect.top - rect.height / 2) * 0.22;
+    start();
+  }, { passive: true });
+
+  const reset = () => {
+    targetX = 0;
+    targetY = 0;
+    start();
+  };
+
+  button.addEventListener('pointerleave', reset);
+  button.addEventListener('pointercancel', reset);
+  button.addEventListener('blur', reset);
 });
 // 3. Interactive Glare on Concept Work Cards
 document.querySelectorAll('.work-card').forEach(card => {
@@ -4038,41 +4076,67 @@ card.addEventListener('pointerleave', () => {
 card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
 });
 });
-// 2. Text Scramble Effect on Nav and Stamps
+// 2. Text Scramble — cancel stale frames before restarting or leaving.
 class TextScramble {
-constructor(el) {
-this.el = el;
-this.chars = '!<>-_\\/[]{}—=+*^?#________';
-this.originalText = el.innerText;
-this.frame = 0;
-this.frameRequest = null;
+  constructor(el) {
+    this.el = el;
+    this.chars = '!<>-_\\/[]{}—=+*^?#________';
+    this.originalText = el.textContent;
+    this.frame = 0;
+    this.frameRequest = null;
+  }
+
+  cancel(restore = true) {
+    if (this.frameRequest !== null) {
+      cancelAnimationFrame(this.frameRequest);
+      this.frameRequest = null;
+    }
+    if (restore && this.el.isConnected) {
+      this.el.textContent = this.originalText;
+    }
+  }
+
+  scramble() {
+    this.cancel(false);
+    this.frame = 0;
+    this.update();
+  }
+
+  update() {
+    if (!this.el.isConnected) {
+      this.cancel(false);
+      return;
+    }
+
+    let output = '';
+    const progress = this.frame / 12;
+
+    for (let i = 0; i < this.originalText.length; i++) {
+      if (progress > (i / this.originalText.length)) {
+        output += this.originalText[i];
+      } else {
+        output += this.chars[Math.floor(Math.random() * this.chars.length)];
+      }
+    }
+
+    this.el.textContent = output;
+
+    if (this.frame < 12) {
+      this.frame++;
+      this.frameRequest = requestAnimationFrame(() => this.update());
+    } else {
+      this.el.textContent = this.originalText;
+      this.frameRequest = null;
+    }
+  }
 }
-scramble() {
-this.frame = 0;
-this.update();
-}
-update() {
-let output = '';
-const progress = this.frame / 12;
-for (let i = 0; i < this.originalText.length; i++) {
-if (progress > (i / this.originalText.length)) {
-output += this.originalText[i];
-} else {
-output += this.chars[Math.floor(Math.random() * this.chars.length)];
-}
-}
-this.el.innerText = output;
-if (this.frame < 12) {
-this.frame++;
-this.frameRequest = requestAnimationFrame(() => this.update());
-} else {
-this.el.innerText = this.originalText;
-}
-}
-}
-document.querySelectorAll('.desktop-nav a, .work-stamp').forEach(el => {
-const scrambler = new TextScramble(el);
-el.addEventListener('mouseenter', () => scrambler.scramble());
+
+document.querySelectorAll('.desktop-nav a, .work-stamp').forEach((el) => {
+  const scrambler = new TextScramble(el);
+  el.addEventListener('mouseenter', () => scrambler.scramble());
+  el.addEventListener('mouseleave', () => scrambler.cancel());
+  el.addEventListener('focus', () => scrambler.scramble());
+  el.addEventListener('blur', () => scrambler.cancel());
 });
 }
 if (reducedMotionNow.matches) {
