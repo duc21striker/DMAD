@@ -6,10 +6,10 @@ from collections import defaultdict, deque
 from pathlib import Path
 from functools import wraps
 
-from flask_cors import CORS
 from flask import Flask, jsonify, request, send_from_directory, render_template, session, redirect, url_for
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 import db
 
@@ -18,10 +18,14 @@ FRONTEND = ROOT / "docs"
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 
 app = Flask(__name__, static_folder=None, template_folder=str(TEMPLATES))
-CORS(app, resources={r"/api/*": {"origins": "https://duc21striker.github.io"}})
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "3d96aceff959e249a71c52522e9da0c1")
-CORS(app, resources={r"/api/*": {"origins": "https://duc21striker.github.io"}})
+CORS(app, resources={r"/api/*": {"origins": [
+    "https://duc21striker.github.io",
+]}})
+# Render appends the visitor address at the trusted right-hand end of X-Forwarded-For.
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+db.init_db()
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
 INTERESTS = {"Branding", "Website", "Media", "Not sure yet"}
 SALT = os.environ.get("DMAD_SALT", "dmad-local-salt")
@@ -43,8 +47,13 @@ def too_many(ip):
     q.append(now)
     return False
 
-def clean(value, limit):
-    return " ".join(str(value or "").split())[:limit] if limit <= 200 else str(value or "").strip()[:limit]
+def clean(value, limit, preserve_newlines=False):
+    raw = str(value or "").strip()
+    if preserve_newlines:
+        raw = "\n".join(" ".join(line.split()) for line in raw.splitlines())
+    else:
+        raw = " ".join(raw.split())
+    return raw[:limit]
 
 def validate(payload):
     data = {
@@ -53,7 +62,7 @@ def validate(payload):
         "phone": clean(payload.get("phone"), 30),
         "business": clean(payload.get("business"), 120),
         "interest": clean(payload.get("interest"), 30),
-        "message": clean(payload.get("message"), 2000),
+        "message": clean(payload.get("message"), 2000, preserve_newlines=True),
     }
     if data["interest"] not in INTERESTS:
         data["interest"] = ""
@@ -116,17 +125,28 @@ def contact():
     if payload.get("_gotcha"):
         return jsonify(ok=True, message="Message received. We will reply within 24 hours."), 200
 
+    request_id = payload.get("request_id")
+    if request_id is not None and (
+        not isinstance(request_id, str)
+        or not re.fullmatch(r"[A-Za-z0-9._:-]{1,64}", request_id)
+    ):
+        return jsonify(ok=False, message="Invalid request identifier."), 400
+
     data, errors = validate(payload)
     if errors:
         return jsonify(ok=False, errors=errors, message="Please check the highlighted fields."), 400
+
+    success = {"ok": True, "message": "Message received. We will reply within 24 hours."}
+    if request_id and db.get_recent_request(request_id) is not None:
+        return jsonify(**success), 201
 
     ip = request.remote_addr or "unknown"
     if too_many(ip):
         return jsonify(ok=False, message="Too many messages. Please try again in a few minutes, or use WhatsApp."), 429
 
     ip_hash = hashlib.sha256((SALT + ip).encode()).hexdigest()[:16]
-    db.add_enquiry(data, ip_hash, request.headers.get("User-Agent", ""))
-    return jsonify(ok=True, message="Message received. We will reply within 24 hours."), 201
+    db.add_enquiry(data, ip_hash, request.headers.get("User-Agent", ""), request_id=request_id)
+    return jsonify(**success), 201
 
 @app.get("/api/health")
 def health():
