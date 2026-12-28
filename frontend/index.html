@@ -2680,6 +2680,73 @@ white-space: nowrap;
   .contact-intro { min-height: 0; }
   .contact-intro .contact-illustration { margin: 1.4rem 0 0 auto; width: 116px; }
 }
+
+/* THE PROOF DOSSIER — Stage A */
+:root{--bone:#EAF0FA;--text:#EAF0FA;--coral-hover:#FF8266;--hairline:rgba(234,240,250,.16);--radius-card:0px;--radius-pill:0px;--nav-height:64px;--glass-bg:transparent;--glass-border:var(--hairline)}
+html{scroll-padding-top:calc(var(--nav-height) + 12px)}.skip-link{border-radius:0}
+.button,.button--primary,.button--ghost{min-height:48px;border-radius:0;padding:0 0 0 1.15rem;gap:0;justify-content:space-between}
+.button::after,.step-action::after{content:"↗";width:40px;height:40px;margin-left:1.1rem;display:grid;place-items:center;font-size:1.15rem;background:var(--navy-on-coral);color:var(--coral)}
+.button--primary{background:var(--coral);color:var(--navy-on-coral);border-color:var(--coral)}.button--primary:hover{background:var(--coral-hover);border-color:var(--coral-hover)}
+.button--ghost{background:transparent;border:1px solid var(--bone);color:var(--bone)}.button--ghost::after{background:var(--bone);color:var(--page)}
+.site-header{position:sticky;top:0;z-index:100;width:100%;padding:0;background:rgba(6,11,22,.97);border-bottom:1px solid var(--hairline)}
+.nav-shell{width:min(calc(100% - 3rem),1440px);min-height:var(--nav-height);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.wordmark{font-size:1.85rem}.desktop-nav{gap:clamp(1rem,2vw,2rem)}.desktop-nav a,.mobile-nav a{color:var(--muted);font-size:.82rem}
+.nav-actions .button{min-height:42px;padding-left:.9rem;font-size:.78rem}.nav-actions .button::after{width:34px;height:34px;margin-left:.8rem}
+.menu-toggle{border-radius:0;border-color:var(--hairline);background:transparent}
+.mobile-nav{position:absolute;top:100%;left:0;right:0;width:100%;margin:0;padding:.35rem 1.5rem 1rem;border:0;border-bottom:1px solid var(--hairline);border-radius:0;background:var(--page);box-shadow:none;backdrop-filter:none;transform:translateY(-6px)}
+.mobile-nav a{border-radius:0;border-bottom:1px solid var(--hairline);padding-inline:0}.mobile-nav a:hover{background:transparent;color:var(--coral)}.mobile-nav.is-open{transform:translateY(0)}
+.dmad-progress{z-index:120;top:auto;bottom:0;height:2px}
+.hero{min-height:calc(100svh - var(--nav-height));padding:clamp(3rem,6vw,5rem) 0;overflow:visible;background:var(--page)}
+.hero-content{width:min(calc(100% - 3rem),1440px);gap:clamp(2rem,5vw,5rem)}
+.hero h1{max-width:900px;margin-bottom:1.6rem;font-size:clamp(2.6rem,7.2vw,6.4rem);font-weight:800;letter-spacing:-.055em;line-height:.96}
+.hero-title--kinetic .hero-line{overflow:visible;padding:0;margin:0}.hero-title--kinetic .hero-line+.hero-line{margin-top:.08em}.hero-title--kinetic .hero-word{display:inline}
+html.has-hero-motion .hero-title--kinetic .hero-word{opacity:1;transform:none;animation:none}
+.hero-title--kinetic .hero-line:first-child .hero-word:nth-child(3)::after{bottom:-.02em;height:4px;border-radius:0;background:var(--coral)}
+html.has-hero-motion .hero-title--kinetic .hero-line:first-child .hero-word:nth-child(3)::after{animation:none;transform:scaleX(1)}
+.hero-photo-strip{display:inline-flex;width:clamp(5.2rem,12vw,11rem);height:.78em;margin:0 .06em;vertical-align:-.04em;overflow:hidden;background:var(--brand-blue)}
+.hero-photo-strip img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.hero-description{max-width:39rem;color:var(--muted);font-size:1rem;line-height:1.65}
+html.has-hero-motion .hero-description,html.has-hero-motion .project-form{opacity:1;transform:none;animation:none}
+.project-form{width:min(100%,30rem);min-height:58px;padding:.45rem .45rem .45rem .85rem;gap:.65rem;border:1px solid rgba(234,240,250,.38);border-radius:0;background:var(--surface);box-shadow:none}
+.project-form:focus-within{outline:2px solid var(--coral);outline-offset:2px}.project-form-icon{display:none}
+.project-form-label{color:var(--bone);font:500 .68rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.project-form-divider{height:30px;background:var(--hairline)}.project-form input{color:var(--bone);font-size:16px}.project-form input::placeholder{color:var(--quiet)}
+.project-submit{width:46px;height:46px;flex-basis:46px;border-radius:0}.hero-secondary{margin-top:.65rem;font-weight:550}
+.founder-rotator{width:min(100%,440px)}.founder-rotator::before{inset:12px -12px -12px 12px;border-radius:0;transform:none;background:var(--brand-blue)}
+html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
+.founder-index-label{display:block;margin:0 0 .6rem;color:var(--quiet);font:500 .68rem ui-monospace,monospace;letter-spacing:.1em}
+.founder-card{border-radius:0}.founder-slide,.founder-slide.is-active,.founder-slide.is-incoming{clip-path:inset(0);border-radius:0}
+.founder-caption{right:0;bottom:0;left:0;padding:.9rem 1rem;border:0;border-top:1px solid rgba(234,240,250,.24);border-radius:0;background:rgba(6,11,22,.92);backdrop-filter:none}
+.founder-name{font-size:1.1rem;text-shadow:none}.founder-role{color:var(--muted);text-shadow:none;font-size:.85rem}
+.founder-controls{justify-content:flex-start;margin-top:.65rem}.founder-pause,.founder-dot{border-radius:0;background:transparent;backdrop-filter:none}
+.founder-pause{width:42px;height:42px;flex-basis:42px}.founder-dot{width:22px;height:4px;border:0;background:#66758D}.founder-dot[aria-current=true]{background:var(--coral)}
+.work-section{padding-block:clamp(4rem,8vw,7rem);background:var(--section-alt)}.work-section .container{width:min(calc(100% - 3rem),1440px)}
+.work-heading{max-width:850px;font-size:clamp(2.3rem,5.2vw,4.6rem)}.work-intro{max-width:700px;color:var(--muted)}
+.work-controls{display:flex;align-items:center;gap:.65rem;margin:2rem 0 .9rem}.work-position{margin-right:auto;color:var(--bone);font:500 .8rem ui-monospace,monospace;letter-spacing:.08em}.work-position-divider{color:var(--quiet)}
+.work-control{width:46px;height:42px;display:grid;place-items:center;border:1px solid var(--hairline);border-radius:0;background:transparent;color:var(--bone)}
+.work-control:disabled{opacity:.35;cursor:not-allowed}.work-control:not(:disabled):hover{border-color:var(--coral);color:var(--coral)}
+.folder-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:2px;margin-bottom:0}
+.folder-tab{min-width:0;min-height:66px;display:flex;align-items:center;gap:.55rem;padding:.8rem .85rem;border:0;border-top:3px solid transparent;border-radius:3px 3px 0 0;text-align:left;cursor:pointer;color:var(--bone);background:var(--deep-blue);font:700 clamp(.68rem,1vw,.86rem) var(--font-display);letter-spacing:-.02em;transition:filter 160ms ease,border-color 160ms ease}
+.folder-tab:nth-child(1){background:var(--brand-blue);color:var(--bone)}.folder-tab:nth-child(2){background:var(--deep-blue);color:var(--bone)}.folder-tab:nth-child(3){background:var(--bone);color:var(--navy-on-coral)}.folder-tab:nth-child(4){background:var(--surface);color:var(--bone);border-top-color:#6A9BE0}.folder-tab:nth-child(5){background:var(--coral);color:var(--navy-on-coral)}
+.folder-tab.is-active{border-top-color:var(--coral);filter:brightness(1.12)}.folder-tab:nth-child(3).is-active{border-top-color:var(--navy-on-coral)}
+.folder-tab-number{font:500 .65rem ui-monospace,monospace;opacity:.78}
+.work-row-bleed{overflow:visible}.work-row{display:block;padding:0;margin:0;overflow:visible;border:1px solid var(--hairline);list-style:none;background:var(--page)}
+.work-item{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-width:0}.work-item[hidden]{display:none!important}
+.work-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border:0;border-radius:0;background:var(--page);box-shadow:none;transform:none!important}
+.work-preview{position:relative;min-height:360px;overflow:hidden;border-radius:0;background:var(--surface)}
+.work-preview-media{height:100%;min-height:360px;clip-path:none!important;border-radius:0!important}.work-preview-media img{width:100%;height:100%;min-height:360px;object-fit:cover;transform:none!important}
+.work-fallback{min-height:360px;display:grid;place-items:center;background:var(--brand-blue);color:var(--bone);font:800 clamp(2rem,5vw,4rem) var(--font-display)}
+.work-stamp{top:1.1rem;left:1.1rem;border-radius:0;background:var(--coral);color:var(--navy-on-coral);box-shadow:none}
+.work-card-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.5rem,4vw,4rem);border-left:1px solid var(--hairline)}
+.work-card-topline{display:block}.work-card-topline h3{margin-bottom:1.2rem;font-size:clamp(2rem,4vw,3.5rem)}
+.work-demo-link{display:inline-flex;min-height:44px;align-items:center;margin-top:1.5rem;color:var(--coral);font-weight:700}
+.work-kind{color:var(--quiet);font:500 .72rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.work-problem{margin-top:1rem;color:var(--muted);font-size:1rem;line-height:1.65}.work-close{margin:1.2rem 0 0;color:var(--quiet);font:500 .75rem ui-monospace,monospace;letter-spacing:.04em}
+@media(max-width:859px){.site-header{position:sticky}.desktop-nav{display:none}.menu-toggle{display:grid}.nav-shell{width:calc(100% - 2rem)}.nav-actions .button{display:inline-flex}.hero-content{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:2rem}.hero h1{font-size:clamp(2.4rem,6.2vw,4.2rem)}.folder-tab{flex-direction:column;align-items:flex-start;justify-content:center;gap:.25rem;min-height:72px;padding:.6rem}.work-card{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}}
+@media(max-width:767px){.hero{padding-block:3rem 4rem}.hero-content{grid-template-columns:1fr}.hero-copy{order:0}.founder-rotator{justify-self:start;width:min(100%,440px);margin-top:.5rem}.folder-tabs{grid-template-columns:1fr;gap:1px;background:var(--page)}.folder-tab{min-height:48px;flex-direction:row;align-items:center;gap:.8rem;padding:.65rem .85rem;border-radius:0;border-top:0;border-left:3px solid transparent}.folder-tab.is-active{border-left-color:var(--coral);border-top-color:transparent}.folder-tab:nth-child(3).is-active{border-left-color:var(--navy-on-coral)}.work-card{grid-template-columns:1fr}.work-preview,.work-preview-media,.work-preview-media img,.work-fallback{min-height:260px}.work-card-copy{min-height:250px;border-left:0;border-top:1px solid var(--hairline);padding:1.5rem}}
+@media(max-width:520px){.nav-shell{width:calc(100% - 1.5rem)}.nav-actions .button{padding-left:.65rem;font-size:.72rem}.nav-actions .button::after{width:32px;height:32px;margin-left:.55rem}.hero-content,.work-section .container{width:calc(100% - 2rem)}.hero h1{font-size:clamp(2.25rem,10vw,3.4rem)}.hero-photo-strip{width:clamp(3.8rem,19vw,6.3rem)}.project-form{gap:.45rem;padding-left:.6rem}.project-form-label{font-size:.58rem}.founder-rotator::before{inset:8px -8px -8px 8px}.work-heading{font-size:clamp(2rem,9vw,3rem)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -2695,16 +2762,9 @@ white-space: nowrap;
 </svg>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="dmad-progress" aria-hidden="true"><span id="dmad-progress-fill"></span></div>
-<nav class="dmad-index" aria-label="Page sections">
-<a href="#top" data-index-section><span>01 · Intro</span></a>
-<a href="#work" data-index-section><span>02 · Selected work</span></a>
-<a href="#about" data-index-section><span>03 · Process</span></a>
-<a href="#services" data-index-section><span>04 · Services</span></a>
-<a href="#pricing" data-index-section><span>05 · Pricing</span></a>
-<a href="#contact" data-index-section><span>06 · Contact</span></a>
-</nav>
+
 <header class="site-header">
-<div class="nav-shell glass">
+<div class="nav-shell">
 <a class="wordmark" href="#top" aria-label="DMAD home">DMAD</a>
 <nav class="desktop-nav" aria-label="Main navigation">
 <a href="#work">Work</a>
@@ -2714,7 +2774,6 @@ white-space: nowrap;
 <a href="#contact">Contact</a>
 </nav>
 <div class="nav-actions">
-<a class="button button--ghost" data-magnetic href="#work">See work</a>
 <a class="button button--primary" data-magnetic href="#contact">Start a project</a>
 <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false">
 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -2723,7 +2782,7 @@ white-space: nowrap;
 </button>
 </div>
 </div>
-<nav class="mobile-nav glass" id="mobile-menu" aria-label="Mobile navigation" hidden>
+<nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
 <a href="#work">Work</a>
 <a href="#about">How we work</a>
 <a href="#services">Services</a>
@@ -2733,19 +2792,10 @@ white-space: nowrap;
 </header>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-title">
-<div class="hero-atmosphere" aria-hidden="true">
-<span class="hero-atmosphere-orb"></span>
-<span class="hero-atmosphere-ring"></span>
-<span class="hero-atmosphere-particle hero-atmosphere-particle--one"></span>
-<span class="hero-atmosphere-particle hero-atmosphere-particle--two"></span>
-<span class="hero-atmosphere-particle hero-atmosphere-particle--three"></span>
-<span class="hero-atmosphere-particle hero-atmosphere-particle--four"></span>
-<span class="hero-atmosphere-particle hero-atmosphere-particle--five"></span>
-</div>
 <div class="hero-content">
 <div class="hero-copy">
 <h1 class="hero-title--kinetic" id="hero-title">
-<span class="hero-line"><span class="hero-word">See</span> <span class="hero-word">the</span> <span class="hero-word">draft</span> <span class="hero-word">today.</span></span>
+<span class="hero-line"><span class="hero-word">See</span> <span class="hero-word">the</span> <span class="hero-photo-strip" aria-hidden="true"><img src="founders/founder-1.jpg" width="420" height="160" alt="" decoding="async" fetchpriority="high"></span> <span class="hero-word">draft</span> <span class="hero-word">today.</span></span>
 <span class="hero-line"><span class="hero-word">Own</span> <span class="hero-word">the</span> <span class="hero-word">brand</span> <span class="hero-word">tomorrow.</span></span>
 </h1>
 <p class="hero-description">
@@ -2771,6 +2821,7 @@ before you commit.
 <a class="hero-secondary" href="#work">or see our concept work</a>
 </div>
 <div class="founder-rotator" id="founder-rotator">
+<span class="founder-index-label">FOUNDERS · 01 / 02</span>
 <div class="founder-card" id="founder-card" role="group" aria-roledescription="carousel" aria-label="DMAD founders" aria-live="off" tabindex="0">
 <div class="founder-slide is-active" data-founder-index="0">
 <img src="founders/founder-1.jpg" width="900" height="1125" alt="Portrait of Akinyemi Mercy, CEO & Founder of DMAD" decoding="async" fetchpriority="high">
@@ -2815,8 +2866,9 @@ before you commit.
 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 </div>
+<div class="folder-tabs" role="tablist" aria-label="Choose a concept project" data-folder-tabs></div>
 <div class="work-row-bleed">
-<ul class="work-row" data-work-row role="region" aria-label="Concept website projects" tabindex="0">
+<ul class="work-row" data-work-row role="tabpanel" aria-label="Velora concept dossier" tabindex="0">
 <li class="work-item">
 <a class="work-card" href="demos/velora/index.html" target="_blank" rel="noopener">
 <div class="work-preview">
@@ -3875,118 +3927,61 @@ document.querySelector('#contact-message')
 }
 });
 }
-/* Work carousel controls and missing-preview fallbacks. */
+/* Stage A — accessible concept dossier tabs. */
 const workRow = document.querySelector('[data-work-row]');
 if (workRow) {
-const previousButton = document.querySelector('[data-work-prev]');
-const nextButton = document.querySelector('[data-work-next]');
-const workPosition = document.querySelector('[data-work-position]');
-const updateWorkControls = () => {
-const maxScroll = Math.max(0, workRow.scrollWidth - workRow.clientWidth);
-previousButton.disabled = workRow.scrollLeft <= 2;
-nextButton.disabled = workRow.scrollLeft >= maxScroll - 2;
-if (workPosition) {
   const cards = [...workRow.querySelectorAll('.work-item')];
-  const rowLeft = workRow.getBoundingClientRect().left;
-  const activeIndex = workRow.scrollLeft >= maxScroll - 2
-    ? cards.length - 1
-    : cards.reduce((bestIndex, card, index) => {
-        const distance = Math.abs(card.getBoundingClientRect().left - rowLeft);
-        return distance < bestIndex.distance ? { index, distance } : bestIndex;
-      }, { index: 0, distance: Infinity }).index;
-  const current = workPosition.querySelector('[data-work-current]');
-  const total = workPosition.querySelector('[data-work-total]');
-  if (current) current.textContent = String(activeIndex + 1).padStart(2, '0');
-  if (total) total.textContent = String(cards.length).padStart(2, '0');
-  workPosition.setAttribute('aria-label', `Project ${activeIndex + 1} of ${cards.length}`);
-}
-};
-const scrollWork = (direction) => {
-const firstCard = workRow.querySelector('.work-item');
-const styles = getComputedStyle(workRow);
-const gap = parseFloat(styles.columnGap || styles.gap) || 0;
-const distance = firstCard ? firstCard.getBoundingClientRect().width + gap : workRow.clientWidth * .85;
-workRow.scrollBy({ left: direction * distance, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-requestAnimationFrame(updateWorkControls);
-};
-previousButton.addEventListener('click', () => scrollWork(-1));
-nextButton.addEventListener('click', () => scrollWork(1));
-workRow.addEventListener('scroll', updateWorkControls, { passive: true });
-window.addEventListener('resize', updateWorkControls);
-workRow.querySelectorAll('.work-preview img').forEach((image) => {
-image.addEventListener('error', () => {
-image.hidden = true;
-const fallback = image.parentElement.querySelector('.work-fallback');
-if (fallback) fallback.hidden = false;
-}, { once: true });
-if (image.complete && image.naturalWidth === 0) image.dispatchEvent(new Event('error'));
-});
-updateWorkControls();
-}
-/* Phase 8 — once-only clip-path reveals for the Work previews. */
-const workPreviews = document.querySelectorAll('.work-preview-media');
-if (workPreviews.length) {
-const revealAllWorkPreviews = () => {
-workPreviews.forEach((media) => {
-media.style.clipPath = 'inset(0 0 0 0 round 22px)';
-const image = media.querySelector('img');
-if (image) image.style.transform = 'scale(1)';
-media.style.willChange = 'auto';
-});
-};
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-revealAllWorkPreviews();
-} else {
-workPreviews.forEach((media) => {
-media.style.clipPath = 'inset(0 0 100% 0 round 22px)';
-media.style.willChange = 'clip-path';
-const image = media.querySelector('img');
-if (image) {
-image.style.transform = 'scale(1.06)';
-image.style.willChange = 'transform';
-}
-});
-const revealWorkPreview = (media, index) => {
-const delay = Math.min(index, 3) * 80;
-window.setTimeout(() => {
-media.style.clipPath = 'inset(0 0 0 0 round 22px)';
-const image = media.querySelector('img');
-if (image) image.style.transform = 'scale(1)';
-media.style.willChange = 'auto';
-if (image) image.style.willChange = 'auto';
-}, delay);
-};
-const firstTwo = Array.from(workPreviews).slice(0, 2);
-const firstTwoSectionObserver = new IntersectionObserver((entries, observer) => {
-entries.forEach((entry) => {
-if (!entry.isIntersecting) return;
-firstTwo.forEach((media, index) => revealWorkPreview(media, index));
-observer.disconnect();
-});
-}, { threshold: 0.05 });
-const workSectionForPreview = document.querySelector('#work');
-if (workSectionForPreview) firstTwoSectionObserver.observe(workSectionForPreview);
-else firstTwo.forEach((media, index) => revealWorkPreview(media, index));
-const previewObserver = new IntersectionObserver((entries, observer) => {
-entries.forEach((entry) => {
-if (!entry.isIntersecting || entry.intersectionRatio < 0.25) return;
-const media = entry.target;
-const index = Array.from(workPreviews).indexOf(media);
-if (index < 2) {
-observer.unobserve(media);
-return;
-}
-revealWorkPreview(media, index);
-observer.unobserve(media);
-});
-}, { root: workRow || null, rootMargin: '0px 120px 0px 0px', threshold: 0.25 });
-workPreviews.forEach((media) => previewObserver.observe(media));
-window.setTimeout(() => {
-revealAllWorkPreviews();
-previewObserver.disconnect();
-firstTwoSectionObserver.disconnect();
-}, 2500);
-}
+  const tabsHost = document.querySelector('[data-folder-tabs]');
+  const previousButton = document.querySelector('[data-work-prev]');
+  const nextButton = document.querySelector('[data-work-next]');
+  const workPosition = document.querySelector('[data-work-position]');
+  const names = cards.map(card => card.querySelector('h3')?.textContent.trim() || 'Concept');
+  let activeIndex = 0;
+  const tabs = names.map((name, index) => {
+    const tab = document.createElement('button');
+    tab.type = 'button'; tab.className = 'folder-tab';
+    tab.id = `folder-tab-${index + 1}`;
+    tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', 'work-dossier');
+    tab.setAttribute('aria-selected', index === 0 ? 'true' : 'false'); tab.tabIndex = index === 0 ? 0 : -1;
+    tab.innerHTML = `<span class="folder-tab-number">${String(index + 1).padStart(2, '0')}</span><span>${name}</span>`;
+    tab.addEventListener('click', () => activateFolder(index));
+    tab.addEventListener('keydown', event => {
+      let next = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (activeIndex + 1) % tabs.length;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (activeIndex - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next !== null) { event.preventDefault(); activateFolder(next); tabs[next].focus(); }
+    });
+    tabsHost.appendChild(tab); return tab;
+  });
+  workRow.id = 'work-dossier';
+  cards.forEach((card, index) => card.setAttribute('aria-label', `Concept ${index + 1} of ${cards.length}: ${names[index]}`));
+  function activateFolder(index) {
+    activeIndex = Math.max(0, Math.min(cards.length - 1, index));
+    cards.forEach((card, i) => { card.hidden = i !== activeIndex; });
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', i === activeIndex ? 'true' : 'false');
+      tab.tabIndex = i === activeIndex ? 0 : -1; tab.classList.toggle('is-active', i === activeIndex);
+    });
+    workRow.setAttribute('aria-labelledby', tabs[activeIndex].id);
+    workRow.setAttribute('aria-label', `${names[activeIndex]} concept dossier`);
+    const current = workPosition?.querySelector('[data-work-current]');
+    const total = workPosition?.querySelector('[data-work-total]');
+    if (current) current.textContent = String(activeIndex + 1).padStart(2, '0');
+    if (total) total.textContent = String(cards.length).padStart(2, '0');
+    if (workPosition) workPosition.setAttribute('aria-label', `Project ${activeIndex + 1} of ${cards.length}`);
+    if (previousButton) previousButton.disabled = activeIndex === 0;
+    if (nextButton) nextButton.disabled = activeIndex === cards.length - 1;
+  }
+  previousButton?.addEventListener('click', () => activateFolder(activeIndex - 1));
+  nextButton?.addEventListener('click', () => activateFolder(activeIndex + 1));
+  activateFolder(0);
+  workRow.querySelectorAll('.work-preview img').forEach(image => {
+    const fallback = () => { image.hidden = true; const target = image.parentElement.querySelector('.work-fallback'); if (target) target.hidden = false; };
+    image.addEventListener('error', fallback, { once: true });
+    if (image.complete && image.naturalWidth === 0) fallback();
+  });
 }
 /* Step 3 — reveal concept cards in sequence as they enter the horizontal showcase. */
 const conceptWorkRow = document.querySelector('[data-work-row]');
@@ -4370,273 +4365,7 @@ else link.removeAttribute('aria-current');
 }, { rootMargin: '-38% 0px -48% 0px', threshold: 0 });
 indexedSections.forEach(section => sectionObserver.observe(section));
 }
-const reducedMotionNow = window.matchMedia('(prefers-reduced-motion: reduce)');
-if (!reducedMotionNow.matches) {
-// 1. Hero Parallax — one interruptible spring loop.
-const heroContent = document.querySelector('.hero-content');
-const heroCopy = document.querySelector('.hero-copy');
-const founderRotatorEl = document.querySelector('.founder-rotator');
-
-if (heroContent && heroCopy && founderRotatorEl) {
-  let targetX = 0;
-  let targetY = 0;
-  let currentX = 0;
-  let currentY = 0;
-  let velocityX = 0;
-  let velocityY = 0;
-  let parallaxFrame = 0;
-
-  const applyParallaxPosition = () => {
-    heroCopy.style.translate = `${currentX * -12}px ${currentY * -8}px`;
-    founderRotatorEl.style.translate = `${currentX * 16}px ${currentY * 12}px`;
-  };
-
-  const updateParallax = () => {
-    velocityX = (velocityX + (targetX - currentX) * 0.14) * 0.72;
-    velocityY = (velocityY + (targetY - currentY) * 0.14) * 0.72;
-
-    currentX += velocityX;
-    currentY += velocityY;
-    applyParallaxPosition();
-
-    const settled =
-      Math.abs(targetX - currentX) < 0.001 &&
-      Math.abs(targetY - currentY) < 0.001 &&
-      Math.abs(velocityX) < 0.001 &&
-      Math.abs(velocityY) < 0.001;
-
-    if (settled) {
-      currentX = targetX;
-      currentY = targetY;
-      velocityX = 0;
-      velocityY = 0;
-      applyParallaxPosition();
-      parallaxFrame = 0;
-      return;
-    }
-
-    parallaxFrame = requestAnimationFrame(updateParallax);
-  };
-
-  const startParallax = () => {
-    if (!parallaxFrame) {
-      parallaxFrame = requestAnimationFrame(updateParallax);
-    }
-  };
-
-  const resetParallax = () => {
-    targetX = 0;
-    targetY = 0;
-    startParallax();
-  };
-
-  heroContent.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch') return;
-
-    const rect = heroContent.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-
-    targetX = Math.max(-0.5, Math.min(0.5,
-      (event.clientX - rect.left) / rect.width - 0.5
-    ));
-    targetY = Math.max(-0.5, Math.min(0.5,
-      (event.clientY - rect.top) / rect.height - 0.5
-    ));
-
-    startParallax();
-  }, { passive: true });
-
-  heroContent.addEventListener('pointerleave', resetParallax);
-  heroContent.addEventListener('pointercancel', resetParallax);
-  window.addEventListener('blur', resetParallax);
-
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) return;
-
-    if (parallaxFrame) cancelAnimationFrame(parallaxFrame);
-    parallaxFrame = 0;
-    targetX = 0;
-    targetY = 0;
-    currentX = 0;
-    currentY = 0;
-    velocityX = 0;
-    velocityY = 0;
-    applyParallaxPosition();
-  });
-}
-// 2. Magnetic Buttons — one interruptible spring loop per control.
-document.querySelectorAll('[data-magnetic]').forEach((button) => {
-  let targetX = 0;
-  let targetY = 0;
-  let currentX = 0;
-  let currentY = 0;
-  let velocityX = 0;
-  let velocityY = 0;
-  let frame = 0;
-
-  const render = () => {
-    button.style.translate = `${currentX}px ${currentY}px`;
-  };
-
-  const update = () => {
-    velocityX = (velocityX + (targetX - currentX) * 0.18) * 0.68;
-    velocityY = (velocityY + (targetY - currentY) * 0.18) * 0.68;
-    currentX += velocityX;
-    currentY += velocityY;
-    render();
-
-    const settled =
-      Math.abs(targetX - currentX) < 0.08 &&
-      Math.abs(targetY - currentY) < 0.08 &&
-      Math.abs(velocityX) < 0.08 &&
-      Math.abs(velocityY) < 0.08;
-
-    if (settled) {
-      currentX = targetX;
-      currentY = targetY;
-      velocityX = 0;
-      velocityY = 0;
-      render();
-      frame = 0;
-      return;
-    }
-
-    frame = requestAnimationFrame(update);
-  };
-
-  const start = () => {
-    if (!frame) frame = requestAnimationFrame(update);
-  };
-
-  button.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = button.getBoundingClientRect();
-    targetX = (event.clientX - rect.left - rect.width / 2) * 0.18;
-    targetY = (event.clientY - rect.top - rect.height / 2) * 0.22;
-    start();
-  }, { passive: true });
-
-  const reset = () => {
-    targetX = 0;
-    targetY = 0;
-    start();
-  };
-
-  button.addEventListener('pointerleave', reset);
-  button.addEventListener('pointercancel', reset);
-  button.addEventListener('blur', reset);
-});
-// 3. Interactive Glare on Concept Work Cards
-document.querySelectorAll('.work-card').forEach(card => {
-const preview = card.querySelector('.work-preview');
-if (!preview) return;
-const glare = document.createElement('div');
-glare.className = 'card-glare';
-preview.appendChild(glare);
-card.addEventListener('pointermove', (e) => {
-const rect = card.getBoundingClientRect();
-const x = ((e.clientX - rect.left) / rect.width) * 100;
-const y = ((e.clientY - rect.top) / rect.height) * 100;
-glare.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.18) 0%, transparent 60%)`;
-glare.style.opacity = 1;
-});
-card.addEventListener('pointerleave', () => {
-glare.style.opacity = 0;
-});
-});
-// Work cards keep the standard tilt
-document.querySelectorAll('.work-card').forEach(card => {
-card.addEventListener('pointermove', event => {
-if (event.pointerType !== 'mouse') return;
-const rect = card.getBoundingClientRect();
-const x = (event.clientX - rect.left) / rect.width;
-const y = (event.clientY - rect.top) / rect.height;
-const tiltX = (0.5 - y) * 5;
-const tiltY = (x - 0.5) * 6;
-card.style.transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
-});
-card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-card.addEventListener('blur', () => { card.style.transform = ''; }, true);
-});
-// 1. Spotlight Border Tracking & Enhanced Tilt for Service/Plan cards
-document.querySelectorAll('.plan-card').forEach(card => {
-  card.classList.add('spotlight-card');
-  card.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`);
-    card.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`);
-  });
-  const resetCardTransform = () => { card.style.transform = ''; };
-  card.addEventListener('pointerleave', resetCardTransform);
-  card.addEventListener('blur', resetCardTransform, true);
-});
-// 2. Text Scramble — cancel stale frames before restarting or leaving.
-class TextScramble {
-  constructor(el) {
-    this.el = el;
-    this.chars = '!<>-_\\/[]{}—=+*^?#________';
-    this.originalText = el.textContent;
-    this.frame = 0;
-    this.frameRequest = null;
-  }
-
-  cancel(restore = true) {
-    if (this.frameRequest !== null) {
-      cancelAnimationFrame(this.frameRequest);
-      this.frameRequest = null;
-    }
-    if (restore && this.el.isConnected) {
-      this.el.textContent = this.originalText;
-    }
-  }
-
-  scramble() {
-    this.cancel(false);
-    this.frame = 0;
-    this.update();
-  }
-
-  update() {
-    if (!this.el.isConnected) {
-      this.cancel(false);
-      return;
-    }
-
-    let output = '';
-    const progress = this.frame / 12;
-
-    for (let i = 0; i < this.originalText.length; i++) {
-      if (progress > (i / this.originalText.length)) {
-        output += this.originalText[i];
-      } else {
-        output += this.chars[Math.floor(Math.random() * this.chars.length)];
-      }
-    }
-
-    this.el.textContent = output;
-
-    if (this.frame < 12) {
-      this.frame++;
-      this.frameRequest = requestAnimationFrame(() => this.update());
-    } else {
-      this.el.textContent = this.originalText;
-      this.frameRequest = null;
-    }
-  }
-}
-
-document.querySelectorAll('.work-stamp').forEach((el) => {
-  const scrambler = new TextScramble(el);
-  el.addEventListener('mouseenter', () => scrambler.scramble());
-  el.addEventListener('mouseleave', () => scrambler.cancel());
-  el.addEventListener('focus', () => scrambler.scramble());
-  el.addEventListener('blur', () => scrambler.cancel());
-});
-}
-if (reducedMotionNow.matches) {
-document.querySelectorAll('[data-magnetic], .service-card, .plan-card').forEach(el => { el.style.transform = ''; el.style.translate = ''; });
-}
+// Stage A keeps motion lightweight: CSS transitions and the founder rotator only.
 
 })();
 
