@@ -251,7 +251,8 @@ isolation: isolate;
 min-height: 100svh;
 display: flex;
 align-items: center;
-overflow: hidden;
+overflow-x: clip;
+overflow-y: hidden;
 padding: calc(var(--safe-top) + 8.5rem) 0 5.5rem;
 background: #060B16;
 }
@@ -876,7 +877,7 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .chapter-kicker{display:block;margin-bottom:1rem;color:var(--coral)}
 .proof-dossier{padding-block:clamp(4.5rem,8vw,7rem);background:var(--page)}
 .proof-chapters{position:static;left:auto;width:100%;display:grid;gap:0;margin:0;padding:0;list-style:none}
-.proof-chapter{width:100%;padding:clamp(3rem,7vw,6rem) 1.25rem}
+.proof-chapter{width:100%;padding:clamp(3rem,7vw,6rem) 1.25rem;overflow-x:clip}
 .proof-chapter--discovery{background:var(--brand-blue);color:var(--text)}
 .proof-chapter--draft{background:var(--page);color:var(--text)}
 .proof-chapter--engagement{background:var(--section-alt);color:var(--text)}
@@ -1088,10 +1089,76 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .proof-cta--coral:hover{background:var(--coral-hover)}
 @media(max-width:520px){.nav-actions .button::after{width:34px}}
 
+
+/* =========================================================
+   STAGE C — TACTILE PROOF DOSSIER
+========================================================= */
+:root{--coral-hover:#ff8064}
+.proof-ticker{height:42px;display:flex;align-items:center;overflow:hidden;border-block:1px solid var(--navy-on-coral);background:var(--coral);color:var(--navy-on-coral)}
+.proof-ticker-track{display:flex;align-items:center;width:max-content;flex:0 0 auto;animation:dmad-ticker 28s linear infinite;white-space:nowrap}
+.proof-ticker-track span{display:block;flex:0 0 auto;padding-inline:1.5rem;font:800 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em}
+.proof-ticker:hover .proof-ticker-track,.proof-ticker:focus-within .proof-ticker-track{animation-play-state:paused}
+@keyframes dmad-ticker{to{transform:translate3d(-50%,0,0)}}
+html.has-dossier-motion [data-dossier-reveal]{opacity:0;transform:translate3d(0,20px,0);transition:opacity 520ms cubic-bezier(.22,1,.36,1) var(--dossier-delay,0ms),transform 520ms cubic-bezier(.22,1,.36,1) var(--dossier-delay,0ms)}
+html.has-dossier-motion [data-dossier-reveal].is-in{opacity:1;transform:translate3d(0,0,0)}
+.proof-chat-bubble{opacity:1;transform:none}
+html.has-dossier-motion .proof-chat:not(.is-in) .proof-chat-bubble{opacity:0;transform:translate3d(0,14px,0)}
+html.has-dossier-motion .proof-chat.is-in .proof-chat-bubble{opacity:1;transform:translate3d(0,0,0);transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-out)}
+html.has-dossier-motion .proof-chat.is-in .proof-chat-bubble--question{transition-delay:0ms}
+html.has-dossier-motion .proof-chat.is-in .proof-chat-bubble--answer{transition-delay:240ms}
+.proof-draft-wrap{transition:opacity 520ms var(--ease-out),transform 520ms var(--ease-out)}
+html.has-dossier-motion .proof-draft-wrap:not(.is-in){opacity:0;transform:translate3d(0,20px,0)}
+.proof-sheet{transform:translate3d(0,0,0)}
+html.has-dossier-motion .proof-draft-wrap:not(.is-in) .proof-sheet{transform:translate3d(0,24px,0)}
+html.has-dossier-motion .proof-draft-wrap.is-in .proof-sheet{transform:translate3d(0,0,0);transition:transform 520ms var(--ease-out)}
+.proof-geometric-mark rect,.proof-geometric-mark path{stroke-dasharray:1;stroke-dashoffset:0}
+html.has-dossier-motion .proof-draft-wrap:not(.is-in) .proof-geometric-mark rect,
+html.has-dossier-motion .proof-draft-wrap:not(.is-in) .proof-geometric-mark path{stroke-dashoffset:1}
+html.has-dossier-motion .proof-draft-wrap.is-in .proof-geometric-mark rect,
+html.has-dossier-motion .proof-draft-wrap.is-in .proof-geometric-mark path{stroke-dashoffset:0;transition:stroke-dashoffset 650ms ease-out 200ms}
+.proof-swatches span{transform:scaleX(1);transform-origin:left center}
+html.has-dossier-motion .proof-draft-wrap:not(.is-in) .proof-swatches span{transform:scaleX(0)}
+html.has-dossier-motion .proof-draft-wrap.is-in .proof-swatches span{transform:scaleX(1);transition:transform 360ms var(--ease-out)}
+html.has-dossier-motion .proof-draft-wrap.is-in .proof-swatches span:nth-child(1){transition-delay:320ms}
+html.has-dossier-motion .proof-draft-wrap.is-in .proof-swatches span:nth-child(2){transition-delay:400ms}
+html.has-dossier-motion .proof-draft-wrap.is-in .proof-swatches span:nth-child(3){transition-delay:480ms}
+.proof-concept-stamp{opacity:1;transform:rotate(4deg)}
+html.has-dossier-motion .proof-draft-wrap:not(.is-in) .proof-concept-stamp{opacity:0;transform:scale(1.42) rotate(11deg)}
+html.has-dossier-motion .proof-draft-wrap.is-in .proof-concept-stamp{opacity:1;transform:scale(1) rotate(4deg);transition:opacity 280ms cubic-bezier(.2,.9,.3,1.15) 540ms,transform 280ms cubic-bezier(.2,.9,.3,1.15) 540ms}
+.proof-scope tbody tr{opacity:1;transform:translate3d(0,0,0)}
+.proof-scope-marker{transform:scale(1);transform-origin:center}
+html.has-dossier-motion .proof-scope:not(.is-in) tbody tr{opacity:0;transform:translate3d(-12px,0,0)}
+html.has-dossier-motion .proof-scope.is-in tbody tr{opacity:1;transform:translate3d(0,0,0);transition:opacity 380ms var(--ease-out),transform 380ms var(--ease-out)}
+html.has-dossier-motion .proof-scope.is-in tbody tr:nth-child(1){transition-delay:0ms}
+html.has-dossier-motion .proof-scope.is-in tbody tr:nth-child(2){transition-delay:110ms}
+html.has-dossier-motion .proof-scope.is-in tbody tr:nth-child(3){transition-delay:220ms}
+html.has-dossier-motion .proof-scope:not(.is-in) .proof-scope-marker{transform:scale(0)}
+html.has-dossier-motion .proof-scope.is-in .proof-scope-marker{transform:scale(1);transition:transform 180ms var(--ease-out)}
+html.has-dossier-motion .proof-scope.is-in tbody tr:nth-child(1) .proof-scope-marker{transition-delay:120ms}
+html.has-dossier-motion .proof-scope.is-in tbody tr:nth-child(2) .proof-scope-marker{transition-delay:230ms}
+html.has-dossier-motion .proof-scope.is-in tbody tr:nth-child(3) .proof-scope-marker{transition-delay:340ms}
+.founding-offer{opacity:1;transform:translate3d(0,0,0);transition:opacity 520ms var(--ease-out),transform 520ms var(--ease-out)}
+html.has-dossier-motion .founding-offer:not(.is-in){opacity:0;transform:translate3d(0,16px,0)}
+.founding-offer-tag{opacity:1;transform:rotate(2deg)}
+html.has-dossier-motion .founding-offer:not(.is-in) .founding-offer-tag{opacity:0;transform:scale(1.4) rotate(8deg)}
+html.has-dossier-motion .founding-offer.is-in .founding-offer-tag{opacity:1;transform:scale(1) rotate(2deg);transition:opacity 280ms var(--ease-out) 260ms,transform 280ms cubic-bezier(.2,.9,.3,1.15) 260ms}
+.work-item.is-dossier-entering{animation:dossier-card-enter 260ms var(--ease-out) both}
+@keyframes dossier-card-enter{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.footer-monument{position:relative}
+.footer-monument::before{position:absolute;top:-1.2rem;left:0;width:100%;height:2px;background:var(--coral);content:"";transform:scaleX(0);transform-origin:left center;transition:transform 650ms var(--ease-out)}
+html.has-dossier-motion .footer-monument.is-in::before{transform:scaleX(1)}
+.proof-chapter,.hero{overflow-x:clip}
+@media(hover:hover)and(pointer:fine) and (prefers-reduced-motion:no-preference){
+.founder-card{transform:translate3d(0,calc(var(--scroll-p,0)*-10px),0)}
+.proof-sheet{transform:translate3d(0,calc(var(--scroll-p,0)*-14px),0) rotate(calc(var(--scroll-p,0)*-1.4deg))}
+}
+.is-dossier-entering{will-change:transform,opacity}
+
 @media(prefers-reduced-motion:reduce) {
-
-html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-
+html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.proof-ticker-track{animation:none!important;transform:none!important}
+[data-dossier-reveal],.proof-chat,.proof-chat-bubble,.proof-draft-wrap,.proof-sheet,.proof-geometric-mark rect,.proof-geometric-mark path,.proof-swatches span,.proof-concept-stamp,.proof-scope tbody tr,.proof-scope-marker,.founding-offer,.founding-offer-tag,.footer-monument::before,.work-item.is-dossier-entering{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;stroke-dashoffset:0!important}
 }</style>
 </head>
 <body>
@@ -1188,6 +1255,7 @@ before you commit.
 </div>
 </div>
 </section>
+<div class="proof-ticker" aria-label="FOUNDING 20: 20% OFF FIRST PROJECT · FIRST 20 CLIENTS ONLY · PROOF BEFORE PROMISES · LAGOS CREATIVE AGENCY ·"><div class="proof-ticker-track"><span>FOUNDING 20: 20% OFF FIRST PROJECT · FIRST 20 CLIENTS ONLY · PROOF BEFORE PROMISES · LAGOS CREATIVE AGENCY ·</span><span aria-hidden="true">FOUNDING 20: 20% OFF FIRST PROJECT · FIRST 20 CLIENTS ONLY · PROOF BEFORE PROMISES · LAGOS CREATIVE AGENCY ·</span></div></div>
 <section class="work-section" id="work" aria-labelledby="work-heading">
 <div class="container">
 <h2 class="work-heading" id="work-heading">Concept work, built to show how we think.</h2>
@@ -1305,7 +1373,7 @@ before you commit.
 <div class="proof-draft-wrap">
 <div class="proof-sheet">
 <div class="proof-sheet-top"><span>PROOF-OF-CONCEPT DRAFT</span><span>DMAD / 02</span></div>
-<div class="proof-geometric-mark" aria-hidden="true"><svg viewBox="0 0 72 72"><rect x="7" y="7" width="58" height="58" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M18 54 36 18 54 54Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+<div class="proof-geometric-mark" aria-hidden="true"><svg viewBox="0 0 72 72"><rect x="7" y="7" width="58" height="58" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M18 54 36 18 54 54Z" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
 <p class="proof-brand-name" id="draft-brand-name">YOUR BRAND</p><div class="proof-sheet-rule"></div><p class="proof-sheet-note">A clear identity begins with a considered idea.</p>
 <div class="proof-swatches" aria-label="Three brand colour swatches"><span></span><span></span><span></span></div>
 </div><span class="proof-concept-stamp">CONCEPT</span><p class="proof-draft-caption">LIVE PREVIEW · TYPE YOUR BRAND ABOVE</p>
@@ -1847,14 +1915,23 @@ if (workRow) {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (activeIndex - 1 + tabs.length) % tabs.length;
       if (event.key === 'Home') next = 0;
       if (event.key === 'End') next = tabs.length - 1;
-      if (next !== null) { event.preventDefault(); activateFolder(next); tabs[next].focus(); }
+      if (next !== null) { event.preventDefault(); activateFolder(next, false); tabs[next].focus(); }
     });
     tabsHost.appendChild(tab); return tab;
   });
   cards.forEach((card, index) => card.setAttribute('aria-label', `Concept ${index + 1} of ${cards.length}: ${names[index]}`));
-  function activateFolder(index) {
+  function activateFolder(index, animate = true) {
+    const previousIndex = activeIndex;
     activeIndex = Math.max(0, Math.min(cards.length - 1, index));
-    cards.forEach((card, i) => { card.hidden = i !== activeIndex; });
+    cards.forEach((card, i) => {
+      card.hidden = i !== activeIndex;
+      if (i === activeIndex && animate && previousIndex !== activeIndex) {
+        card.classList.remove('is-dossier-entering');
+        void card.offsetWidth;
+        card.classList.add('is-dossier-entering');
+        card.addEventListener('animationend', () => card.classList.remove('is-dossier-entering'), { once: true });
+      }
+    });
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', i === activeIndex ? 'true' : 'false');
       tab.tabIndex = i === activeIndex ? 0 : -1; tab.classList.toggle('is-active', i === activeIndex);
@@ -1871,7 +1948,7 @@ if (workRow) {
   }
   previousButton?.addEventListener('click', () => activateFolder(activeIndex - 1));
   nextButton?.addEventListener('click', () => activateFolder(activeIndex + 1));
-  activateFolder(0);
+  activateFolder(0, false);
   workRow.querySelectorAll('.work-preview img').forEach(image => {
     const fallback = () => { image.hidden = true; const target = image.parentElement.querySelector('.work-fallback'); if (target) target.hidden = false; };
     image.addEventListener('error', fallback, { once: true });
@@ -2105,14 +2182,69 @@ contactForm.addEventListener('submit', async (event) => {
 /* Scroll progress indicator. */
 const progressFill = document.querySelector('#dmad-progress-fill');
 let scrollTicking = false;
+const depthMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
+const depthMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const depthTargets = [...document.querySelectorAll('.proof-sheet, .hero .founder-card')];
+const updateScrollDepth = () => {
+  if (!depthMedia.matches || depthMotion.matches) return;
+  const viewportMid = window.innerHeight / 2;
+  depthTargets.forEach((element) => {
+    const rect = element.getBoundingClientRect();
+    const elementMid = rect.top + rect.height / 2;
+    const progress = Math.max(-1, Math.min(1, (elementMid - viewportMid) / Math.max(1, viewportMid)));
+    element.style.setProperty('--scroll-p', progress.toFixed(3));
+  });
+};
 const updateScrollExperience = () => {
 const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 if (progressFill) progressFill.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / maxScroll))})`;
+updateScrollDepth();
 scrollTicking = false;
 };
 window.addEventListener('scroll', () => { if (!scrollTicking) { requestAnimationFrame(updateScrollExperience); scrollTicking = true; } }, { passive: true });
 window.addEventListener('resize', updateScrollExperience, { passive: true });
 updateScrollExperience();
+if (depthMedia.addEventListener) depthMedia.addEventListener('change', updateScrollExperience);
+if (depthMotion.addEventListener) depthMotion.addEventListener('change', updateScrollExperience);
+
+/* Stage C — one progressive, fail-open dossier reveal observer. */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window) || reduceMotion.matches) return;
+  const stagger = (selector, step, modulo = 0) => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      const delay = modulo ? (index % modulo) * step : index * step;
+      element.dataset.dossierReveal = '';
+      element.style.setProperty('--dossier-delay', delay + 'ms');
+    });
+  };
+  stagger('#work .work-heading, #work .work-intro, #work .folder-tabs, #work-dossier', 60);
+  document.querySelectorAll('#about .chapter-heading, #about .proof-chapter .proof-copy, #services .chapter-heading, #services .services-close').forEach(element => element.dataset.dossierReveal = '');
+  stagger('#services .service-tile', 70, 3);
+  stagger('#pricing .pricing-heading, #pricing .pricing-intro, #pricing .plan-item, #pricing .plan-footnote', 75);
+  stagger('#contact .contact-intro, #contact .contact-form-wrap', 90);
+  const observed = new Set(document.querySelectorAll('[data-dossier-reveal], #about .proof-chat, #about .proof-draft-wrap, #about .proof-scope, #pricing .founding-offer, .footer-monument'));
+  if (!observed.size) return;
+  document.documentElement.classList.add('has-dossier-motion');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+  observed.forEach(element => observer.observe(element));
+  window.setTimeout(() => {
+    observed.forEach(element => {
+      if (!element.classList.contains('is-in')) {
+        element.classList.add('is-in');
+        observer.unobserve(element);
+      }
+    });
+    observer.disconnect();
+  }, 3500);
+})();
+
 // Stage A keeps motion lightweight: CSS transitions and the founder rotator only.
 
 })();
