@@ -1878,55 +1878,35 @@ border-top: 1px solid var(--line);
 color: var(--muted);
 font-size: .95rem;
 }
-/* One restrained reveal system for Work and How we work. */
-html.has-reveal-motion [data-reveal] {
-opacity: 0;
-transform: translate3d(0, 22px, 0);
-transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
-transition-delay: var(--reveal-delay, 0ms);
-will-change: opacity, transform;
-}
-html.has-reveal-motion [data-reveal="left"],
-html.has-reveal-motion [data-reveal="right"] {
-transform: translate3d(0, 22px, 0);
+/* Shared reveal system for Work, Process, Services, Pricing, Contact and Footer. */
+html.has-motion-reveals [data-motion-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--motion-reveal-delay, 0ms);
+  will-change: opacity, transform;
 }
 @media (min-width: 860px) {
-html.has-reveal-motion [data-reveal="left"] { transform: translate3d(-22px, 0, 0); }
-html.has-reveal-motion [data-reveal="right"] { transform: translate3d(22px, 0, 0); }
+  html.has-motion-reveals [data-motion-reveal="left"] { transform: translate3d(-22px, 0, 0); }
+  html.has-motion-reveals [data-motion-reveal="right"] { transform: translate3d(22px, 0, 0); }
 }
-html.has-reveal-motion [data-reveal].is-revealed {
-opacity: 1;
-transform: translate3d(0, 0, 0);
+html.has-motion-reveals [data-motion-reveal].is-motion-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
-html.has-reveal-motion [data-reveal].reveal-complete { will-change: auto; }
-/* Step 4 — site-wide motion choreography. */
+html.has-motion-reveals [data-motion-reveal].motion-reveal-complete {
+  will-change: auto;
+}
+/* Site intro remains a distinct, one-time navigation entrance. */
 .nav-shell { transform-origin: top center; }
 html.has-site-intro .nav-shell {
-animation: dmad-nav-arrive 720ms var(--ease-out) both;
+  animation: dmad-nav-arrive 720ms var(--ease-out) both;
 }
 @keyframes dmad-nav-arrive {
-from { opacity: 0; transform: translate3d(0, -12px, 0) scale(.985); }
-to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-html.has-sitewide-reveals [data-site-reveal] {
-opacity: 0;
-transform: translate3d(0, 28px, 0);
-transition: opacity 720ms var(--ease-out), transform 720ms var(--ease-out);
-transition-delay: var(--site-reveal-delay, 0ms);
-will-change: opacity, transform;
-}
-html.has-sitewide-reveals [data-site-reveal="left"] {
-transform: translate3d(-28px, 0, 0);
-}
-html.has-sitewide-reveals [data-site-reveal="right"] {
-transform: translate3d(28px, 0, 0);
-}
-html.has-sitewide-reveals [data-site-reveal].is-site-revealed {
-opacity: 1;
-transform: translate3d(0, 0, 0);
-}
-html.has-sitewide-reveals [data-site-reveal].site-reveal-complete {
-will-change: auto;
+  from { opacity: 0; transform: translate3d(0, -12px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @media (hover: hover) and (pointer: fine) {
 .service-card,
@@ -1967,8 +1947,8 @@ transition: color 180ms var(--ease-out), opacity 180ms var(--ease-out);
 html.has-site-intro .nav-shell {
 animation: none !important;
 }
-html.has-sitewide-reveals [data-site-reveal],
-html.has-sitewide-reveals [data-site-reveal].is-site-revealed {
+html.has-motion-reveals [data-motion-reveal],
+html.has-motion-reveals [data-motion-reveal].is-motion-revealed {
 opacity: 1 !important;
 transform: none !important;
 transition: none !important;
@@ -2016,8 +1996,8 @@ animation: none !important;
 .hero-description, .project-form { opacity: 1 !important; transform: none !important; }
 .work-preview-media { clip-path: none !important; transition: none !important; }
 .work-preview img { transform: none !important; transition: none !important; }
-html.has-reveal-motion [data-reveal],
-html.has-reveal-motion [data-reveal].is-revealed {
+html.has-motion-reveals [data-motion-reveal],
+html.has-motion-reveals [data-motion-reveal].is-motion-revealed {
 opacity: 1 !important;
 transform: none !important;
 transition: none !important;
@@ -3537,96 +3517,96 @@ conceptWorkCards.forEach((card) => card.classList.add('is-in-view', 'work-reveal
 workCardObserver.disconnect();
 }, 5000);
 }
-/* Unified once-only reveals for Work and How we work. */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reduceMotion && 'IntersectionObserver' in window) {
-const workTargets = ['.work-heading', '.work-intro', '.work-controls', '.work-close']
-.map((selector) => document.querySelector(`#work ${selector}`)).filter(Boolean);
-const processTargets = [
-document.querySelector('#about .process-heading'),
-document.querySelector('#about .process-intro'),
-...document.querySelectorAll('#about .step-card')
-].filter(Boolean);
-const revealTargets = [...workTargets, ...processTargets];
-revealTargets.forEach((element, index) => {
-const localIndex = processTargets.includes(element) ? processTargets.indexOf(element) : workTargets.indexOf(element);
-element.setAttribute('data-reveal', element.classList.contains('step-card') ? (localIndex % 2 ? 'right' : 'left') : '');
-element.style.setProperty('--reveal-delay', `${Math.min(localIndex, 2) * 60}ms`);
-});
-if (revealTargets.length) {
-document.documentElement.classList.add('has-reveal-motion');
-const revealObserver = new IntersectionObserver((entries, observer) => {
-entries.forEach((entry) => {
-if (!entry.isIntersecting) return;
-const target = entry.target;
-target.classList.add('is-revealed');
-const finish = () => target.classList.add('reveal-complete');
-target.addEventListener('transitionend', (event) => {
-if (event.target === target && event.propertyName === 'opacity') finish();
-}, { once: true });
-window.setTimeout(finish, 700);
-observer.unobserve(target);
-});
-}, { threshold: 0.12 });
-revealTargets.forEach((element) => revealObserver.observe(element));
-window.setTimeout(() => {
-revealTargets.forEach((element) => element.classList.add('is-revealed', 'reveal-complete'));
-revealObserver.disconnect();
-}, 5000);
-}
-}
-/* Step 4 — coordinated reveals for Services, Pricing, Contact and the footer. */
-const siteMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const siteRevealGroups = [
-{
-selector: '#services .services-heading, #services .services-intro, #services .bento-item, #services .services-close',
-direction: 'up',
-stagger: 85
-},
-{
-selector: '#pricing .pricing-heading, #pricing .pricing-intro, #pricing .founding-offer, #pricing .plan-item, #pricing .plan-footnote',
-direction: 'up',
-stagger: 95
-},
-{
-selector: '#contact .contact-intro, #contact .contact-form-wrap',
-direction: 'up',
-stagger: 120
-},
-{
-selector: '.site-footer .footer-inner',
-direction: 'up',
-stagger: 0
-}
+/* One observer and one reveal state for all editorial sections. */
+const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionRevealGroups = [
+  {
+    selector: '#work .work-heading, #work .work-intro, #work .work-controls, #work .work-close',
+    direction: 'up',
+    stagger: 60
+  },
+  {
+    selector: '#about .process-heading, #about .process-intro',
+    direction: 'up',
+    stagger: 60
+  },
+  {
+    selector: '#about .step-card',
+    direction: 'alternate',
+    stagger: 60
+  },
+  {
+    selector: '#services .services-heading, #services .services-intro, #services .bento-item, #services .services-close',
+    direction: 'up',
+    stagger: 85
+  },
+  {
+    selector: '#pricing .pricing-heading, #pricing .pricing-intro, #pricing .founding-offer, #pricing .plan-item, #pricing .plan-footnote',
+    direction: 'up',
+    stagger: 95
+  },
+  {
+    selector: '#contact .contact-intro, #contact .contact-form-wrap',
+    direction: 'up',
+    stagger: 120
+  },
+  {
+    selector: '.site-footer .footer-inner',
+    direction: 'up',
+    stagger: 0
+  }
 ];
-const siteRevealTargets = [];
-siteRevealGroups.forEach((group) => {
-document.querySelectorAll(group.selector).forEach((element, index) => {
-element.setAttribute('data-site-reveal', group.direction);
-element.style.setProperty('--site-reveal-delay', `${Math.min(index, 4) * group.stagger}ms`);
-siteRevealTargets.push(element);
+
+const motionRevealTargets = [];
+motionRevealGroups.forEach((group) => {
+  document.querySelectorAll(group.selector).forEach((element, index) => {
+    const direction = group.direction === 'alternate'
+      ? (index % 2 ? 'right' : 'left')
+      : group.direction;
+    element.setAttribute('data-motion-reveal', direction);
+    element.style.setProperty(
+      '--motion-reveal-delay',
+      `${Math.min(index, 4) * group.stagger}ms`
+    );
+    motionRevealTargets.push(element);
+  });
 });
-});
-if (siteRevealTargets.length && !siteMotionReduced && 'IntersectionObserver' in window) {
-document.documentElement.classList.add('has-sitewide-reveals');
-const siteRevealObserver = new IntersectionObserver((entries, observer) => {
-entries.forEach((entry) => {
-if (!entry.isIntersecting) return;
-const target = entry.target;
-target.classList.add('is-site-revealed');
-const finishSiteReveal = () => target.classList.add('site-reveal-complete');
-target.addEventListener('transitionend', (event) => {
-if (event.target === target && event.propertyName === 'opacity') finishSiteReveal();
-}, { once: true });
-window.setTimeout(finishSiteReveal, 850);
-observer.unobserve(target);
-});
-}, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
-siteRevealTargets.forEach((target) => siteRevealObserver.observe(target));
-window.setTimeout(() => {
-siteRevealTargets.forEach((target) => target.classList.add('is-site-revealed', 'site-reveal-complete'));
-siteRevealObserver.disconnect();
-}, 6500);
+
+const revealMotionImmediately = () => {
+  motionRevealTargets.forEach((target) => {
+    target.classList.add('is-motion-revealed', 'motion-reveal-complete');
+  });
+};
+
+if (motionRevealTargets.length && !motionReduced && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('has-motion-reveals');
+
+  const motionRevealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      const target = entry.target;
+      target.classList.add('is-motion-revealed');
+
+      const finishReveal = () => target.classList.add('motion-reveal-complete');
+      target.addEventListener('transitionend', (event) => {
+        if (event.target === target && event.propertyName === 'opacity') finishReveal();
+      }, { once: true });
+
+      window.setTimeout(finishReveal, 700);
+      observer.unobserve(target);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+
+  motionRevealTargets.forEach((target) => motionRevealObserver.observe(target));
+
+  // Fail open: never leave content hidden if an observer callback is delayed.
+  window.setTimeout(() => {
+    revealMotionImmediately();
+    motionRevealObserver.disconnect();
+  }, 6500);
+} else {
+  revealMotionImmediately();
 }
 /* Service illustration loops pause off-screen and whenever the tab is hidden. */
 const serviceVisuals = document.querySelectorAll('.service-visual');
