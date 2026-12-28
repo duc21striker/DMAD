@@ -3888,10 +3888,12 @@ nextButton.disabled = workRow.scrollLeft >= maxScroll - 2;
 if (workPosition) {
   const cards = [...workRow.querySelectorAll('.work-item')];
   const rowLeft = workRow.getBoundingClientRect().left;
-  const activeIndex = cards.reduce((bestIndex, card, index) => {
-    const distance = Math.abs(card.getBoundingClientRect().left - rowLeft);
-    return distance < bestIndex.distance ? { index, distance } : bestIndex;
-  }, { index: 0, distance: Infinity }).index;
+  const activeIndex = workRow.scrollLeft >= maxScroll - 2
+    ? cards.length - 1
+    : cards.reduce((bestIndex, card, index) => {
+        const distance = Math.abs(card.getBoundingClientRect().left - rowLeft);
+        return distance < bestIndex.distance ? { index, distance } : bestIndex;
+      }, { index: 0, distance: Infinity }).index;
   const current = workPosition.querySelector('[data-work-current]');
   const total = workPosition.querySelector('[data-work-total]');
   if (current) current.textContent = String(activeIndex + 1).padStart(2, '0');
