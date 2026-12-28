@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060B16">
-<meta name="description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
+<meta name="description" content="DMAD is a Lagos creative agency for branding, web and media. See a proof-of-concept draft before you commit. No pitch decks. Proof before promises.">
 <title>DMAD | Branding, web and media for Nigerian businesses</title>
 <link rel="canonical" href="https://duc21striker.github.io/DMAD/">
 <!-- Canonical URL points to the active GitHub Pages project site. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DMAD">
 <meta property="og:title" content="DMAD | Branding, web and media for Nigerian businesses">
-<meta property="og:description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
+<meta property="og:description" content="DMAD is a Lagos creative agency for branding, web and media. See a proof-of-concept draft before you commit. No pitch decks. Proof before promises.">
 <meta property="og:url" content="https://duc21striker.github.io/DMAD/">
 <meta property="og:image" content="https://duc21striker.github.io/DMAD/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -22,10 +22,9 @@
 <meta name="twitter:image" content="https://duc21striker.github.io/DMAD/og-image.png">
 <meta name="twitter:image:alt" content="DMAD — Lagos creative agency for branding, web and media. See the draft today. Own the brand tomorrow.">
 <meta name="twitter:title" content="DMAD | Branding, web and media for Nigerian businesses">
-<meta name="twitter:description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
+<meta name="twitter:description" content="DMAD is a Lagos creative agency for branding, web and media. See a proof-of-concept draft before you commit. No pitch decks. Proof before promises.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1D3B'/%3E%3Ctext x='8' y='43' font-family='Arial,sans-serif' font-size='25' font-weight='900' font-style='italic' fill='%23EAF0FA'%3EDMAD%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="founders/founder-1.jpg" as="image" fetchpriority="high">
-<link rel="preload" href="founders/founder-2.jpg" as="image" fetchpriority="low">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&display=swap" rel="stylesheet">
@@ -87,7 +86,6 @@ font-family: var(--font-body);
 font-size: 1rem;
 line-height: 1.6;
 -webkit-font-smoothing: antialiased;
-text-rendering: optimizeLegibility;
 }
 body, button, input { font-family: var(--font-body); }
 img, svg { display: block; max-width: 100%; }
@@ -123,6 +121,7 @@ font-family: var(--font-display);
 font-weight: 700;
 letter-spacing: -.04em;
 line-height: 1;
+text-rendering: optimizeLegibility;
 }
 h2 { margin-bottom: .75rem; font-size: clamp(2rem, 4vw, 3.5rem); }
 /* Buttons and fields */
@@ -259,7 +258,7 @@ min-height: 100svh;
 display: flex;
 align-items: center;
 overflow-x: clip;
-overflow-y: hidden;
+overflow-y: visible;
 padding: calc(var(--safe-top) + 8.5rem) 0 5.5rem;
 background: #060B16;
 }
@@ -357,12 +356,6 @@ background: rgba(250,252,255,.97);
 box-shadow: 0 12px 38px rgba(0,0,0,.2);
 }
 .project-form:focus-within { outline: 3px solid var(--coral); outline-offset: 4px; }
-.project-form-icon {
-flex: 0 0 auto;
-width: 19px;
-height: 19px;
-color: var(--brand-blue);
-}
 .project-form-label {
 flex: 0 0 auto;
 color: #18365f;
@@ -806,7 +799,7 @@ font-weight: 600;
 
 
 /* THE PROOF DOSSIER — Stage A */
-:root{--bone:#EAF0FA;--text:#EAF0FA;--coral-hover:#FF8266;--hairline:rgba(234,240,250,.16);--radius-card:0px;--radius-pill:0px;--nav-height:64px}.button--primary{background:var(--coral);color:var(--navy-on-coral);border-color:var(--coral)}.button--primary:hover{background:var(--coral-hover);border-color:var(--coral-hover)}
+:root{--bone:#EAF0FA;--text:#EAF0FA;--hairline:rgba(234,240,250,.16);--radius-card:0px;--radius-pill:0px;--nav-height:64px}.button--primary{background:var(--coral);color:var(--navy-on-coral);border-color:var(--coral)}.button--primary:hover{background:var(--coral-hover);border-color:var(--coral-hover)}
 .button--ghost{background:transparent;border:1px solid var(--bone);color:var(--bone)}.button--ghost::after{background:var(--bone);color:var(--page)}
 .site-header{position:sticky;top:0;z-index:100;width:100%;padding:0;background:rgba(6,11,22,.97);border-bottom:1px solid var(--hairline)}
 .nav-shell{width:min(calc(100% - 3rem),1440px);min-height:var(--nav-height);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:.82rem}
@@ -827,7 +820,7 @@ html.has-hero-motion .hero-title--kinetic .hero-line:first-child .hero-word:nth-
 .hero-description{max-width:39rem;color:var(--muted);font-size:1rem;line-height:1.65}
 html.has-hero-motion .hero-description,html.has-hero-motion .project-form{opacity:1;transform:none;animation:none}
 .project-form{width:min(100%,30rem);min-height:58px;padding:.45rem .45rem .45rem .85rem;gap:.65rem;border:1px solid rgba(234,240,250,.38);border-radius:0;background:var(--surface);box-shadow:none}
-.project-form:focus-within{outline:2px solid var(--coral);outline-offset:2px}.project-form-icon{display:none}
+.project-form:focus-within{outline:2px solid var(--coral);outline-offset:2px}
 .project-form-label{color:var(--bone);font:500 .68rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
 .project-form-divider{height:30px;background:var(--hairline)}.project-form input{color:var(--bone);font-size:16px}.project-form input::placeholder{color:var(--quiet)}
 .project-submit{width:46px;height:46px;flex-basis:46px;border-radius:0}.hero-secondary{margin-top:.65rem;font-weight:550}
@@ -913,7 +906,6 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .proof-concept-stamp{position:absolute;right:0;top:2.1rem;padding:.45rem .7rem;border:2px solid var(--coral);background:var(--coral);color:var(--navy-on-coral);font-family:ui-monospace,monospace;font-size:.78rem;font-weight:900;letter-spacing:.12em;transform:rotate(4deg)}
 .proof-draft-caption{margin:1.1rem 0 0;color:var(--quiet);font-size:.62rem}
 .proof-scope{width:100%;border-collapse:collapse;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.proof-scope thead th{padding:0 0 1rem;color:var(--quiet);font:700 .7rem ui-monospace,monospace;letter-spacing:.12em;text-align:left}.proof-scope thead th:last-child{text-align:right}.proof-scope tbody tr{border-top:1px solid rgba(102,117,141,.5)}.proof-scope td,.proof-scope tbody th{height:4.25rem;padding:0;text-align:left;font-size:1rem;font-weight:500}.proof-scope tbody td:last-child{color:var(--quiet);font:500 .72rem ui-monospace,monospace;text-align:right}.proof-scope-marker{display:block;width:9px;height:9px;background:var(--coral)}
-.proof-scope-marker{width:9px;height:9px;background:var(--coral)}
 .service-checkerboard{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none}
 .service-tile{position:relative;min-height:18rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;overflow:hidden;padding:clamp(1.3rem,2.5vw,2rem);border:0;border-bottom:1px solid rgba(234,240,250,.14)}
 .service-tile--01{grid-column:span 5;background:var(--brand-blue);color:var(--text)}
@@ -958,8 +950,8 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .contact-form-wrap{padding-right:0}
 .contact-method{padding:.7rem 0;border-radius:0}
 .contact-input,.contact-textarea{width:100%;border:1px solid var(--line);border-radius:0;background:var(--page);color:var(--text)}
-.contact-input{min-height:3.5rem;padding:.8rem 1rem;border-radius:16px}
-.contact-textarea{min-height:9rem;padding:.9rem 1rem;border-radius:16px}
+.contact-input{min-height:3.5rem;padding:.8rem 1rem}
+.contact-textarea{min-height:9rem;padding:.9rem 1rem}
 .contact-input:focus-visible,.contact-textarea:focus-visible{outline:2px solid var(--coral);outline-offset:2px;border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,107,74,.22)}
 .interest-option span{border:1px solid var(--line);border-radius:0;background:transparent;color:var(--muted)}
 .interest-option input:checked+span{border:1px solid var(--coral);background:var(--brand-blue);color:var(--text);box-shadow:none}
@@ -1407,6 +1399,13 @@ html.has-dossier-motion .service-tile.is-in .service-number {
   65%, to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
 }
 
+@media (prefers-contrast: more) {
+  :root { --line: #9AA9C2; --quiet: #C2CEE0; }
+  :focus-visible { outline-width: 4px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .founder-caption { background: #060B16; }
+}
 @media(prefers-reduced-motion:reduce) {
 html{scroll-behavior:auto}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -1625,7 +1624,7 @@ before you commit.
 <ul class="proof-checks"><li>We listen first and ask about your customers</li><li>On WhatsApp or by phone, at a time that suits you</li><li>No pitch deck and no sales script</li><li>You leave with a clear next step</li></ul>
 <a class="proof-cta proof-cta--coral" href="#contact">Book a discovery call <span aria-hidden="true">↗</span></a>
 </div>
-<div class="proof-chat" aria-label="Example discovery conversation"><div class="proof-chat-label">A FIRST CONVERSATION</div><div class="proof-chat-bubble proof-chat-bubble--question">What is holding your brand back today?</div><div class="proof-chat-bubble proof-chat-bubble--answer">Our packaging looks different on every product.</div></div>
+<div class="proof-chat" aria-label="Example discovery conversation"><div class="proof-chat-label">A FIRST CONVERSATION · EXAMPLE</div><div class="proof-chat-bubble proof-chat-bubble--question">What is holding your brand back today?</div><div class="proof-chat-bubble proof-chat-bubble--answer">Our packaging looks different on every product.</div></div>
 </div></li>
 <li class="proof-chapter proof-chapter--draft">
 <div class="proof-chapter-inner proof-chapter-inner--reverse">
@@ -1682,7 +1681,7 @@ before you commit.
 <div class="plan-price-box" aria-label="50,000 naira one-off">
 <span class="plan-price-prefix">₦</span><span class="plan-price">50,000</span><span class="plan-unit">one-off</span>
 </div>
-<p class="plan-founding">From ₦40,000 with Founding 20</p>
+<p class="plan-founding">Founding 20 price: ₦40,000</p>
 <ul class="plan-features">
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Logo design or refinement</li>
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brand colours and typography</li>
@@ -1703,16 +1702,16 @@ before you commit.
 <h3 class="plan-title" id="plan-grow-title">DMAD Grow</h3>
 <p class="plan-description">A complete brand identity and a website to start scaling.</p>
 <div class="plan-price-box" aria-label="Was 100,000 naira, now 80,000 naira one-off">
-<span class="visually-hidden">Was ₦100,000, now </span><s class="plan-was">₦100,000</s>
+<span class="visually-hidden">Was ₦100,000, now </span><s class="plan-was" aria-hidden="true">₦100,000</s>
 <span class="plan-price-prefix">₦</span><span class="plan-price">80,000</span><span class="plan-unit">one-off</span>
 </div>
-<p class="plan-founding">From ₦64,000 with Founding 20</p>
+<p class="plan-founding">Founding 20 price: ₦64,000</p>
 <ul class="plan-features">
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Complete brand identity</li>
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brand direction and mini guidelines</li>
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>10 social media designs</li>
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Content direction</li>
-<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Landing page or basic website</li>
+<li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>1-page landing site setup (static)</li>
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Promotional campaign concept</li>
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day content direction</li>
 <li class="not-included"><span class="visually-hidden">Not included: </span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>Monthly social media management</li>
@@ -1728,7 +1727,7 @@ before you commit.
 <div class="plan-price-box" aria-label="120,000 naira per month">
 <span class="plan-price-prefix">₦</span><span class="plan-price">120,000</span><span class="plan-unit">per month</span>
 </div>
-<p class="plan-founding">From ₦96,000/mo with Founding 20</p>
+<p class="plan-founding">Founding 20: ₦96,000 for Month 1</p>
 <ul class="plan-features">
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Social media management</li>
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Content planning</li>
@@ -1743,7 +1742,7 @@ before you commit.
 </article>
 </li>
 </ul>
-<p class="plan-footnote">Website development, professional photo and video shoots, influencers, printing, billboard fees and advertising spend are quoted separately when they apply.</p>
+<p class="plan-footnote">Custom multi-page development, e-commerce, domain &amp; hosting fees, professional photo and video shoots, influencers, printing, billboard fees and advertising spend are quoted separately when they apply.</p>
 </div>
 </section>
 <section class="contact-section" id="contact" aria-labelledby="contact-heading">
@@ -1760,7 +1759,7 @@ before you commit.
 </span>
 <span class="contact-method-copy">
 <span class="contact-method-title">Chat on WhatsApp</span>
-<span class="contact-method-detail">+234 912 376 7786. We reply within 24 hours.</span>
+<span class="contact-method-detail">+234 912 376 7786 (we reply within 24 hours)</span>
 </span>
 <span class="visually-hidden"> (opens in a new tab)</span></a>
 <a class="contact-method" href="tel:+2348140112165" aria-label="Call DMAD at +234 814 011 2165">
@@ -2362,6 +2361,7 @@ contactForm.addEventListener('submit', async (event) => {
   formData.delete('Interested in');
   const payload = Object.fromEntries(formData.entries());
   const payloadFingerprint = JSON.stringify(payload);
+  const reqId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
   if (payloadFingerprint === lastConfirmedPayload) {
     statusRegion.textContent = 'This enquiry has already been sent. Change your details if you want to send a new enquiry.';
@@ -2384,7 +2384,7 @@ contactForm.addEventListener('submit', async (event) => {
       primaryResponse = await fetch('https://dmad-backend.onrender.com/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, request_id: reqId }),
         signal: controller.signal
       });
     } catch (primaryError) {
@@ -2424,9 +2424,11 @@ contactForm.addEventListener('submit', async (event) => {
       const fallbackController = new AbortController();
       const fallbackTimeoutId = window.setTimeout(() => fallbackController.abort(), 7000);
       try {
+        const fallbackData = new FormData(contactForm);
+        fallbackData.append('request_id', reqId);
         const fallbackResponse = await fetch(contactForm.action, {
           method: 'POST',
-          body: new FormData(contactForm),
+          body: fallbackData,
           headers: { 'Accept': 'application/json' },
           signal: fallbackController.signal
         });
