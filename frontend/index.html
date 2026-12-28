@@ -890,7 +890,7 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .chapter-kicker,.proof-number,.proof-chat-label,.proof-sheet-top,.proof-draft-caption,.proof-scope-heading,.service-code,.footer-nav h2,.footer-contact h2{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .chapter-kicker{display:block;margin-bottom:1rem;color:var(--coral)}
 .proof-dossier{padding-block:clamp(4.5rem,8vw,7rem);background:var(--page)}
-.proof-chapters{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.proof-chapters{position:relative;left:50%;width:100vw;display:grid;gap:0;margin:0 0 0 -50vw;padding:0;list-style:none}
 .proof-chapter{width:100%;padding:clamp(3rem,7vw,6rem) max(1rem,calc((100vw - var(--container))/2))}
 .proof-chapter--discovery{background:var(--brand-blue);color:var(--text)}
 .proof-chapter--draft{background:var(--page);color:var(--text)}
@@ -907,7 +907,7 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .proof-checks li{display:flex;gap:.7rem;align-items:flex-start;padding-top:.7rem;border-top:1px solid rgba(234,240,250,.32);color:inherit;font-size:.92rem;line-height:1.5}
 .proof-checks li::before{content:"✓";flex:0 0 auto;color:var(--coral);font-weight:900}
 .proof-cta{min-height:3.25rem;display:inline-flex;align-items:center;justify-content:space-between;gap:2rem;padding:0 1rem 0 1.2rem;border:1px solid transparent;border-radius:0;font-size:.9rem;font-weight:750;transition:background .16s ease,border-color .16s ease,color .16s ease}
-.proof-cta span{font-size:1.2rem;line-height:1}
+.proof-cta span{width:40px;height:40px;display:grid;place-items:center;margin-left:1rem;background:var(--navy-on-coral);color:var(--coral);font-size:1.2rem;line-height:1}.proof-cta--ghost span{background:var(--bone);color:var(--page)}
 .proof-cta--coral{background:var(--coral);color:var(--navy-on-coral)}
 .proof-cta--coral:hover{background:var(--coral-soft)}
 .proof-cta--ghost{border-color:rgba(234,240,250,.48);color:var(--text)}
@@ -928,7 +928,7 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .proof-swatches{display:flex;gap:0;height:1.1rem}.proof-swatches span{flex:1}.proof-swatches span:nth-child(1){background:#1F4C8F}.proof-swatches span:nth-child(2){background:#0A1D3B}.proof-swatches span:nth-child(3){background:#FF6B4A}
 .proof-concept-stamp{position:absolute;right:0;top:2.1rem;padding:.45rem .7rem;border:2px solid var(--coral);background:var(--coral);color:var(--navy-on-coral);font-family:ui-monospace,monospace;font-size:.78rem;font-weight:900;letter-spacing:.12em;transform:rotate(4deg)}
 .proof-draft-caption{margin:1.1rem 0 0;color:var(--quiet);font-size:.62rem}
-.proof-scope{padding:1.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof-scope{width:100%;border-collapse:collapse;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.5rem 0}.proof-scope thead th{padding:0 0 1rem;color:var(--quiet);font:700 .7rem ui-monospace,monospace;letter-spacing:.12em;text-align:left}.proof-scope thead th:last-child{text-align:right}.proof-scope tbody tr{border-top:1px solid rgba(102,117,141,.5)}.proof-scope td,.proof-scope tbody th{height:4.25rem;padding:0;text-align:left;font-size:1rem;font-weight:500}.proof-scope tbody td:last-child{color:var(--quiet);font:500 .72rem ui-monospace,monospace;text-align:right}.proof-scope-marker{display:block;width:9px;height:9px;background:var(--coral)}
 .proof-scope-heading,.proof-scope-row{display:grid;grid-template-columns:1rem 1fr auto;align-items:center;gap:1rem}
 .proof-scope-heading{grid-template-columns:1fr auto;padding:0 0 1rem;color:var(--quiet)}
 .proof-scope-row{min-height:4.25rem;border-top:1px solid rgba(102,117,141,.5);font-size:1rem}
@@ -970,7 +970,7 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .plan-features svg{flex:0 0 16px}
 .plan-button{width:100%;min-height:3rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding:0 0 0 1rem;border:1px solid rgba(234,240,250,.4);border-radius:0;background:transparent;color:var(--text)}
 .plan-button--primary{border-color:var(--coral);background:var(--brand-blue);color:var(--text)}
-.plan-button svg{width:20px;height:20px}
+.plan-button svg{width:40px;height:40px;flex:0 0 40px;padding:10px;background:var(--bone);color:var(--page)}.plan-button--primary svg{background:var(--coral);color:var(--navy-on-coral)}
 .pricing-section .plan-footnote{margin-top:1.5rem}
 .contact-card{width:100%;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;padding:0;border:0;border-radius:0;background:transparent}
 .contact-intro,.contact-form-wrap{min-width:0;padding:clamp(1.5rem,4vw,3rem)}
@@ -984,7 +984,7 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .interest-option span{border:1px solid var(--line);border-radius:0;background:transparent;color:var(--muted)}
 .interest-option input:checked+span{border:1px solid var(--coral);background:var(--brand-blue);color:var(--text);box-shadow:none}
 .selected-package{display:inline-block;padding:.45rem .65rem;border:1px solid var(--coral);border-radius:0;background:var(--deep-blue);color:var(--text)}
-.contact-submit{width:100%;min-height:3.5rem;display:flex;align-items:center;justify-content:space-between;padding:0 1rem 0 1.2rem;border:0;border-radius:0;background:var(--coral);color:var(--navy-on-coral);font-weight:800}
+.contact-submit{width:100%;min-height:3.5rem;display:flex;align-items:center;justify-content:space-between;padding:0 0 0 1.2rem;border:0;border-radius:0;background:var(--coral);color:var(--navy-on-coral);font-weight:800}.contact-submit svg{width:40px;height:40px;padding:10px;background:var(--navy-on-coral);color:var(--coral)}
 .footer-monument{display:grid;grid-template-columns:minmax(0,1fr) minmax(20rem,.9fr);gap:3rem 4rem}
 .footer-monument-brand{align-self:center}
 .footer-mark{font-size:clamp(4.5rem,11vw,9.5rem);font-style:italic;font-weight:850;letter-spacing:-.1em;line-height:.8}
@@ -1286,7 +1286,7 @@ before you commit.
 <li class="proof-chapter proof-chapter--engagement">
 <div class="proof-chapter-inner">
 <div class="proof-copy"><span class="proof-number">03 / FULL ENGAGEMENT</span><h3>Full engagement</h3><p>Once you have seen the work, we scope the right package and get moving.</p><a class="proof-cta proof-cta--ghost" href="#pricing">See packages <span aria-hidden="true">↗</span></a></div>
-<div class="proof-scope"><div class="proof-scope-heading"><span>PROJECT SCOPE</span><span>01—03</span></div><div class="proof-scope-row"><span class="proof-scope-marker"></span><span>Brand identity</span><span>01</span></div><div class="proof-scope-row"><span class="proof-scope-marker"></span><span>Website</span><span>02</span></div><div class="proof-scope-row"><span class="proof-scope-marker"></span><span>Social media</span><span>03</span></div></div>
+<table class="proof-scope"><caption class="visually-hidden">Project scope</caption><thead><tr><th colspan="2">PROJECT SCOPE</th><th>01—03</th></tr></thead><tbody><tr><td><span class="proof-scope-marker" aria-hidden="true"></span></td><th scope="row">Brand identity</th><td>01</td></tr><tr><td><span class="proof-scope-marker" aria-hidden="true"></span></td><th scope="row">Website</th><td>02</td></tr><tr><td><span class="proof-scope-marker" aria-hidden="true"></span></td><th scope="row">Social media</th><td>03</td></tr></tbody></table>
 </div></li>
 </ol></div></section>
 <section class="services-section" id="services" aria-labelledby="services-heading"><div class="container">
@@ -1470,7 +1470,7 @@ before you commit.
 </div>
 <button class="contact-submit" id="contact-submit" type="submit">
 <span class="submit-label">Send message</span>
-<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-7.2 18-3.4-7.4L3 10.2 21 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m10.4 13.6 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
 </form>
