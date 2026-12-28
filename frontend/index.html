@@ -18,10 +18,11 @@
 <meta name="twitter:description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1D3B'/%3E%3Ctext x='8' y='43' font-family='Arial,sans-serif' font-size='25' font-weight='900' font-style='italic' fill='%23EAF0FA'%3EDMAD%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="founders/founder-1.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="founders/founder-2.jpg" as="image" fetchpriority="low">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
 <script type="application/ld+json">
 {
 "@context": "https://schema.org",
@@ -4143,7 +4144,7 @@ if (reducedMotionNow.matches) {
 document.querySelectorAll('[data-magnetic], .service-card, .plan-card').forEach(el => { el.style.transform = ''; });
 }
 // 5. Scroll-Linked Section Masking (Fallback for browsers without animation-timeline)
-if (typeof CSS !== 'undefined' && CSS.supports && !CSS.supports('animation-timeline', 'view()')) {
+if (typeof CSS !== 'undefined' && CSS.supports && !CSS.supports('animation-timeline', 'view()') && typeof anime === 'function') {
 const maskedSections = document.querySelectorAll('.process-section, .services-section, .pricing-section');
 const maskObserver = new IntersectionObserver((entries) => {
 entries.forEach(entry => {
