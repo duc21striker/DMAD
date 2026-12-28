@@ -19,7 +19,7 @@ TEMPLATES = Path(__file__).resolve().parent / "templates"
 
 app = Flask(__name__, static_folder=None, template_folder=str(TEMPLATES))
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
-app.secret_key = os.environ.get("FLASK_SECRET_KEY", "3d96aceff959e249a71c52522e9da0c1")
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
 CORS(app, resources={r"/api/*": {"origins": [
     "https://duc21striker.github.io",
 ]}})
@@ -28,14 +28,14 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 db.init_db()
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
 INTERESTS = {"Branding", "Website", "Media", "Not sure yet"}
-SALT = os.environ.get("DMAD_SALT", "dmad-local-salt")
+SALT = os.environ["DMAD_SALT"]
 
 RATE_LIMIT = 5
 RATE_WINDOW = 10 * 60
 _hits = defaultdict(deque)
 
 ADMIN_USERNAME = os.environ.get("ADMIN_USER", "dmad-admin")
-ADMIN_PASS_HASH = generate_password_hash(os.environ.get("ADMIN_PASS", "proof-first-2026"))
+ADMIN_PASS_HASH = generate_password_hash(os.environ["ADMIN_PASS"])
 
 def too_many(ip):
     now = time.time()
@@ -161,5 +161,4 @@ def assets(filename):
     return send_from_directory(FRONTEND, filename)
 
 if __name__ == "__main__":
-    db.init_db()
     app.run(debug=True, port=5000)
