@@ -18,10 +18,11 @@
 <meta name="twitter:description" content="DMAD is a new Lagos creative agency for branding, website design and media production. See a proof-of-concept draft before you commit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1D3B'/%3E%3Ctext x='8' y='43' font-family='Arial,sans-serif' font-size='25' font-weight='900' font-style='italic' fill='%23EAF0FA'%3EDMAD%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="founders/founder-1.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="founders/founder-2.jpg" as="image" fetchpriority="low">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
 <script type="application/ld+json">
 {
 "@context": "https://schema.org",
@@ -482,7 +483,7 @@ height: 100%;
 object-fit: cover;
 object-position: center 25%;
 transform: scale(1);
-transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+transition: transform var(--dur-reveal) var(--ease-out);
 }
 .founder-slide.is-incoming img { transform: scale(1.05); }
 .founder-slide.is-wiping img { transform: scale(1); }
@@ -492,7 +493,7 @@ inset: 0;
 background: #1F4C8F;
 opacity: 0;
 pointer-events: none;
-transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+transition: opacity var(--dur-reveal) var(--ease-out);
 }
 .founder-slide.is-incoming .founder-develop-overlay { opacity: .6; }
 .founder-slide.is-wiping .founder-develop-overlay { opacity: 0; }
@@ -1877,55 +1878,35 @@ border-top: 1px solid var(--line);
 color: var(--muted);
 font-size: .95rem;
 }
-/* One restrained reveal system for Work and How we work. */
-html.has-reveal-motion [data-reveal] {
-opacity: 0;
-transform: translate3d(0, 22px, 0);
-transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
-transition-delay: var(--reveal-delay, 0ms);
-will-change: opacity, transform;
-}
-html.has-reveal-motion [data-reveal="left"],
-html.has-reveal-motion [data-reveal="right"] {
-transform: translate3d(0, 22px, 0);
+/* Shared reveal system for Work, Process, Services, Pricing, Contact and Footer. */
+html.has-motion-reveals [data-motion-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--motion-reveal-delay, 0ms);
+  will-change: opacity, transform;
 }
 @media (min-width: 860px) {
-html.has-reveal-motion [data-reveal="left"] { transform: translate3d(-22px, 0, 0); }
-html.has-reveal-motion [data-reveal="right"] { transform: translate3d(22px, 0, 0); }
+  html.has-motion-reveals [data-motion-reveal="left"] { transform: translate3d(-22px, 0, 0); }
+  html.has-motion-reveals [data-motion-reveal="right"] { transform: translate3d(22px, 0, 0); }
 }
-html.has-reveal-motion [data-reveal].is-revealed {
-opacity: 1;
-transform: translate3d(0, 0, 0);
+html.has-motion-reveals [data-motion-reveal].is-motion-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
-html.has-reveal-motion [data-reveal].reveal-complete { will-change: auto; }
-/* Step 4 — site-wide motion choreography. */
+html.has-motion-reveals [data-motion-reveal].motion-reveal-complete {
+  will-change: auto;
+}
+/* Site intro remains a distinct, one-time navigation entrance. */
 .nav-shell { transform-origin: top center; }
 html.has-site-intro .nav-shell {
-animation: dmad-nav-arrive 720ms var(--ease-out) both;
+  animation: dmad-nav-arrive var(--dur-reveal) var(--ease-out) both;
 }
 @keyframes dmad-nav-arrive {
-from { opacity: 0; transform: translate3d(0, -12px, 0) scale(.985); }
-to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-html.has-sitewide-reveals [data-site-reveal] {
-opacity: 0;
-transform: translate3d(0, 28px, 0);
-transition: opacity 720ms var(--ease-out), transform 720ms var(--ease-out);
-transition-delay: var(--site-reveal-delay, 0ms);
-will-change: opacity, transform;
-}
-html.has-sitewide-reveals [data-site-reveal="left"] {
-transform: translate3d(-28px, 0, 0);
-}
-html.has-sitewide-reveals [data-site-reveal="right"] {
-transform: translate3d(28px, 0, 0);
-}
-html.has-sitewide-reveals [data-site-reveal].is-site-revealed {
-opacity: 1;
-transform: translate3d(0, 0, 0);
-}
-html.has-sitewide-reveals [data-site-reveal].site-reveal-complete {
-will-change: auto;
+  from { opacity: 0; transform: translate3d(0, -12px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @media (hover: hover) and (pointer: fine) {
 .service-card,
@@ -1966,8 +1947,8 @@ transition: color 180ms var(--ease-out), opacity 180ms var(--ease-out);
 html.has-site-intro .nav-shell {
 animation: none !important;
 }
-html.has-sitewide-reveals [data-site-reveal],
-html.has-sitewide-reveals [data-site-reveal].is-site-revealed {
+html.has-motion-reveals [data-motion-reveal],
+html.has-motion-reveals [data-motion-reveal].is-motion-revealed {
 opacity: 1 !important;
 transform: none !important;
 transition: none !important;
@@ -2015,8 +1996,8 @@ animation: none !important;
 .hero-description, .project-form { opacity: 1 !important; transform: none !important; }
 .work-preview-media { clip-path: none !important; transition: none !important; }
 .work-preview img { transform: none !important; transition: none !important; }
-html.has-reveal-motion [data-reveal],
-html.has-reveal-motion [data-reveal].is-revealed {
+html.has-motion-reveals [data-motion-reveal],
+html.has-motion-reveals [data-motion-reveal].is-motion-revealed {
 opacity: 1 !important;
 transform: none !important;
 transition: none !important;
@@ -2173,7 +2154,7 @@ will-change: auto !important;
 .dmad-cursor.is-hovering { width:58px; height:58px; border-color:var(--coral); background:rgba(255,107,74,.12); }
 .work-card, .service-card, .plan-card, .process-step { transform-style:preserve-3d; will-change:transform; }
 .work-card, .service-card, .plan-card { transition:transform 420ms var(--ease-out), border-color 260ms var(--ease-out), box-shadow 420ms var(--ease-out); }
-.button[data-magnetic] { will-change:transform; }
+.button[data-magnetic] { will-change:translate; }
 @media (max-width: 900px) { .dmad-index { right:.45rem; gap:.4rem; } .dmad-index a span { display:none; } }
 @media (max-width: 700px), (pointer:coarse) { .dmad-index, .dmad-cursor { display:none !important; } }
 @media (prefers-reduced-motion: reduce) {
@@ -2227,7 +2208,7 @@ body::after {
 content: "";
 position: fixed;
 inset: 0;
-z-index: 9999;
+z-index: 1;
 pointer-events: none;
 opacity: 0.035;
 background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
@@ -3536,96 +3517,96 @@ conceptWorkCards.forEach((card) => card.classList.add('is-in-view', 'work-reveal
 workCardObserver.disconnect();
 }, 5000);
 }
-/* Unified once-only reveals for Work and How we work. */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reduceMotion && 'IntersectionObserver' in window) {
-const workTargets = ['.work-heading', '.work-intro', '.work-controls', '.work-close']
-.map((selector) => document.querySelector(`#work ${selector}`)).filter(Boolean);
-const processTargets = [
-document.querySelector('#about .process-heading'),
-document.querySelector('#about .process-intro'),
-...document.querySelectorAll('#about .step-card')
-].filter(Boolean);
-const revealTargets = [...workTargets, ...processTargets];
-revealTargets.forEach((element, index) => {
-const localIndex = processTargets.includes(element) ? processTargets.indexOf(element) : workTargets.indexOf(element);
-element.setAttribute('data-reveal', element.classList.contains('step-card') ? (localIndex % 2 ? 'right' : 'left') : '');
-element.style.setProperty('--reveal-delay', `${Math.min(localIndex, 2) * 60}ms`);
-});
-if (revealTargets.length) {
-document.documentElement.classList.add('has-reveal-motion');
-const revealObserver = new IntersectionObserver((entries, observer) => {
-entries.forEach((entry) => {
-if (!entry.isIntersecting) return;
-const target = entry.target;
-target.classList.add('is-revealed');
-const finish = () => target.classList.add('reveal-complete');
-target.addEventListener('transitionend', (event) => {
-if (event.target === target && event.propertyName === 'opacity') finish();
-}, { once: true });
-window.setTimeout(finish, 700);
-observer.unobserve(target);
-});
-}, { threshold: 0.12 });
-revealTargets.forEach((element) => revealObserver.observe(element));
-window.setTimeout(() => {
-revealTargets.forEach((element) => element.classList.add('is-revealed', 'reveal-complete'));
-revealObserver.disconnect();
-}, 5000);
-}
-}
-/* Step 4 — coordinated reveals for Services, Pricing, Contact and the footer. */
-const siteMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const siteRevealGroups = [
-{
-selector: '#services .services-heading, #services .services-intro, #services .bento-item, #services .services-close',
-direction: 'up',
-stagger: 85
-},
-{
-selector: '#pricing .pricing-heading, #pricing .pricing-intro, #pricing .founding-offer, #pricing .plan-item, #pricing .plan-footnote',
-direction: 'up',
-stagger: 95
-},
-{
-selector: '#contact .contact-intro, #contact .contact-form-wrap',
-direction: 'up',
-stagger: 120
-},
-{
-selector: '.site-footer .footer-inner',
-direction: 'up',
-stagger: 0
-}
+/* One observer and one reveal state for all editorial sections. */
+const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionRevealGroups = [
+  {
+    selector: '#work .work-heading, #work .work-intro, #work .work-controls, #work .work-close',
+    direction: 'up',
+    stagger: 60
+  },
+  {
+    selector: '#about .process-heading, #about .process-intro',
+    direction: 'up',
+    stagger: 60
+  },
+  {
+    selector: '#about .step-card',
+    direction: 'alternate',
+    stagger: 60
+  },
+  {
+    selector: '#services .services-heading, #services .services-intro, #services .bento-item, #services .services-close',
+    direction: 'up',
+    stagger: 85
+  },
+  {
+    selector: '#pricing .pricing-heading, #pricing .pricing-intro, #pricing .founding-offer, #pricing .plan-item, #pricing .plan-footnote',
+    direction: 'up',
+    stagger: 95
+  },
+  {
+    selector: '#contact .contact-intro, #contact .contact-form-wrap',
+    direction: 'up',
+    stagger: 120
+  },
+  {
+    selector: '.site-footer .footer-inner',
+    direction: 'up',
+    stagger: 0
+  }
 ];
-const siteRevealTargets = [];
-siteRevealGroups.forEach((group) => {
-document.querySelectorAll(group.selector).forEach((element, index) => {
-element.setAttribute('data-site-reveal', group.direction);
-element.style.setProperty('--site-reveal-delay', `${Math.min(index, 4) * group.stagger}ms`);
-siteRevealTargets.push(element);
+
+const motionRevealTargets = [];
+motionRevealGroups.forEach((group) => {
+  document.querySelectorAll(group.selector).forEach((element, index) => {
+    const direction = group.direction === 'alternate'
+      ? (index % 2 ? 'right' : 'left')
+      : group.direction;
+    element.setAttribute('data-motion-reveal', direction);
+    element.style.setProperty(
+      '--motion-reveal-delay',
+      `${Math.min(index, 4) * group.stagger}ms`
+    );
+    motionRevealTargets.push(element);
+  });
 });
-});
-if (siteRevealTargets.length && !siteMotionReduced && 'IntersectionObserver' in window) {
-document.documentElement.classList.add('has-sitewide-reveals');
-const siteRevealObserver = new IntersectionObserver((entries, observer) => {
-entries.forEach((entry) => {
-if (!entry.isIntersecting) return;
-const target = entry.target;
-target.classList.add('is-site-revealed');
-const finishSiteReveal = () => target.classList.add('site-reveal-complete');
-target.addEventListener('transitionend', (event) => {
-if (event.target === target && event.propertyName === 'opacity') finishSiteReveal();
-}, { once: true });
-window.setTimeout(finishSiteReveal, 850);
-observer.unobserve(target);
-});
-}, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
-siteRevealTargets.forEach((target) => siteRevealObserver.observe(target));
-window.setTimeout(() => {
-siteRevealTargets.forEach((target) => target.classList.add('is-site-revealed', 'site-reveal-complete'));
-siteRevealObserver.disconnect();
-}, 6500);
+
+const revealMotionImmediately = () => {
+  motionRevealTargets.forEach((target) => {
+    target.classList.add('is-motion-revealed', 'motion-reveal-complete');
+  });
+};
+
+if (motionRevealTargets.length && !motionReduced && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('has-motion-reveals');
+
+  const motionRevealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      const target = entry.target;
+      target.classList.add('is-motion-revealed');
+
+      const finishReveal = () => target.classList.add('motion-reveal-complete');
+      target.addEventListener('transitionend', (event) => {
+        if (event.target === target && event.propertyName === 'opacity') finishReveal();
+      }, { once: true });
+
+      window.setTimeout(finishReveal, 700);
+      observer.unobserve(target);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+
+  motionRevealTargets.forEach((target) => motionRevealObserver.observe(target));
+
+  // Fail open: never leave content hidden if an observer callback is delayed.
+  window.setTimeout(() => {
+    revealMotionImmediately();
+    motionRevealObserver.disconnect();
+  }, 6500);
+} else {
+  revealMotionImmediately();
 }
 /* Service illustration loops pause off-screen and whenever the tab is hidden. */
 const serviceVisuals = document.querySelectorAll('.service-visual');
@@ -3691,67 +3672,137 @@ else clearError(item);
 }
 });
 });
+let requestPending = false;
+let deliveryUncertain = false;
+let lastConfirmedPayload = '';
+
+function showWhatsAppRecovery(message) {
+  statusRegion.textContent = message + ' ';
+  const link = document.createElement('a');
+  link.href = whatsappUrl;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = 'Contact us on WhatsApp';
+  statusRegion.appendChild(link);
+  const note = document.createElement('span');
+  note.className = 'visually-hidden';
+  note.textContent = ' (opens in a new tab)';
+  statusRegion.appendChild(note);
+  statusRegion.classList.add('error');
+}
+
 contactForm.addEventListener('submit', async (event) => {
-event.preventDefault();
-statusRegion.textContent = '';
-statusRegion.className = 'form-status';
-let firstInvalid = null;
-validators.forEach((item) => {
-const message = item.validate();
-if (message) {
-item.field.setAttribute('aria-invalid', 'true');
-item.error.textContent = message;
-if (!firstInvalid) firstInvalid = item.field;
-} else {
-clearError(item);
-}
-});
-if (firstInvalid) { firstInvalid.focus(); return; }
-if (contactForm.elements._gotcha.value.trim()) return;
-submitButton.disabled = true;
-if (submitLabel) submitLabel.textContent = 'Sending...';
-// Map form data to match Flask backend expectations
-const formData = new FormData(contactForm);
-const interestValue = formData.get('Interested in');
-formData.set('interest', interestValue || 'Not sure yet');
-formData.delete('Interested in');
-const payload = Object.fromEntries(formData.entries());
-try {
-// 1. Primary Route: Try Flask API first
-const response = await fetch('https://dmad-backend.onrender.com/api/contact', {
-method: 'POST',
-headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-body: JSON.stringify(payload)
-});
-if (!response.ok) throw new Error('Flask API failed');
-contactForm.reset();
-validators.forEach(clearError);
-statusRegion.textContent = 'Message sent. We will reply within 24 hours.';
-statusRegion.classList.add('success');
-} catch (flaskError) {
-// 2. Fallback Route: Try Formspree if Flask is unreachable
-try {
-const formSpreeData = new FormData(contactForm);
-formSpreeData.set('interest', interestValue || 'Not sure yet');
-const fsResponse = await fetch(contactForm.action, {
-method: 'POST',
-body: formSpreeData,
-headers: { 'Accept': 'application/json' }
-});
-if (!fsResponse.ok) throw new Error('Formspree failed');
-contactForm.reset();
-validators.forEach(clearError);
-statusRegion.textContent = 'Message sent. We will reply within 24 hours.';
-statusRegion.classList.add('success');
-} catch (formspreeError) {
-// 3. Final Fallback: WhatsApp
-statusRegion.classList.add('error');
-statusRegion.innerHTML = 'That did not send. Please try <a href="' + whatsappUrl + '" target="_blank" rel="noopener">WhatsApp instead<span class="visually-hidden"> (opens in a new tab)</span></a>.';
-}
-} finally {
-submitButton.disabled = false;
-if (submitLabel) submitLabel.textContent = 'Send message';
-}
+  event.preventDefault();
+
+  if (requestPending) return;
+  if (deliveryUncertain) {
+    statusRegion.textContent = '';
+    statusRegion.className = 'form-status';
+    showWhatsAppRecovery('We could not confirm whether your previous enquiry was received. Please contact us directly before submitting it again, to avoid a duplicate.');
+    return;
+  }
+
+  statusRegion.textContent = '';
+  statusRegion.className = 'form-status';
+
+  let firstInvalid = null;
+  validators.forEach((item) => {
+    const message = item.validate();
+    if (message) {
+      item.field.setAttribute('aria-invalid', 'true');
+      item.error.textContent = message;
+      if (!firstInvalid) firstInvalid = item.field;
+    } else {
+      clearError(item);
+    }
+  });
+
+  if (firstInvalid) {
+    firstInvalid.focus();
+    return;
+  }
+
+  if (contactForm.elements._gotcha.value.trim()) return;
+
+  const formData = new FormData(contactForm);
+  const interestValue = formData.get('Interested in');
+  formData.set('interest', interestValue || 'Not sure yet');
+  formData.delete('Interested in');
+  const payload = Object.fromEntries(formData.entries());
+  const payloadFingerprint = JSON.stringify(payload);
+
+  if (payloadFingerprint === lastConfirmedPayload) {
+    statusRegion.textContent = 'This enquiry has already been sent. Change your details if you want to send a new enquiry.';
+    statusRegion.classList.add('error');
+    return;
+  }
+
+  requestPending = true;
+  submitButton.disabled = true;
+  if (submitLabel) submitLabel.textContent = 'Sending...';
+
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const response = await fetch('https://dmad-backend.onrender.com/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+
+    window.clearTimeout(timeoutId);
+
+    if (response.status === 400 || response.status === 429) {
+      let result = {};
+      try {
+        result = await response.json();
+      } catch (parseError) {
+        result = {};
+      }
+
+      if (response.status === 429) {
+        showWhatsAppRecovery(result.message || 'Too many messages. Please wait a few minutes, or contact us on WhatsApp.');
+      } else {
+        statusRegion.textContent = result.message || 'Please check your details and try again.';
+        statusRegion.classList.add('error');
+      }
+      return;
+    }
+
+    if (!response.ok) {
+      deliveryUncertain = response.status >= 500 || response.status === 408;
+      if (deliveryUncertain) {
+        showWhatsAppRecovery('We could not confirm whether your enquiry was received. Please contact us directly before submitting it again, to avoid a duplicate.');
+      } else {
+        statusRegion.textContent = 'Your enquiry could not be submitted. Please contact us on WhatsApp for help.';
+        statusRegion.classList.add('error');
+      }
+      return;
+    }
+
+    lastConfirmedPayload = payloadFingerprint;
+    contactForm.reset();
+    validators.forEach(clearError);
+    statusRegion.textContent = 'Message sent. We will reply within 24 hours.';
+    statusRegion.classList.add('success');
+  } catch (networkError) {
+    deliveryUncertain = true;
+    if (networkError && networkError.name === 'AbortError') {
+      showWhatsAppRecovery('The request took longer than 8 seconds, so we could not confirm whether your enquiry was received. Please contact us directly before submitting it again, to avoid a duplicate.');
+    } else {
+      showWhatsAppRecovery('We could not reach the enquiry service or confirm whether your enquiry was received. Please contact us directly before submitting it again, to avoid a duplicate.');
+    }
+  } finally {
+    window.clearTimeout(timeoutId);
+    requestPending = false;
+    submitButton.disabled = false;
+    if (submitLabel) submitLabel.textContent = 'Send message';
+  }
 });
 }
 /* Interactive index experience: scroll-linked progress, section tracking, cursor and magnetic/tilt physics. */
@@ -3800,69 +3851,159 @@ if (!cursorFrame) cursorFrame = requestAnimationFrame(moveCursor);
 document.addEventListener('pointerover', event => { if (event.target.closest('a,button,input,textarea,select,[role="button"]')) cursor.classList.add('is-hovering'); });
 document.addEventListener('pointerout', event => { if (event.target.closest('a,button,input,textarea,select,[role="button"]')) cursor.classList.remove('is-hovering'); });
 document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
-// 1. Hero Parallax with Spring Physics
+// 1. Hero Parallax — one interruptible spring loop.
 const heroContent = document.querySelector('.hero-content');
 const heroCopy = document.querySelector('.hero-copy');
 const founderRotatorEl = document.querySelector('.founder-rotator');
+
 if (heroContent && heroCopy && founderRotatorEl) {
-heroContent.addEventListener('pointermove', (e) => {
-const rect = heroContent.getBoundingClientRect();
-const x = (e.clientX - rect.left) / rect.width - 0.5;
-const y = (e.clientY - rect.top) / rect.height - 0.5;
-anime({
-targets: heroCopy,
-translateX: x * -15,
-translateY: y * -10,
-rotateY: x * 2,
-rotateX: y * -2,
-duration: 800,
-easing: 'easeOutExpo'
-});
-anime({
-targets: founderRotatorEl,
-translateX: x * 20,
-translateY: y * 15,
-rotateY: x * -3,
-rotateX: y * 3,
-duration: 1000,
-easing: 'easeOutExpo'
-});
-});
-heroContent.addEventListener('pointerleave', () => {
-anime({
-targets: [heroCopy, founderRotatorEl],
-translateX: 0,
-translateY: 0,
-rotateX: 0,
-rotateY: 0,
-duration: 1200,
-easing: 'easeOutElastic(1, 0.6)'
-});
-});
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let velocityX = 0;
+  let velocityY = 0;
+  let parallaxFrame = 0;
+
+  const applyParallaxPosition = () => {
+    heroCopy.style.translate = `${currentX * -12}px ${currentY * -8}px`;
+    founderRotatorEl.style.translate = `${currentX * 16}px ${currentY * 12}px`;
+  };
+
+  const updateParallax = () => {
+    velocityX = (velocityX + (targetX - currentX) * 0.14) * 0.72;
+    velocityY = (velocityY + (targetY - currentY) * 0.14) * 0.72;
+
+    currentX += velocityX;
+    currentY += velocityY;
+    applyParallaxPosition();
+
+    const settled =
+      Math.abs(targetX - currentX) < 0.001 &&
+      Math.abs(targetY - currentY) < 0.001 &&
+      Math.abs(velocityX) < 0.001 &&
+      Math.abs(velocityY) < 0.001;
+
+    if (settled) {
+      currentX = targetX;
+      currentY = targetY;
+      velocityX = 0;
+      velocityY = 0;
+      applyParallaxPosition();
+      parallaxFrame = 0;
+      return;
+    }
+
+    parallaxFrame = requestAnimationFrame(updateParallax);
+  };
+
+  const startParallax = () => {
+    if (!parallaxFrame) {
+      parallaxFrame = requestAnimationFrame(updateParallax);
+    }
+  };
+
+  const resetParallax = () => {
+    targetX = 0;
+    targetY = 0;
+    startParallax();
+  };
+
+  heroContent.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+
+    const rect = heroContent.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    targetX = Math.max(-0.5, Math.min(0.5,
+      (event.clientX - rect.left) / rect.width - 0.5
+    ));
+    targetY = Math.max(-0.5, Math.min(0.5,
+      (event.clientY - rect.top) / rect.height - 0.5
+    ));
+
+    startParallax();
+  }, { passive: true });
+
+  heroContent.addEventListener('pointerleave', resetParallax);
+  heroContent.addEventListener('pointercancel', resetParallax);
+  window.addEventListener('blur', resetParallax);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+
+    if (parallaxFrame) cancelAnimationFrame(parallaxFrame);
+    parallaxFrame = 0;
+    targetX = 0;
+    targetY = 0;
+    currentX = 0;
+    currentY = 0;
+    velocityX = 0;
+    velocityY = 0;
+    applyParallaxPosition();
+  });
 }
-// 2. Magnetic Buttons with True Spring Physics
-document.querySelectorAll('[data-magnetic]').forEach(button => {
-button.addEventListener('pointermove', event => {
-const rect = button.getBoundingClientRect();
-const dx = (event.clientX - rect.left - rect.width / 2) * 0.3;
-const dy = (event.clientY - rect.top - rect.height / 2) * 0.4;
-anime({
-targets: button,
-x: dx,
-y: dy,
-duration: 400,
-easing: 'easeOutExpo'
-});
-});
-button.addEventListener('pointerleave', () => {
-anime({
-targets: button,
-x: 0,
-y: 0,
-duration: 900,
-easing: 'easeOutElastic(1, 0.5)'
-});
-});
+// 2. Magnetic Buttons — one interruptible spring loop per control.
+document.querySelectorAll('[data-magnetic]').forEach((button) => {
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let velocityX = 0;
+  let velocityY = 0;
+  let frame = 0;
+
+  const render = () => {
+    button.style.translate = `${currentX}px ${currentY}px`;
+  };
+
+  const update = () => {
+    velocityX = (velocityX + (targetX - currentX) * 0.18) * 0.68;
+    velocityY = (velocityY + (targetY - currentY) * 0.18) * 0.68;
+    currentX += velocityX;
+    currentY += velocityY;
+    render();
+
+    const settled =
+      Math.abs(targetX - currentX) < 0.08 &&
+      Math.abs(targetY - currentY) < 0.08 &&
+      Math.abs(velocityX) < 0.08 &&
+      Math.abs(velocityY) < 0.08;
+
+    if (settled) {
+      currentX = targetX;
+      currentY = targetY;
+      velocityX = 0;
+      velocityY = 0;
+      render();
+      frame = 0;
+      return;
+    }
+
+    frame = requestAnimationFrame(update);
+  };
+
+  const start = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  button.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const rect = button.getBoundingClientRect();
+    targetX = (event.clientX - rect.left - rect.width / 2) * 0.18;
+    targetY = (event.clientY - rect.top - rect.height / 2) * 0.22;
+    start();
+  }, { passive: true });
+
+  const reset = () => {
+    targetX = 0;
+    targetY = 0;
+    start();
+  };
+
+  button.addEventListener('pointerleave', reset);
+  button.addEventListener('pointercancel', reset);
+  button.addEventListener('blur', reset);
 });
 // 3. Interactive Glare on Concept Work Cards
 document.querySelectorAll('.work-card').forEach(card => {
@@ -3916,48 +4057,74 @@ card.addEventListener('pointerleave', () => {
 card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
 });
 });
-// 2. Text Scramble Effect on Nav and Stamps
+// 2. Text Scramble — cancel stale frames before restarting or leaving.
 class TextScramble {
-constructor(el) {
-this.el = el;
-this.chars = '!<>-_\\/[]{}—=+*^?#________';
-this.originalText = el.innerText;
-this.frame = 0;
-this.frameRequest = null;
+  constructor(el) {
+    this.el = el;
+    this.chars = '!<>-_\\/[]{}—=+*^?#________';
+    this.originalText = el.textContent;
+    this.frame = 0;
+    this.frameRequest = null;
+  }
+
+  cancel(restore = true) {
+    if (this.frameRequest !== null) {
+      cancelAnimationFrame(this.frameRequest);
+      this.frameRequest = null;
+    }
+    if (restore && this.el.isConnected) {
+      this.el.textContent = this.originalText;
+    }
+  }
+
+  scramble() {
+    this.cancel(false);
+    this.frame = 0;
+    this.update();
+  }
+
+  update() {
+    if (!this.el.isConnected) {
+      this.cancel(false);
+      return;
+    }
+
+    let output = '';
+    const progress = this.frame / 12;
+
+    for (let i = 0; i < this.originalText.length; i++) {
+      if (progress > (i / this.originalText.length)) {
+        output += this.originalText[i];
+      } else {
+        output += this.chars[Math.floor(Math.random() * this.chars.length)];
+      }
+    }
+
+    this.el.textContent = output;
+
+    if (this.frame < 12) {
+      this.frame++;
+      this.frameRequest = requestAnimationFrame(() => this.update());
+    } else {
+      this.el.textContent = this.originalText;
+      this.frameRequest = null;
+    }
+  }
 }
-scramble() {
-this.frame = 0;
-this.update();
-}
-update() {
-let output = '';
-const progress = this.frame / 12;
-for (let i = 0; i < this.originalText.length; i++) {
-if (progress > (i / this.originalText.length)) {
-output += this.originalText[i];
-} else {
-output += this.chars[Math.floor(Math.random() * this.chars.length)];
-}
-}
-this.el.innerText = output;
-if (this.frame < 12) {
-this.frame++;
-this.frameRequest = requestAnimationFrame(() => this.update());
-} else {
-this.el.innerText = this.originalText;
-}
-}
-}
-document.querySelectorAll('.desktop-nav a, .work-stamp').forEach(el => {
-const scrambler = new TextScramble(el);
-el.addEventListener('mouseenter', () => scrambler.scramble());
+
+document.querySelectorAll('.desktop-nav a, .work-stamp').forEach((el) => {
+  const scrambler = new TextScramble(el);
+  el.addEventListener('mouseenter', () => scrambler.scramble());
+  el.addEventListener('mouseleave', () => scrambler.cancel());
+  el.addEventListener('focus', () => scrambler.scramble());
+  el.addEventListener('blur', () => scrambler.cancel());
 });
 }
 if (reducedMotionNow.matches) {
 document.querySelectorAll('[data-magnetic], .service-card, .plan-card').forEach(el => { el.style.transform = ''; });
 }
 // 5. Scroll-Linked Section Masking (Fallback for browsers without animation-timeline)
-if (typeof CSS !== 'undefined' && CSS.supports && !CSS.supports('animation-timeline', 'view()')) {
+if (typeof CSS !== 'undefined' && CSS.supports && !CSS.supports('animation-timeline', 'view()') && typeof anime === 'function') {
 const maskedSections = document.querySelectorAll('.process-section, .services-section, .pricing-section');
 const maskObserver = new IntersectionObserver((entries) => {
 entries.forEach(entry => {
@@ -3967,7 +4134,7 @@ targets: entry.target,
 clipPath: ['inset(12% 4% 12% 4% round 40px)', 'inset(0% 0% 0% 0% round 0px)'],
 opacity: [0.6, 1],
 scale: [0.96, 1],
-duration: 1000,
+duration: 560,
 easing: 'easeOutExpo'
 });
 maskObserver.unobserve(entry.target);
