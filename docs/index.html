@@ -1095,7 +1095,7 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 ========================================================= */
 :root{--coral-hover:#ff8064}
 .proof-ticker{height:42px;display:flex;align-items:center;overflow:hidden;border-block:1px solid var(--navy-on-coral);background:var(--coral);color:var(--navy-on-coral)}
-.proof-ticker-track{display:flex;align-items:center;width:max-content;flex:0 0 auto;animation:dmad-ticker 28s linear infinite;white-space:nowrap}
+.proof-ticker-track{display:flex;align-items:center;width:max-content;flex:0 0 auto;animation:dmad-ticker 56s linear infinite;white-space:nowrap}
 .proof-ticker-track span{display:block;flex:0 0 auto;padding-inline:1.5rem;font:800 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em}
 .proof-ticker:hover .proof-ticker-track,.proof-ticker:focus-within .proof-ticker-track{animation-play-state:paused}
 @keyframes dmad-ticker{to{transform:translate3d(-50%,0,0)}}
@@ -1143,8 +1143,8 @@ html.has-dossier-motion .founding-offer.is-in .founding-offer-tag{opacity:1;tran
 .work-item.is-dossier-entering{animation:dossier-card-enter 260ms var(--ease-out) both}
 @keyframes dossier-card-enter{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 .footer-monument{position:relative}
-.footer-monument::before{position:absolute;top:-1.2rem;left:0;width:100%;height:2px;background:var(--coral);content:"";transform:scaleX(0);transform-origin:left center;transition:transform 650ms var(--ease-out)}
-html.has-dossier-motion .footer-monument.is-in::before{transform:scaleX(1)}
+.footer-monument::before{position:absolute;top:-1.2rem;left:0;width:100%;height:2px;background:var(--coral);content:"";transform:scaleX(1);transform-origin:left center;transition:transform 650ms var(--ease-out)}
+html.has-dossier-motion .footer-monument:not(.is-in)::before{transform:scaleX(0)}
 .proof-chapter,.hero{overflow-x:clip}
 @media(hover:hover)and(pointer:fine) and (prefers-reduced-motion:no-preference){
 .founder-card{transform:translate3d(0,calc(var(--scroll-p,0)*-10px),0)}
@@ -1253,7 +1253,7 @@ before you commit.
 </div>
 </div>
 </section>
-<div class="proof-ticker" aria-label="FOUNDING 20: 20% OFF FIRST PROJECT · FIRST 20 CLIENTS ONLY · PROOF BEFORE PROMISES · LAGOS CREATIVE AGENCY ·"><div class="proof-ticker-track"><span>FOUNDING 20: 20% OFF FIRST PROJECT · FIRST 20 CLIENTS ONLY · PROOF BEFORE PROMISES · LAGOS CREATIVE AGENCY ·</span><span aria-hidden="true">FOUNDING 20: 20% OFF FIRST PROJECT · FIRST 20 CLIENTS ONLY · PROOF BEFORE PROMISES · LAGOS CREATIVE AGENCY ·</span></div></div>
+<div class="proof-ticker"><div class="proof-ticker-track"><span>FOUNDING 20: 20% OFF FIRST PROJECT · FIRST 20 CLIENTS ONLY · PROOF BEFORE PROMISES · LAGOS CREATIVE AGENCY · FOUNDING 20: 20% OFF FIRST PROJECT · FIRST 20 CLIENTS ONLY · PROOF BEFORE PROMISES · LAGOS CREATIVE AGENCY ·</span><span aria-hidden="true">FOUNDING 20: 20% OFF FIRST PROJECT · FIRST 20 CLIENTS ONLY · PROOF BEFORE PROMISES · LAGOS CREATIVE AGENCY · FOUNDING 20: 20% OFF FIRST PROJECT · FIRST 20 CLIENTS ONLY · PROOF BEFORE PROMISES · LAGOS CREATIVE AGENCY ·</span></div></div>
 <section class="work-section" id="work" aria-labelledby="work-heading">
 <div class="container">
 <h2 class="work-heading" id="work-heading">Concept work, built to show how we think.</h2>
@@ -1923,7 +1923,7 @@ if (workRow) {
     activeIndex = Math.max(0, Math.min(cards.length - 1, index));
     cards.forEach((card, i) => {
       card.hidden = i !== activeIndex;
-      if (i === activeIndex && animate && previousIndex !== activeIndex) {
+      if (i === activeIndex && animate && previousIndex !== activeIndex && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         card.classList.remove('is-dossier-entering');
         void card.offsetWidth;
         card.classList.add('is-dossier-entering');
@@ -2242,8 +2242,6 @@ if (depthMotion.addEventListener) depthMotion.addEventListener('change', updateS
     observer.disconnect();
   }, 3500);
 })();
-
-// Stage A keeps motion lightweight: CSS transitions and the founder rotator only.
 
 })();
 
