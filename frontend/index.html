@@ -3870,45 +3870,97 @@ if (!cursorFrame) cursorFrame = requestAnimationFrame(moveCursor);
 document.addEventListener('pointerover', event => { if (event.target.closest('a,button,input,textarea,select,[role="button"]')) cursor.classList.add('is-hovering'); });
 document.addEventListener('pointerout', event => { if (event.target.closest('a,button,input,textarea,select,[role="button"]')) cursor.classList.remove('is-hovering'); });
 document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
-// 1. Hero Parallax with Spring Physics
+// 1. Hero Parallax — one interruptible spring loop.
 const heroContent = document.querySelector('.hero-content');
 const heroCopy = document.querySelector('.hero-copy');
 const founderRotatorEl = document.querySelector('.founder-rotator');
+
 if (heroContent && heroCopy && founderRotatorEl) {
-heroContent.addEventListener('pointermove', (e) => {
-const rect = heroContent.getBoundingClientRect();
-const x = (e.clientX - rect.left) / rect.width - 0.5;
-const y = (e.clientY - rect.top) / rect.height - 0.5;
-anime({
-targets: heroCopy,
-translateX: x * -15,
-translateY: y * -10,
-rotateY: x * 2,
-rotateX: y * -2,
-duration: 800,
-easing: 'easeOutExpo'
-});
-anime({
-targets: founderRotatorEl,
-translateX: x * 20,
-translateY: y * 15,
-rotateY: x * -3,
-rotateX: y * 3,
-duration: 1000,
-easing: 'easeOutExpo'
-});
-});
-heroContent.addEventListener('pointerleave', () => {
-anime({
-targets: [heroCopy, founderRotatorEl],
-translateX: 0,
-translateY: 0,
-rotateX: 0,
-rotateY: 0,
-duration: 1200,
-easing: 'easeOutElastic(1, 0.6)'
-});
-});
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let velocityX = 0;
+  let velocityY = 0;
+  let parallaxFrame = 0;
+
+  const applyParallaxPosition = () => {
+    heroCopy.style.translate = `${currentX * -12}px ${currentY * -8}px`;
+    founderRotatorEl.style.translate = `${currentX * 16}px ${currentY * 12}px`;
+  };
+
+  const updateParallax = () => {
+    velocityX = (velocityX + (targetX - currentX) * 0.14) * 0.72;
+    velocityY = (velocityY + (targetY - currentY) * 0.14) * 0.72;
+
+    currentX += velocityX;
+    currentY += velocityY;
+    applyParallaxPosition();
+
+    const settled =
+      Math.abs(targetX - currentX) < 0.001 &&
+      Math.abs(targetY - currentY) < 0.001 &&
+      Math.abs(velocityX) < 0.001 &&
+      Math.abs(velocityY) < 0.001;
+
+    if (settled) {
+      currentX = targetX;
+      currentY = targetY;
+      velocityX = 0;
+      velocityY = 0;
+      applyParallaxPosition();
+      parallaxFrame = 0;
+      return;
+    }
+
+    parallaxFrame = requestAnimationFrame(updateParallax);
+  };
+
+  const startParallax = () => {
+    if (!parallaxFrame) {
+      parallaxFrame = requestAnimationFrame(updateParallax);
+    }
+  };
+
+  const resetParallax = () => {
+    targetX = 0;
+    targetY = 0;
+    startParallax();
+  };
+
+  heroContent.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+
+    const rect = heroContent.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    targetX = Math.max(-0.5, Math.min(0.5,
+      (event.clientX - rect.left) / rect.width - 0.5
+    ));
+    targetY = Math.max(-0.5, Math.min(0.5,
+      (event.clientY - rect.top) / rect.height - 0.5
+    ));
+
+    startParallax();
+  }, { passive: true });
+
+  heroContent.addEventListener('pointerleave', resetParallax);
+  heroContent.addEventListener('pointercancel', resetParallax);
+  window.addEventListener('blur', resetParallax);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+
+    if (parallaxFrame) cancelAnimationFrame(parallaxFrame);
+    parallaxFrame = 0;
+    targetX = 0;
+    targetY = 0;
+    currentX = 0;
+    currentY = 0;
+    velocityX = 0;
+    velocityY = 0;
+    applyParallaxPosition();
+  });
 }
 // 2. Magnetic Buttons with True Spring Physics
 document.querySelectorAll('[data-magnetic]').forEach(button => {
