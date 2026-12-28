@@ -483,7 +483,7 @@ height: 100%;
 object-fit: cover;
 object-position: center 25%;
 transform: scale(1);
-transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+transition: transform var(--dur-reveal) var(--ease-out);
 }
 .founder-slide.is-incoming img { transform: scale(1.05); }
 .founder-slide.is-wiping img { transform: scale(1); }
@@ -493,7 +493,7 @@ inset: 0;
 background: #1F4C8F;
 opacity: 0;
 pointer-events: none;
-transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+transition: opacity var(--dur-reveal) var(--ease-out);
 }
 .founder-slide.is-incoming .founder-develop-overlay { opacity: .6; }
 .founder-slide.is-wiping .founder-develop-overlay { opacity: 0; }
@@ -1902,7 +1902,7 @@ html.has-motion-reveals [data-motion-reveal].motion-reveal-complete {
 /* Site intro remains a distinct, one-time navigation entrance. */
 .nav-shell { transform-origin: top center; }
 html.has-site-intro .nav-shell {
-  animation: dmad-nav-arrive 720ms var(--ease-out) both;
+  animation: dmad-nav-arrive var(--dur-reveal) var(--ease-out) both;
 }
 @keyframes dmad-nav-arrive {
   from { opacity: 0; transform: translate3d(0, -12px, 0) scale(.985); }
@@ -4134,7 +4134,7 @@ targets: entry.target,
 clipPath: ['inset(12% 4% 12% 4% round 40px)', 'inset(0% 0% 0% 0% round 0px)'],
 opacity: [0.6, 1],
 scale: [0.96, 1],
-duration: 1000,
+duration: 560,
 easing: 'easeOutExpo'
 });
 maskObserver.unobserve(entry.target);
