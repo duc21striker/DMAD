@@ -852,7 +852,7 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .work-item{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-width:0}.work-item[hidden]{display:none!important}
 .work-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border:0;border-radius:0;background:var(--page);box-shadow:none;transform:none!important}
 .work-preview{position:relative;aspect-ratio:4/3;min-height:0;max-height:560px;overflow:hidden;border:0;border-radius:0;background:var(--surface)}
-.work-preview-media{height:100%;min-height:360px;clip-path:none!important;border-radius:0!important}.work-preview-media img{width:100%;height:100%;min-height:360px;object-fit:cover;transform:none!important}
+.work-preview-media{height:100%;min-height:360px;clip-path:none!important;border-radius:0!important}.work-preview-media img{width:100%;height:100%;min-height:360px;object-fit:cover;object-position:top center;transform:none!important}
 .work-fallback{min-height:360px;display:grid;place-items:center;background:var(--brand-blue);color:var(--bone);font:800 clamp(2rem,5vw,4rem) var(--font-display)}
 .work-stamp{top:1.1rem;left:1.1rem;right:auto;transform:none;border:0;padding:.48rem .72rem;border-radius:0;background:var(--coral);color:var(--navy-on-coral);box-shadow:none}
 .work-card-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.5rem,4vw,4rem);border-left:1px solid var(--hairline)}
@@ -875,8 +875,8 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .chapter-kicker,.proof-number,.proof-chat-label,.proof-sheet-top,.proof-draft-caption,.service-code,.footer-nav h2,.footer-contact h2{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .chapter-kicker{display:block;margin-bottom:1rem;color:var(--coral)}
 .proof-dossier{padding-block:clamp(4.5rem,8vw,7rem);background:var(--page)}
-.proof-chapters{position:relative;left:50%;width:100vw;display:grid;gap:0;margin:0 0 0 -50vw;padding:0;list-style:none}
-.proof-chapter{width:100%;padding:clamp(3rem,7vw,6rem) max(1rem,calc((100vw - var(--container))/2))}
+.proof-chapters{position:static;left:auto;width:100%;display:grid;gap:0;margin:0;padding:0;list-style:none}
+.proof-chapter{width:100%;padding:clamp(3rem,7vw,6rem) 1.25rem}
 .proof-chapter--discovery{background:var(--brand-blue);color:var(--text)}
 .proof-chapter--draft{background:var(--page);color:var(--text)}
 .proof-chapter--engagement{background:var(--section-alt);color:var(--text)}
@@ -913,8 +913,7 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .proof-swatches{display:flex;gap:0;height:1.1rem}.proof-swatches span{flex:1}.proof-swatches span:nth-child(1){background:#1F4C8F}.proof-swatches span:nth-child(2){background:#0A1D3B}.proof-swatches span:nth-child(3){background:#FF6B4A}
 .proof-concept-stamp{position:absolute;right:0;top:2.1rem;padding:.45rem .7rem;border:2px solid var(--coral);background:var(--coral);color:var(--navy-on-coral);font-family:ui-monospace,monospace;font-size:.78rem;font-weight:900;letter-spacing:.12em;transform:rotate(4deg)}
 .proof-draft-caption{margin:1.1rem 0 0;color:var(--quiet);font-size:.62rem}
-.proof-scope{width:100%;border-collapse:collapse;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.5rem 0}.proof-scope thead th{padding:0 0 1rem;color:var(--quiet);font:700 .7rem ui-monospace,monospace;letter-spacing:.12em;text-align:left}.proof-scope thead th:last-child{text-align:right}.proof-scope tbody tr{border-top:1px solid rgba(102,117,141,.5)}.proof-scope td,.proof-scope tbody th{height:4.25rem;padding:0;text-align:left;font-size:1rem;font-weight:500}.proof-scope tbody td:last-child{color:var(--quiet);font:500 .72rem ui-monospace,monospace;text-align:right}.proof-scope-marker{display:block;width:9px;height:9px;background:var(--coral)}
-.proof-scope-row>span:last-child{color:var(--quiet);font-family:ui-monospace,monospace;font-size:.72rem}
+.proof-scope{width:100%;border-collapse:collapse;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.proof-scope thead th{padding:0 0 1rem;color:var(--quiet);font:700 .7rem ui-monospace,monospace;letter-spacing:.12em;text-align:left}.proof-scope thead th:last-child{text-align:right}.proof-scope tbody tr{border-top:1px solid rgba(102,117,141,.5)}.proof-scope td,.proof-scope tbody th{height:4.25rem;padding:0;text-align:left;font-size:1rem;font-weight:500}.proof-scope tbody td:last-child{color:var(--quiet);font:500 .72rem ui-monospace,monospace;text-align:right}.proof-scope-marker{display:block;width:9px;height:9px;background:var(--coral)}
 .proof-scope-marker{width:9px;height:9px;background:var(--coral)}
 .service-checkerboard{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none}
 .service-tile{position:relative;min-height:18rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;overflow:hidden;padding:clamp(1.3rem,2.5vw,2rem);border:0;border-bottom:1px solid rgba(234,240,250,.14)}
@@ -1075,10 +1074,21 @@ html.has-hero-motion .founder-rotator{opacity:1;transform:none;animation:none}
 .proof-scope thead th{padding:1rem 0}
 .plan-button svg,.contact-submit svg{align-self:stretch;height:auto}
 
+
+/* Stage B final polish */
+.interest-option input:focus-visible + span{outline:2px solid var(--coral);outline-offset:2px;border-color:var(--coral)}
+.contact-input[aria-invalid="true"],.contact-textarea[aria-invalid="true"]{border-color:var(--coral-soft)}
+.contact-submit,.work-control{cursor:pointer}
+.work-control:disabled{cursor:not-allowed}
+.nav-actions .button{min-height:44px;padding-right:0}
+.nav-actions .button::after{align-self:stretch;height:auto;width:38px}
+.work-control{width:44px;height:44px}
+.founder-pause{width:44px;height:44px;flex:0 0 44px}
+.proof-cta span{align-self:stretch;height:auto;width:3.25rem;flex:0 0 3.25rem}
+.proof-cta--coral:hover{background:var(--coral-hover)}
+@media(max-width:520px){.nav-actions .button::after{width:34px}}
+
 @media(prefers-reduced-motion:reduce) {
-
-html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-
 
 html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 
@@ -1274,6 +1284,7 @@ before you commit.
 <section class="process-section proof-dossier" id="about" aria-labelledby="about-heading">
 <div class="container">
 <div class="chapter-heading"><span class="chapter-kicker">03 · HOW WE WORK</span><h2 class="process-heading" id="about-heading">Most agencies pitch with a deck. We start with the work.</h2><p class="process-intro">DMAD is new, so we don't ask you to take our word for it. This is how every project begins.</p></div>
+</div>
 <ol class="proof-chapters">
 <li class="proof-chapter proof-chapter--discovery">
 <div class="proof-chapter-inner">
@@ -1305,7 +1316,7 @@ before you commit.
 <div class="proof-copy"><span class="proof-number">03 / FULL ENGAGEMENT</span><h3>Full engagement</h3><p>Once you have seen the work, we scope the right package and get moving.</p><a class="proof-cta proof-cta--ghost" href="#pricing">See packages <span aria-hidden="true">↗</span></a></div>
 <table class="proof-scope"><caption class="visually-hidden">Project scope</caption><thead><tr><th colspan="2">PROJECT SCOPE</th><th>01—03</th></tr></thead><tbody><tr><td><span class="proof-scope-marker" aria-hidden="true"></span></td><th scope="row">Brand identity</th><td>01</td></tr><tr><td><span class="proof-scope-marker" aria-hidden="true"></span></td><th scope="row">Website</th><td>02</td></tr><tr><td><span class="proof-scope-marker" aria-hidden="true"></span></td><th scope="row">Social media</th><td>03</td></tr></tbody></table>
 </div></li>
-</ol></div></section>
+</ol></section>
 <section class="services-section" id="services" aria-labelledby="services-heading"><div class="container">
 <div class="chapter-heading"><span class="chapter-kicker">04 · SERVICES</span><h2 class="services-heading" id="services-heading">Branding, web and media under one roof.</h2><p class="services-intro">Eight services, one team, so everything you put out looks like it came from the same brand.</p></div>
 <ul class="service-checkerboard">
@@ -1503,11 +1514,6 @@ before you commit.
 <div class="footer-micro">DMAD · Lagos creative agency · Concept work is self-initiated.</div></div></footer>
 <script>
 (() => {
-const heroTitle = document.querySelector('.hero-title--kinetic');
-if (heroTitle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-document.documentElement.classList.add('has-hero-motion');
-window.setTimeout(() => document.documentElement.classList.remove('has-hero-motion'), 1700);
-}
 const menuButton = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('#mobile-menu');
 const projectForm = document.querySelector('#project-start-form');
