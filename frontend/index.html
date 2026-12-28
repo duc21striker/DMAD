@@ -2017,6 +2017,14 @@ margin-top: 2rem;
 
 @media (max-width: 899px) { .dmad-index { right:.45rem; gap:.4rem; } .dmad-index a span { display:none; } }
 
+@media (max-width: 899px) {
+  .hero { min-height: auto; padding-top: calc(var(--safe-top) + 8rem); }
+  .hero-content { grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); gap: 2rem; }
+  .hero h1 { font-size: clamp(2.65rem, 6.8vw, 4.5rem); }
+  .founder-rotator::before { inset: 12px -10px -10px 12px; }
+  .step-card { min-height: 24rem; }
+}
+
 @media (max-width: 859px) {
 .step-card { grid-template-columns: 1fr; }
 .step-card--reverse .step-visual { order: -1; }
@@ -2046,6 +2054,24 @@ background: #060B16;
 .hero h1 { max-width: 10ch; font-size: clamp(2.9rem, 11vw, 5.2rem); }
 .hero-description { max-width: 31rem; }
 .project-form { width: 100%; }
+}
+
+@media (max-width: 700px) {
+  body { background-attachment: scroll; }
+  .hero { padding-top: calc(var(--safe-top) + 7.25rem); padding-bottom: 4.5rem; }
+  .hero-content { grid-template-columns: minmax(0,1fr); gap: 2.5rem; }
+  .hero h1 { max-width: 12ch; font-size: clamp(3rem, 12vw, 4.25rem); }
+  .hero-description { margin-top: 1.2rem; }
+  .founder-rotator { width: min(82%, 390px); justify-self: center; margin-right: 8px; }
+  .founder-card { border-radius: 26px; }
+  .founder-slide, .founder-slide.is-active { border-radius: 26px; }
+  .work-section, .process-section, .services-section, .pricing-section { padding-block: 5rem; }
+  .work-section::before, .services-section::before { width: calc(100% - 2.5rem); margin-bottom: 2.5rem; }
+  .step-card { grid-template-columns: minmax(0,1fr); border-radius: 24px; }
+  .step-copy { padding: 2rem 1.5rem; }
+  .service-card, .plan-card { border-radius: 24px; }
+  .founding-offer { align-items: flex-start; flex-direction: column; }
+  .contact-card { border-radius: 26px; }
 }
 
 @media (max-width: 559px) {
@@ -2586,30 +2612,8 @@ footer { border-top: 1px solid rgba(179,191,211,.14); }
   .work-row { gap: 1.65rem; }
   .work-item { flex-basis: clamp(300px, 29vw, 370px); }
 }
-@media (max-width: 899px) {
-  .hero { min-height: auto; padding-top: calc(var(--safe-top) + 8rem); }
-  .hero-content { grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); gap: 2rem; }
-  .hero h1 { font-size: clamp(2.65rem, 6.8vw, 4.5rem); }
-  .founder-rotator::before { inset: 12px -10px -10px 12px; }
-  .step-card { min-height: 24rem; }
-}
-@media (max-width: 700px) {
-  body { background-attachment: scroll; }
-  .hero { padding-top: calc(var(--safe-top) + 7.25rem); padding-bottom: 4.5rem; }
-  .hero-content { grid-template-columns: minmax(0,1fr); gap: 2.5rem; }
-  .hero h1 { max-width: 12ch; font-size: clamp(3rem, 12vw, 4.25rem); }
-  .hero-description { margin-top: 1.2rem; }
-  .founder-rotator { width: min(82%, 390px); justify-self: center; margin-right: 8px; }
-  .founder-card { border-radius: 26px; }
-  .founder-slide, .founder-slide.is-active { border-radius: 26px; }
-  .work-section, .process-section, .services-section, .pricing-section { padding-block: 5rem; }
-  .work-section::before, .services-section::before { width: calc(100% - 2.5rem); margin-bottom: 2.5rem; }
-  .step-card { grid-template-columns: minmax(0,1fr); border-radius: 24px; }
-  .step-copy { padding: 2rem 1.5rem; }
-  .service-card, .plan-card { border-radius: 24px; }
-  .founding-offer { align-items: flex-start; flex-direction: column; }
-  .contact-card { border-radius: 26px; }
-}
+
+
 
 
 .draft-brand-name{max-width:100%;margin:1.05rem 0 .55rem;overflow-wrap:anywhere;color:#0B1B33;font-family:var(--font-display);font-size:clamp(.95rem,2vw,1.25rem);font-weight:800;letter-spacing:-.035em;line-height:1.15}
@@ -3317,7 +3321,7 @@ before you commit.
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day content direction</li>
 <li class="not-included"><span class="visually-hidden">Not included: </span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>Monthly social media management</li>
 </ul>
-<a class="plan-button plan-button--primary" href="#contact" data-package="DMAD Brand Premium" data-interest="Branding" data-package="DMAD Grow" data-interest="Website">Start 7-day concept trial <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="plan-button plan-button--primary" href="#contact" data-package="DMAD Grow" data-interest="Website">Start 7-day concept trial <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </article>
 </div>
 </li>
@@ -3339,7 +3343,7 @@ before you commit.
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Creative direction</li>
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated account manager</li>
 </ul>
-<a class="plan-button" href="#contact">Start 7-day concept trial <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="plan-button" href="#contact" data-package="DMAD Brand Premium" data-interest="Branding">Start 7-day concept trial <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </article>
 </li>
 </ul>
