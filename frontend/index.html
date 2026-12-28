@@ -1182,7 +1182,7 @@ font-weight: 700;
 text-align: center;
 }
 .plan-card--featured {
-min-height: calc(100% + 2.5rem);
+min-height: 0;
 padding-top: 2.75rem;
 border-color: rgba(234,240,250,.12);
 border-radius: 26px;
@@ -1945,7 +1945,7 @@ body::after {
 content: "";
 position: fixed;
 inset: 0;
-z-index: 1;
+z-index: 0;
 pointer-events: none;
 opacity: 0.035;
 background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
@@ -1980,7 +1980,6 @@ pointer-events: none;
 .founding-offer { margin-bottom: 2.5rem; }
 }
 
-@media (pointer: coarse) { .dmad-index, }
 
 @media (max-width: 999px) {
 .hero h1 { max-width: none; font-size: clamp(2.25rem, 10vw, 3.5rem); }
@@ -2113,7 +2112,6 @@ width: 18rem;
 .hero-atmosphere-particle--four { right: 23%; }
 }
 
-@media (max-width: 559px) { .dmad-index, }
 
 @media (max-width: 420px) {
 .container, .hero-content { width: calc(100% - 2rem); }
@@ -2319,7 +2317,7 @@ body {
   pointer-events: none;
 }
 .hero-content { gap: clamp(2.5rem, 6vw, 6rem); }
-.hero-copy { position: relative; z-index: 1; }
+.hero-copy { position: relative; z-index: 0; }
 .hero h1 {
   max-width: 11.5ch;
   font-size: clamp(3rem, 6.15vw, 5.8rem);
@@ -2535,7 +2533,7 @@ body {
   background: rgba(31,76,143,.1);
 }
 .plan-price { font-size: clamp(2rem, 3vw, 2.5rem); letter-spacing: -.055em; }
-.plan-featured-frame { height: 100%; }
+.plan-featured-frame { height: 100%; display: flex; flex-direction: column; }
 .plan-card--featured {
   border-color: rgba(255,107,74,.58);
   background: linear-gradient(155deg, #142B4B, #0B172A 78%);
@@ -2612,10 +2610,14 @@ footer { border-top: 1px solid rgba(179,191,211,.14); }
   .founding-offer { align-items: flex-start; flex-direction: column; }
   .contact-card { border-radius: 26px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .service-card, .plan-card, .contact-method { transition: none !important; }
-  .service-card:hover, .plan-card:hover, .contact-method:hover { transform: none !important; }
-}
+
+
+.draft-brand-name{max-width:100%;margin:1.05rem 0 .55rem;overflow-wrap:anywhere;color:#0B1B33;font-family:var(--font-display);font-size:clamp(.95rem,2vw,1.25rem);font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.selected-package{margin:.75rem 0 0;color:#B9D0F2;font-size:.82rem;line-height:1.45}
+.selected-package[hidden]{display:none}
+.contact-input:focus-visible,.contact-textarea:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.interest-option input:checked+span{border-color:var(--coral);background:rgba(31,76,143,.88);color:#fff;box-shadow:0 0 0 2px rgba(255,107,74,.16)}
+.contact-submit:disabled{cursor:wait;opacity:.72}
 
 </style>
 </head>
@@ -2875,6 +2877,7 @@ before you commit.
 <div class="draft-scene">
 <div class="draft-sheet">
 <div class="draft-mark"></div>
+<p class="draft-brand-name" id="draft-brand-name">YOUR BRAND</p>
 <div class="draft-line draft-line--long"></div>
 <div class="draft-line draft-line--short"></div>
 <div class="draft-swatches"><span></span><span></span><span></span></div>
@@ -3290,7 +3293,7 @@ before you commit.
 <li class="not-included"><span class="visually-hidden">Not included: </span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>Website or landing page</li>
 <li class="not-included"><span class="visually-hidden">Not included: </span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>30-day content direction</li>
 </ul>
-<a class="plan-button" href="#contact">Get started <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="plan-button" href="#contact" data-package="DMAD Start" data-interest="Branding">Get started <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </article>
 </li>
 <li class="plan-item">
@@ -3314,7 +3317,7 @@ before you commit.
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day content direction</li>
 <li class="not-included"><span class="visually-hidden">Not included: </span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>Monthly social media management</li>
 </ul>
-<a class="plan-button plan-button--primary" href="#contact">Start 7-day concept trial <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="plan-button plan-button--primary" href="#contact" data-package="DMAD Brand Premium" data-interest="Branding" data-package="DMAD Grow" data-interest="Website">Start 7-day concept trial <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </article>
 </div>
 </li>
@@ -3385,6 +3388,7 @@ before you commit.
 <div class="contact-form-wrap">
 <form class="contact-form" id="contactForm" action="https://formspree.io/f/xvkgbbjv" method="POST" novalidate>
 <input type="hidden" name="_subject" value="New DMAD Website Enquiry">
+<input type="hidden" id="contact-package" name="package" value="">
 <div class="honeypot" aria-hidden="true">
 <label for="contact-website">Leave this field empty</label>
 <input id="contact-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
@@ -3417,6 +3421,7 @@ before you commit.
 <label class="interest-option"><input type="radio" name="Interested in" value="Media"><span>Media</span></label>
 <label class="interest-option"><input type="radio" name="Interested in" value="Not sure yet"><span>Not sure yet</span></label>
 </div>
+<p class="selected-package" id="selected-package" aria-live="polite" hidden></p>
 </fieldset>
 <div class="form-field">
 <label class="form-label" for="contact-message">Your message <span aria-hidden="true">*</span></label>
@@ -3757,6 +3762,16 @@ document.addEventListener('click', (event) => {
 if (menuButton.getAttribute('aria-expanded') === 'true' && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
 });
 }
+const draftBrandName = document.querySelector('#draft-brand-name');
+if (businessNameInput && draftBrandName) {
+  const syncDraftBrand = () => {
+    const enteredName = businessNameInput.value.trim();
+    draftBrandName.textContent = enteredName || 'YOUR BRAND';
+    draftBrandName.setAttribute('aria-label', enteredName ? `Concept draft for ${enteredName}` : 'Concept draft for your brand');
+  };
+  businessNameInput.addEventListener('input', syncDraftBrand);
+  syncDraftBrand();
+}
 if (projectForm) {
 projectForm.addEventListener('submit', (event) => {
 event.preventDefault();
@@ -4009,6 +4024,23 @@ serviceVisuals.forEach((visual) => visual.classList.add('is-in-view'));
 document.addEventListener('visibilitychange', () => {
 document.documentElement.classList.toggle('is-tab-hidden', document.hidden);
 });
+/* Pricing selection carries the chosen package into the contact enquiry. */
+const packageField = document.querySelector('#contact-package');
+const packageStatus = document.querySelector('#selected-package');
+const interestRadios = [...document.querySelectorAll('input[name="Interested in"]')];
+document.querySelectorAll('.plan-button[data-package]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const packageName = button.dataset.package || '';
+    const interest = button.dataset.interest || 'Not sure yet';
+    if (packageField) packageField.value = packageName;
+    const matchingRadio = interestRadios.find((radio) => radio.value === interest);
+    if (matchingRadio) matchingRadio.checked = true;
+    if (packageStatus) {
+      packageStatus.textContent = packageName ? `Selected package: ${packageName}` : '';
+      packageStatus.hidden = !packageName;
+    }
+  });
+});
 /* Contact form: backend first, Formspree backup, WhatsApp recovery. */
 const contactForm = document.querySelector('#contactForm');
 if (contactForm) {
@@ -4145,6 +4177,8 @@ contactForm.addEventListener('submit', async (event) => {
       });
     } catch (primaryError) {
       shouldUseFallback = true;
+    } finally {
+      window.clearTimeout(timeoutId);
     }
 
     if (primaryResponse) {
@@ -4174,7 +4208,6 @@ contactForm.addEventListener('submit', async (event) => {
     }
 
     if (shouldUseFallback) {
-      window.clearTimeout(timeoutId);
       const fallbackController = new AbortController();
       const fallbackTimeoutId = window.setTimeout(() => fallbackController.abort(), 7000);
       try {
@@ -4340,7 +4373,7 @@ document.querySelectorAll('[data-magnetic]').forEach((button) => {
   let frame = 0;
 
   const render = () => {
-    button.style.translate = `${currentX}px ${currentY}px`;
+    button.style.transform = `translateX(${currentX}px) translateY(${currentY}px)`;
   };
 
   const update = () => {
