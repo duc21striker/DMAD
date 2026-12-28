@@ -5,7 +5,7 @@ from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-DB_PATH = Path(os.environ.get("DMAD_DB_PATH", Path(__file__).resolve().parent / "dmad.sqlite3"))
+DB_PATH = Path(os.environ.get("DMAD_DB_PATH") or Path(__file__).resolve().parent / "dmad.sqlite3")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS enquiries (
