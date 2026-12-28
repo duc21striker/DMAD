@@ -601,14 +601,39 @@ border: 0;
 }
 /* Footer shell */
 .site-footer {
-padding-block: 2rem calc(2rem + var(--safe-bottom));
+padding-block: 2.4rem calc(2.4rem + var(--safe-bottom));
 border-top: 1px solid var(--line);
 background: var(--page);
 color: var(--quiet);
 font-size: .82rem;
 }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.footer-mark { color: var(--text); font-family: var(--font-display); font-style: italic; font-weight: 800; letter-spacing: -.08em; }
+.footer-inner {
+display: grid;
+grid-template-columns: minmax(150px, .8fr) minmax(0, 1.5fr) minmax(180px, .9fr);
+align-items: center;
+gap: 1.5rem 2rem;
+}
+.footer-brand { min-width: 0; }
+.footer-mark {
+display: inline-block;
+color: var(--text);
+font-family: var(--font-display);
+font-size: 1.7rem;
+font-style: italic;
+font-weight: 800;
+letter-spacing: -.08em;
+line-height: 1;
+}
+.footer-tagline { margin: .45rem 0 0; color: var(--quiet); }
+.footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem 1.15rem; }
+.footer-nav a, .footer-contact a { color: var(--muted); transition: color var(--dur-fast) var(--ease-out); }
+.footer-nav a:hover, .footer-contact a:hover { color: var(--text); }
+.footer-contact { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem 1rem; }
+.footer-nav a:focus-visible, .footer-contact a:focus-visible, .footer-mark:focus-visible {
+outline: 2px solid var(--coral);
+outline-offset: 4px;
+border-radius: 3px;
+}
 /* Phase 2 — Contact section */
 .contact-section {
 padding-block: clamp(5rem, 9vw, 7.5rem);
@@ -625,7 +650,8 @@ border: 1px solid var(--line);
 border-radius: 32px;
 background: var(--surface);
 }
-.contact-intro { min-width: 0; }
+.contact-intro { min-width: 0; min-height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.contact-intro .contact-illustration { margin: auto 0 0 auto; align-self: flex-end; }
 .contact-tag {
 display: inline-flex;
 align-items: center;
@@ -700,12 +726,12 @@ line-height: 1.65;
 }
 .contact-illustration {
 position: relative;
-width: 140px;
+flex: 0 0 auto;
+width: clamp(112px, 34%, 148px);
 max-width: 100%;
-margin-top: 1.1rem;
-margin-left: 0;
+margin: 1.25rem 0 0 auto;
 }
-.contact-illustration img { max-height: 140px; }
+.contact-illustration img { display: block; width: 100%; height: auto; max-height: 148px; object-fit: contain; object-position: right bottom; }
 .contact-form-wrap { min-width: 0; }
 .contact-form { display: grid; gap: 1.1rem; }
 .form-field { min-width: 0; display: grid; gap: .45rem; }
@@ -2627,6 +2653,33 @@ will-change: auto !important;
 
 
 
+
+/* Pass 2 — compact work position, anchored contact artwork and finished footer. */
+.work-controls { align-items: center; }
+.work-position {
+margin-right: auto;
+color: var(--quiet);
+font-family: var(--font-display);
+font-size: .78rem;
+font-weight: 650;
+font-variant-numeric: tabular-nums;
+letter-spacing: .08em;
+white-space: nowrap;
+}
+.work-position-divider { color: var(--line); padding-inline: .2rem; }
+@media (max-width: 899px) {
+  .footer-inner { grid-template-columns: 1fr auto; }
+  .footer-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+  .footer-contact { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 559px) {
+  .footer-inner { grid-template-columns: 1fr; gap: 1.25rem; }
+  .footer-nav, .footer-contact { grid-column: 1; grid-row: auto; justify-content: flex-start; }
+  .footer-nav { gap: .7rem 1rem; }
+  .footer-contact { gap: .6rem 1.1rem; }
+  .contact-intro { min-height: 0; }
+  .contact-intro .contact-illustration { margin: 1.4rem 0 0 auto; width: 116px; }
+}
 </style>
 </head>
 <body>
@@ -2754,6 +2807,7 @@ before you commit.
 <h2 class="work-heading" id="work-heading">Concept work, built to show how we think.</h2>
 <p class="work-intro">DMAD is new. These are self-initiated concept websites, each solving a problem we see small businesses live with. Your project could be the first real case study.</p>
 <div class="work-controls" aria-label="Project carousel controls">
+<span class="work-position" data-work-position aria-label="Project 1 of 5"><span data-work-current>01</span><span class="work-position-divider"> / </span><span data-work-total>05</span></span>
 <button class="work-control" type="button" data-work-prev aria-label="Previous project" disabled>
 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6 7-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
@@ -2814,7 +2868,8 @@ before you commit.
 </div>
 <div class="work-card-copy">
 <div class="work-card-topline"><h3>So Lounge</h3><span class="work-demo-link">View demo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-<span class="work-kind">Concept website</span>
+<span class="work-kind">Hospitality &amp; lounge</span>
+<span class="work-problem">Menu is a blurry WhatsApp flyer. No way to book a table or see upcoming nights.</span>
 </div><span class="visually-hidden">(opens in a new tab)</span>
 </a>
 </li>
@@ -2827,7 +2882,8 @@ before you commit.
 </div>
 <div class="work-card-copy">
 <div class="work-card-topline"><h3>The Box</h3><span class="work-demo-link">View demo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-<span class="work-kind">Concept website</span>
+<span class="work-kind">Food &amp; takeaway</span>
+<span class="work-problem">Repeat customers still have to text for prices. No clear menu or direct ordering.</span>
 </div><span class="visually-hidden">(opens in a new tab)</span>
 </a>
 </li>
@@ -3325,7 +3381,7 @@ before you commit.
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day content direction</li>
 <li class="not-included"><span class="visually-hidden">Not included: </span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>Monthly social media management</li>
 </ul>
-<a class="plan-button plan-button--primary" href="#contact" data-package="DMAD Grow" data-interest="Website">Start 7-day concept trial <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="plan-button plan-button--primary" href="#contact" data-package="DMAD Grow" data-interest="Website">Start your concept draft <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </article>
 </div>
 </li>
@@ -3347,7 +3403,7 @@ before you commit.
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Creative direction</li>
 <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6 10 2.5 2.5L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated account manager</li>
 </ul>
-<a class="plan-button" href="#contact" data-package="DMAD Brand Premium" data-interest="Branding">Start 7-day concept trial <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="plan-button" href="#contact" data-package="DMAD Brand Premium" data-interest="Branding">Start your concept draft <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </article>
 </li>
 </ul>
@@ -3449,8 +3505,21 @@ before you commit.
 </main>
 <footer class="site-footer">
 <div class="container footer-inner">
-<span class="footer-mark">DMAD</span>
-<span>Proof before promises.</span>
+<div class="footer-brand">
+<a class="footer-mark" href="#top" aria-label="DMAD home">DMAD</a>
+<p class="footer-tagline">Proof before promises.</p>
+</div>
+<nav class="footer-nav" aria-label="Footer navigation">
+<a href="#work">Work</a>
+<a href="#about">How we work</a>
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="footer-contact" aria-label="Direct contact">
+<a href="mailto:dmadgrps@gmail.com">dmadgrps@gmail.com</a>
+<a href="https://wa.me/2349123767786" target="_blank" rel="noopener">WhatsApp</a>
+</div>
 </div>
 </footer>
 <script>
@@ -3811,10 +3880,24 @@ const workRow = document.querySelector('[data-work-row]');
 if (workRow) {
 const previousButton = document.querySelector('[data-work-prev]');
 const nextButton = document.querySelector('[data-work-next]');
+const workPosition = document.querySelector('[data-work-position]');
 const updateWorkControls = () => {
 const maxScroll = Math.max(0, workRow.scrollWidth - workRow.clientWidth);
 previousButton.disabled = workRow.scrollLeft <= 2;
 nextButton.disabled = workRow.scrollLeft >= maxScroll - 2;
+if (workPosition) {
+  const cards = [...workRow.querySelectorAll('.work-item')];
+  const rowLeft = workRow.getBoundingClientRect().left;
+  const activeIndex = cards.reduce((bestIndex, card, index) => {
+    const distance = Math.abs(card.getBoundingClientRect().left - rowLeft);
+    return distance < bestIndex.distance ? { index, distance } : bestIndex;
+  }, { index: 0, distance: Infinity }).index;
+  const current = workPosition.querySelector('[data-work-current]');
+  const total = workPosition.querySelector('[data-work-total]');
+  if (current) current.textContent = String(activeIndex + 1).padStart(2, '0');
+  if (total) total.textContent = String(cards.length).padStart(2, '0');
+  workPosition.setAttribute('aria-label', `Project ${activeIndex + 1} of ${cards.length}`);
+}
 };
 const scrollWork = (direction) => {
 const firstCard = workRow.querySelector('.work-item');
