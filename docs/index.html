@@ -2252,7 +2252,7 @@ document.querySelectorAll('.plan-button[data-package]').forEach((button) => {
     }
   });
 });
-/* Contact form: backend first, Formspree backup, WhatsApp recovery. */
+/* Contact form: Formspree direct, WhatsApp recovery. */
 const contactForm = document.querySelector('#contactForm');
 if (contactForm) {
 const nameField = document.querySelector('#contact-name');
@@ -2359,9 +2359,7 @@ contactForm.addEventListener('submit', async (event) => {
   const interestValue = formData.get('Interested in');
   formData.set('interest', interestValue || 'Not sure yet');
   formData.delete('Interested in');
-  const payload = Object.fromEntries(formData.entries());
-  const payloadFingerprint = JSON.stringify(payload);
-  const reqId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const payloadFingerprint = JSON.stringify(Object.fromEntries(formData.entries()));
 
   if (payloadFingerprint === lastConfirmedPayload) {
     statusRegion.textContent = 'This enquiry has already been sent. Change your details if you want to send a new enquiry.';
@@ -2374,82 +2372,45 @@ contactForm.addEventListener('submit', async (event) => {
   if (submitLabel) submitLabel.textContent = 'Sending...';
 
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 7000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 10000);
 
   try {
-    let primaryResponse = null;
-    let shouldUseFallback = false;
+    const response = await fetch(contactForm.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' },
+      signal: controller.signal
+    });
 
-    try {
-      primaryResponse = await fetch('https://dmad-backend.onrender.com/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ ...payload, request_id: reqId }),
-        signal: controller.signal
-      });
-    } catch (primaryError) {
-      shouldUseFallback = true;
-    } finally {
-      window.clearTimeout(timeoutId);
+    if (response.ok) {
+      lastConfirmedPayload = payloadFingerprint;
+      contactForm.reset();
+      clearSelectedPackage();
+      validators.forEach(clearError);
+      statusRegion.textContent = 'Message sent. We will reply within 24 hours.';
+      statusRegion.classList.add('success');
+      return;
     }
 
-    if (primaryResponse) {
-      if (primaryResponse.status === 400 || primaryResponse.status === 429) {
-        let result = {};
-        try { result = await primaryResponse.json(); } catch (parseError) { result = {}; }
-        statusRegion.textContent = result.message || (primaryResponse.status === 429
-          ? 'Too many messages. Please wait a few minutes, or contact us on WhatsApp.'
-          : 'Please check your details and try again.');
-        statusRegion.classList.add('error');
-        return;
-      }
-      if (primaryResponse.status >= 500) {
-        shouldUseFallback = true;
-      } else if (!primaryResponse.ok) {
-        statusRegion.textContent = 'Your enquiry could not be submitted. Please contact us on WhatsApp for help.';
-        statusRegion.classList.add('error');
-        return;
-      } else {
-        lastConfirmedPayload = payloadFingerprint;
-        contactForm.reset();
-        clearSelectedPackage();
-        validators.forEach(clearError);
-        statusRegion.textContent = 'Message sent. We will reply within 24 hours.';
-        statusRegion.classList.add('success');
-        return;
-      }
+    if (response.status === 400 || response.status === 422) {
+      let result = {};
+      try { result = await response.json(); } catch (parseError) { result = {}; }
+      const firstError = Array.isArray(result.errors) && result.errors[0]?.message;
+      statusRegion.textContent = firstError || 'Please check your details and try again.';
+      statusRegion.classList.add('error');
+      return;
     }
 
-    if (shouldUseFallback) {
-      const fallbackController = new AbortController();
-      const fallbackTimeoutId = window.setTimeout(() => fallbackController.abort(), 7000);
-      try {
-        const fallbackData = new FormData(contactForm);
-        fallbackData.append('request_id', reqId);
-        const fallbackResponse = await fetch(contactForm.action, {
-          method: 'POST',
-          body: fallbackData,
-          headers: { 'Accept': 'application/json' },
-          signal: fallbackController.signal
-        });
-        if (fallbackResponse.ok) {
-          lastConfirmedPayload = payloadFingerprint;
-          contactForm.reset();
-          clearSelectedPackage();
-          validators.forEach(clearError);
-          statusRegion.textContent = 'Your enquiry was submitted through our backup service. If the primary service also received it, you may receive a duplicate confirmation.';
-          statusRegion.classList.add('success');
-        } else {
-          deliveryUncertain = true;
-          showWhatsAppRecovery('We could not confirm delivery through the backup service. The primary service may still have received your enquiry. Please contact us directly before resubmitting to avoid a duplicate.');
-        }
-      } catch (fallbackError) {
-        deliveryUncertain = true;
-        showWhatsAppRecovery('We could not confirm delivery through either service. The primary service may still have received your enquiry. Please contact us directly before resubmitting to avoid a duplicate.');
-      } finally {
-        window.clearTimeout(fallbackTimeoutId);
-      }
+    if (response.status === 429) {
+      showWhatsAppRecovery('Too many messages right now. Please wait a few minutes, or');
+      return;
     }
+
+    deliveryUncertain = true;
+    showWhatsAppRecovery('We could not confirm whether your message was sent. Please contact us directly before submitting again, to avoid a duplicate.');
+  } catch (error) {
+    deliveryUncertain = true;
+    showWhatsAppRecovery('We could not confirm whether your message was sent. Please contact us directly before submitting again, to avoid a duplicate.');
   } finally {
     window.clearTimeout(timeoutId);
     requestPending = false;
